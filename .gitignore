@@ -1,0 +1,5 @@
+# 로컬 편집 데이터 (start.bat 사용 시 자동 저장 파일)
+catalog-data.json
+catalog-data.json.tmp
+*.pdf
+desktop.ini

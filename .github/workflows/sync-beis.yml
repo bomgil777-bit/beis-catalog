@@ -1,0 +1,48 @@
+name: beis 장비 동기화
+
+on:
+  schedule:
+    - cron: '0 18 * * *'   # 매일 03:00 (한국시간)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '목록 전체 확인 (삭제된 장비 정리)'
+        type: boolean
+        default: false
+      max_details:
+        description: '이번에 새로 읽을 상세 페이지 최대 수'
+        default: '3000'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beis-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: beis에서 장비 정보 가져오기
+        shell: pwsh
+        run: |
+          $opts = @{ Out = 'data/equipment.json'; MaxDetails = [int]'${{ inputs.max_details || '1500' }}' }
+          if ('${{ inputs.full }}' -eq 'true') { $opts.Full = $true }
+          ./scripts/sync-beis.ps1 @opts
+
+      - name: 변경 내용 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/equipment.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "beis 장비 데이터 동기화 $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
