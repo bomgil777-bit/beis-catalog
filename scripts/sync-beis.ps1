@@ -101,14 +101,16 @@ for ($page = 1; $true; $page++) {
     if ($byId.Count -lt [math]::Floor($total * 0.95)) { $isFull = $true }
   }
   if (-not $r.items.Count) { break }
-  $new = 0
+  $new = 0; $unseen = 0
   foreach ($it in $r.items) {
-    [void]$seen.Add($it.id)
+    if ($seen.Add($it.id)) { $unseen++ }
     if ($byId.ContainsKey($it.id)) { $e = $byId[$it.id]; $e.thumb = $it.thumb; if (-not $e.fetchedAt) { $e.name = $it.name; $e.org = $it.org } }
     else { $byId[$it.id] = $it; $new++; $added++ }
   }
   if ($page % 20 -eq 0) { Write-Host "  목록 $page 페이지…" }
   if (-not $isFull -and $new -eq 0) { break }
+  # 마지막 페이지를 넘기면 beis가 같은 목록을 다시 보여주므로, 처음 보는 장비가 없거나 전체 건수를 채우면 종료
+  if ($unseen -eq 0 -or ($total -and $seen.Count -ge $total)) { break }
   Start-Sleep -Milliseconds $DelayMs
 }
 $removed = 0
