@@ -374,7 +374,7 @@ const DEFAULT_UI = {current: 0, tab: 'basic', view: 'current', zoom: 0.5, front:
 const DB = 'beis-catalog-editor', STORE = 'kv';
 function idb() { return new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 // start.bat로 실행하면(SERVER) catalog-data.json 파일에도 저장 → 구글 드라이브로 동기화·공유됨
-const SERVER = location.protocol.startsWith('http');
+const SERVER = location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname);
 async function loadState() {
   if (SERVER) {
     try { const r = await fetch('/data', {cache: 'no-store'}); if (r.ok) { const t = await r.text(); if (t.trim()) return JSON.parse(t); } } catch {}
