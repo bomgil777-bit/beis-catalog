@@ -992,6 +992,20 @@ function beisMatch(snap, orgName, e) {
   }
   return {pool: pool.length};
 }
+function splitServices(text) {
+  const s = String(text || '').trim();
+  if (!s) return {list: [], mode: ''};
+  const clean = a => a.map(x => x.replace(/^\s*(?:[-•▪◦●■*·]|\d{1,2}[.)]|[①-⑳])\s*/, '').trim()).filter(Boolean);
+  if (/\n/.test(s)) return {list: clean(s.split(/\n+/)), mode: 'line'};
+  if (/[•▪◦●■①-⑳]/.test(s)) return {list: clean(s.split(/\s*[•▪◦●■①-⑳]\s*/)), mode: 'mark'};
+  // 문장으로 쓴 답변은 쉼표로 쪼개지 않고 문장 단위로만 나눔
+  const sents = s.split(/(?<=[다요함음됨]\.)\s+/);
+  if (sents.length > 1 || /[다요]\.$/.test(s)) return {list: clean(sents), mode: 'sentence'};
+  // 짧은 항목을 쉼표로 나열한 경우만 쉼표로 나눔
+  const parts = clean(s.split(/\s*(?:[,，;]|·(?=\s))\s*/));
+  if (parts.length > 1 && parts.every(p => p.length <= 40)) return {list: parts, mode: 'comma'};
+  return {list: [s], mode: 'one'};
+}
 function intakeToCompany(row, eqRows, snap) {
   const c = blankCompany(), notes = [], g = k => cellStr(row[k]);
   Object.assign(c, {receiptNo: g('접수번호'), status: g('처리상태'), name: g('기관명(국문)') || g('작성기관'), nameEn: g('기관명(영문)'),
@@ -1006,8 +1020,12 @@ function intakeToCompany(row, eqRows, snap) {
   // 이용 절차: "A → B → C" 한 칸 → 단계별 줄
   const pr = g('장비 이용 절차 요약');
   if (pr) c.process = pr.split(/\s*(?:→|->|>|\n)\s*/).map(s => s.trim()).filter(Boolean).join('\n');
-  // 대표 분석·활용 서비스: 쉼표·줄바꿈으로 나눔
-  c.strengths = c.strengths.split(/\n|,|·(?=\s)/).map(s => s.trim()).filter(Boolean).join('\n');
+  // 대표 분석·활용 서비스: 줄바꿈·글머리표·문장·짧은 나열 순으로 판단해 한 줄에 하나씩
+  const sv = splitServices(c.strengths);
+  c.strengths = sv.list.join('\n');
+  if (sv.mode === 'sentence') notes.push('대표 서비스가 문단으로 접수되어 문장 단위로 나눴습니다. 한 줄에 하나씩 짧게 다듬어 주세요.');
+  if (sv.mode === 'one' && sv.list[0].length > 60) notes.push('대표 서비스가 긴 한 문장으로 접수되었습니다. 한 줄에 하나씩 나눠 주세요.');
+  if (sv.list.length > 5) notes.push(`대표 서비스가 ${sv.list.length}개라 앞의 5개만 소개 쪽에 나옵니다.`);
   // 지표: 보유 연구장비 총 수 (비어 있으면 BEIS 등록 수)
   let total = g('보유 연구장비 총 수');
   c.stats = [{value: total, label: '보유 연구장비 (대)'}, {value: '', label: ''}, {value: '', label: ''}, {value: '', label: ''}];
