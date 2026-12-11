@@ -148,54 +148,78 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .cv-chips span{border:.3mm solid rgba(255,255,255,.7);border-radius:99px;padding:.4mm 3.2mm;font-size:7.5pt}
 .cv-web{position:absolute;bottom:13mm;left:0;right:0;font-family:Montserrat,sans-serif;font-size:6.8pt;letter-spacing:.55em;opacity:.85;text-transform:uppercase}
 
-/* ---- about ---- */
-.ab-photo{position:absolute;top:0;left:0;right:0;height:112mm}
-.ab-photo>.ph{position:absolute;inset:0}
-.ab-q{position:absolute;right:16mm;bottom:11mm;width:84mm;color:#fff;font-size:9.6pt;line-height:1.5;z-index:2;font-weight:600;padding-left:0}
-.ab-q::before{content:"";display:block;width:16mm;height:.35mm;background:#fff;margin-bottom:3mm;margin-left:-20mm;position:relative;top:0}
-.ab-body{position:absolute;top:123mm;left:16mm;right:16mm;bottom:12mm;display:flex;flex-direction:column}
-.ab-grid{flex:1;display:grid;grid-template-columns:56mm 1fr;gap:9mm;margin-top:7mm;min-height:0}
+/* ---- 기관 소개 (접수 구성 1쪽) ---- */
+.in-hero{position:absolute;top:0;left:0;right:0;height:96mm;--duo:var(--primary)}
+.in-hero>.ph{position:absolute;inset:0}
+.in-head{position:absolute;left:16mm;right:16mm;bottom:calc(297mm - 90mm);color:#fff;z-index:2}
+.in-head h1{margin:1.5mm 0 0;font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.in-type{display:inline-block;border:.3mm solid rgba(255,255,255,.75);border-radius:99px;padding:.3mm 3mm;font-size:7pt}
+.in-en{font-family:Montserrat,Pretendard,sans-serif;font-size:7.6pt;opacity:.8;letter-spacing:.04em;margin-top:.8mm}
+.in-tag{font-size:10pt;font-weight:600;margin-top:3mm;line-height:1.5;max-width:150mm}
+.in-body{position:absolute;top:103mm;left:16mm;right:16mm;bottom:10mm;display:flex;flex-direction:column;gap:4.5mm}
+.in-grid{flex:1;display:grid;grid-template-columns:50mm 1fr;gap:9mm;min-height:0}
+.in-l{min-height:0;overflow:hidden}
+.in-l .st{padding:3mm 0 3.2mm}
+.in-l .st .v{font-size:20pt}
+.in-lb{font-weight:700;color:#1f2530;font-size:7.8pt;margin:4mm 0 1.2mm}
+.in-dist{font-size:7.8pt;line-height:1.55;max-height:22mm;overflow:hidden}
+.in-chips{display:flex;flex-wrap:wrap;gap:1.4mm}
+.in-chips span{border:.3mm solid var(--accent);color:var(--accent);border-radius:99px;padding:.1mm 2.4mm;font-size:7pt;font-weight:600}
+.in-r{display:flex;flex-direction:column;min-height:0}
+.in-r .sub{margin:0 0 1.5mm}
+.in-txt{overflow:hidden;margin-bottom:3.5mm}
+.in-r .svc{flex:1;min-height:0}
+.in-r .svc li{padding:1.2mm 0;grid-template-columns:7.5mm 1fr}
+.in-r .svc i{width:6mm;height:6mm;font-size:6pt}
+.in-r .svc span{font-size:8pt}
+.in-cases{display:grid;gap:5mm;height:30mm;flex:none}
+.in-case{background:var(--tint);padding:3mm 4mm;display:flex;flex-direction:column;min-height:0;border-top:.6mm solid var(--accent)}
+.in-case b{color:var(--accent);font-size:7.8pt;margin-bottom:1mm}
+.in-case>div{flex:1;min-height:0;overflow:hidden;font-size:7.6pt;line-height:1.55}
+.in-body .proc{margin:0 -16mm;padding:4mm 16mm 4.5mm;flex:none}
+.in-body .proc .pt{margin-bottom:2.5mm}
+.in-body .proc i{width:8.5mm;height:8.5mm}
+.in-body .proc ol::before{top:4.25mm}
+.in-body .proc b{font-size:8pt;margin-top:1.8mm}
+.in-contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm 6mm;font-size:7.4pt;flex:none}
+.in-contact div{border-top:.25mm solid #dfe3e8;padding-top:1mm;word-break:break-all}
+.in-contact em{font-style:normal;color:var(--accent);font-weight:700;margin-right:2mm}
+
+/* ---- 대표 장비 (접수 구성 2~4쪽, 장비마다 1쪽) ---- */
+.eqp-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.3mm solid var(--accent);padding-bottom:2mm;margin-bottom:5mm}
+.eqp-top span{font-weight:700;color:#1f2530;font-size:9pt}
+.eqp-top b{font-family:Montserrat,sans-serif;font-size:7pt;letter-spacing:.25em;color:var(--accent)}
+.eqp-img{position:relative;height:100mm;flex:none}
+.eqp-name{margin:1.2mm 0 0;font-size:17pt;color:#1f2530;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.eqp-desc{max-height:21mm;overflow:hidden;margin-bottom:3.5mm}
+.eqp-grid{display:grid;grid-template-columns:78mm 1fr;gap:8mm;flex:none}
+.eqp-grid .meta{grid-template-columns:17mm 1fr;margin:0}
+.eqp-r{display:flex;flex-direction:column;min-width:0}
+.eqp-box{font-size:7.8pt;line-height:1.55;max-height:15mm;overflow:hidden;margin-bottom:2.5mm}
+.eqp-foot{margin-top:3mm;border-top:.3mm solid var(--accent);padding-top:2mm;font-size:7pt;color:#8a9099;flex:none}
+
+/* ---- 지표·목록 공통 ---- */
 .st{border-top:.3mm solid var(--accent);padding:4mm 0 4.2mm}
-.st:last-child{border-bottom:.3mm solid var(--accent)}
+.st:last-child,.in-stats .st:last-child{border-bottom:.3mm solid var(--accent)}
 .st .v{font-family:Montserrat,sans-serif;font-weight:300;font-size:22pt;line-height:1.1;color:var(--accent);letter-spacing:-.01em}
 .st .l{font-weight:700;color:#1f2530;font-size:8pt;margin-top:1mm}
-.ab-r{display:flex;flex-direction:column;min-height:0}
-.ab-intro{overflow:hidden;max-height:60mm;margin-bottom:4mm}
 .svc{list-style:none;margin:0;padding:0;flex:1;overflow:hidden}
 .svc li{display:grid;grid-template-columns:9mm 1fr;gap:3mm;padding:2.6mm 0;border-top:.3mm solid var(--accent);align-items:center}
 .svc li:last-child{border-bottom:.3mm solid var(--accent)}
 .svc i{font-style:normal;font-family:Montserrat,sans-serif;width:8mm;height:8mm;border:.3mm solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:7pt;font-weight:600}
 .svc span{color:#1f2530;font-weight:600;font-size:8.5pt;line-height:1.45}
 
-/* ---- featured ---- */
-.feat{display:grid;grid-template-columns:82mm 1fr;gap:8mm;height:113mm}
-.feat.rev{grid-template-columns:1fr 82mm}
-.feat.rev .f-img{order:2}
-.f-img{position:relative}
+/* ---- 장비 공통 ---- */
 .f-no{position:absolute;left:0;bottom:0;background:var(--accent);color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:11pt;padding:2mm 4mm}
-.feat.rev .f-no{left:auto;right:0}
-.f-info{display:flex;flex-direction:column;min-height:0}
 .f-cat{font-family:Montserrat,Pretendard,sans-serif;font-size:6.8pt;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
-.f-info h3{margin:1.2mm 0 0;font-size:14pt;color:#1f2530;font-weight:800;line-height:1.25;letter-spacing:-.01em}
 .f-en{font-size:7.2pt;color:#9aa0a8;margin:.8mm 0 3mm}
-.f-desc{overflow:hidden;max-height:26mm;margin-bottom:3mm}
 .meta{display:grid;grid-template-columns:16mm 1fr;font-size:7.8pt;margin-bottom:3mm}
 .meta div{padding:1.1mm 0;border-top:.25mm solid #dfe3e8}
 .meta div:nth-child(odd){color:var(--accent);font-weight:700}
 .specs{flex:1;overflow:hidden;font-size:7.6pt;min-height:0;column-count:2;column-gap:5mm}
 .specs-t{font-weight:700;color:#1f2530;font-size:8pt;margin-bottom:1mm}
-.f-sep{height:0;border-top:.3mm solid var(--accent);margin:6mm 0;width:24mm}
 
-/* ---- list ---- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,70mm);gap:5mm;margin-top:6mm}
-.card{display:flex;flex-direction:column;min-width:0;min-height:0}
-.card .ph{height:38mm;flex:none}
-.card .cat{font-family:Montserrat,Pretendard,sans-serif;font-size:6.3pt;color:var(--accent);font-weight:800;letter-spacing:.06em;margin-top:2.5mm;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card h4{margin:.5mm 0 0;font-size:9.4pt;color:#1f2530;line-height:1.3;font-weight:800}
-.card .md{font-size:7pt;color:#9aa0a8;margin:.5mm 0 1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .d{font-size:7.3pt;line-height:1.55;overflow:hidden;flex:1;min-height:0}
-.card.none{grid-column:1/-1;grid-row:1/-1;align-items:center;justify-content:center;color:#a2a8b2;border:.3mm dashed #cfd4da}
-.more{font-size:7pt;color:#9aa0a8;text-align:right;margin-top:1.5mm}
+/* ---- 이용 절차 띠 ---- */
 .proc{margin:auto -16mm 0;background:var(--primary);color:#fff;padding:5mm 16mm 6mm}
 .proc .pt{font-family:Montserrat,Pretendard,sans-serif;font-size:7pt;font-weight:700;letter-spacing:.3em;opacity:.75;margin-bottom:3.5mm}
 .proc ol{list-style:none;margin:0;padding:0;display:grid;gap:4mm;position:relative}
@@ -203,9 +227,6 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .proc li{position:relative;min-width:0}
 .proc i{font-style:normal;font-family:Montserrat,sans-serif;width:10mm;height:10mm;border:.3mm solid rgba(255,255,255,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8pt;background:var(--primary);position:relative}
 .proc b{display:block;font-size:8.6pt;margin-top:2.5mm;line-height:1.4;font-weight:700}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:7mm;height:44mm;min-height:0}
-.contact .ct-t{font-family:Montserrat,Pretendard,sans-serif;font-weight:800;font-size:15pt;margin:0 0 2mm;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.contact .quote{overflow:hidden;max-height:32mm;font-size:8.8pt}
 .cl{display:grid;grid-template-columns:15mm 1fr;font-size:7.8pt;align-content:start}
 .cl div{padding:1.2mm 0;border-top:.25mm solid #dfe3e8}
 .cl div:nth-child(odd){color:var(--accent);font-weight:700}
@@ -250,6 +271,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
       <button class="btn sm primary" id="imp-open">beis에서 가져오기</button>
       <button class="btn sm" data-act="export">JSON 백업</button>
       <label class="btn sm">JSON 불러오기<input type="file" accept=".json,application/json" id="import" hidden></label>
+      <label class="btn sm primary" title="구글 시트 BEIS_기관접수를 엑셀(.xlsx)로 내려받아 선택">접수 시트 불러오기<input type="file" accept=".xlsx" id="intake-file" hidden></label>
     </div>
 
     <details class="sec" id="cat-sec">
@@ -314,16 +336,35 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
   </div>
 </div>
 
+<div id="ink" class="modal" hidden>
+  <div class="mbox">
+    <div class="mhead"><b>접수 시트에서 기관 가져오기</b><button class="btn sm ghost" id="ink-close">✕</button></div>
+    <div class="hint">기관 소개는 1쪽, 대표 장비 3종은 2~4쪽에 들어갑니다. 접수에 없는 항목은 이렇게 채웁니다.<br>
+      · 한 줄 소개: 「주요 미션·소개」 첫 문장 (기관 확인 필요)<br>
+      · 표준분류·사용용도·이용방법·장비 설명: BEIS 장비 데이터에서 같은 기관·같은 모델명(없으면 장비명)으로 찾아 채움<br>
+      · 이용 절차: 화살표(→) 기준으로 단계를 나눔<br>
+      처리상태에 「보완」이 있거나 테스트 접수는 처음에 선택을 빼 두었습니다. 이미 있는 기관은 접수 내용으로 바뀝니다.</div>
+    <div id="ink-list" style="max-height:42vh;overflow:auto"></div>
+    <div class="mfoot"><small>사진은 구글 드라이브 미리보기로 불러옵니다. 같은 브라우저에 구글 계정으로 로그인돼 있어야 보입니다.</small><button class="btn primary" id="ink-go">가져오기</button></div>
+  </div>
+</div>
+
 <script>
 /* ===================== data ===================== */
 const uid = () => Math.random().toString(36).slice(2, 9);
-const blankEq = () => ({id: uid(), name: '새 장비', nameEn: '', category: '', usage: '', method: '', maker: '', model: '', location: '', desc: '', specs: '', image: '', featured: false});
+const blankEq = () => ({id: uid(), name: '새 장비', nameEn: '', category: '', usage: '', method: '', maker: '', model: '', year: '', location: '', fields: '', items: '', desc: '', specs: '', image: '', featured: false});
 const blankCompany = () => ({
-  id: uid(), name: '새 기관', nameEn: '', tagline: '', tags: '', intro: '', logo: '', coverImage: '', aboutImage: '',
+  id: uid(), name: '새 기관', nameEn: '', type: '', tagline: '', tags: '', intro: '', infra: '', distribution: '', case1: '', case2: '', logo: '', coverImage: '', aboutImage: '',
   stats: [{value: '', label: '보유 장비'}, {value: '', label: '연간 지원 건수'}, {value: '', label: '전문 인력'}, {value: '', label: '설립 연도'}],
   strengths: '', process: '이용 문의 (전화·이메일)\n장비 예약 및 상담\n시험·분석 수행\n결과 보고서 발급',
-  notice: '', manager: '', phone: '', email: '', address: '', website: '', equipment: []
+  notice: '', manager: '', phone: '', email: '', address: '', website: '', receiptNo: '', status: '', notes: [], equipment: []
 });
+// 예전 저장본·백업에 새 항목(접수 구성)이 없으면 빈 값으로 채움
+function fixCompany(c) {
+  const b = blankCompany(); Object.keys(b).forEach(k => c[k] ??= b[k]);
+  c.equipment.forEach(x => { const e = blankEq(); Object.keys(e).forEach(k => { if (k !== 'id') x[k] ??= e[k]; }); x.id ||= uid(); });
+  return c;
+}
 
 const SAMPLE = {
   catalog: {title: '부산 연구장비 카탈로그', subtitle: '지역 연구기관이 보유한 공동활용 연구장비를 한 권에 담았습니다.', year: '2026', publisher: '발행기관명', coverImage: ''},
@@ -337,12 +378,14 @@ const SAMPLE = {
       stats: [{value: '42', label: '보유 장비 (대)'}, {value: '1,350+', label: '연간 지원 건수'}, {value: '18', label: '전문 인력 (명)'}, {value: '2009', label: '설립 연도'}],
       strengths: '고분해능 분석 장비 기반의 정밀 성분·구조 분석\n국제 표준(ISO/IEC 17025) 기반 시험 절차 운영\n기업 맞춤형 기술 상담 및 결과 해석 지원\n수수료 지원 사업 연계로 이용 부담 완화',
       process: '이용 문의 (전화·이메일)\n장비 예약 및 시료 접수\n시험·분석 수행\n결과 보고서 발급',
+      type: '연구기관', infra: '분석동과 시험동 2개 동에 42종의 공동활용 장비를 운영합니다. 장비마다 전담 인력이 배치되어 있습니다.', distribution: '분석 18종 · 시험 14종 · 계측 10종',
+      case1: '지역 화장품 기업의 원료 잔류물 분석을 지원해 수출 인증 기간을 3개월 단축했습니다.', case2: '조선 기자재 기업의 부품 파단 원인을 전자현미경으로 규명해 불량률을 낮췄습니다.',
       notice: '장비 이용 수수료는 장비별 기준에 따르며, 중소기업은 수수료 지원 사업을 통해 일부를 지원받을 수 있습니다.',
       manager: '장비운영팀 홍길동', phone: '051-000-0000', email: 'equip@example.org', address: '부산광역시 ○○구 ○○로 00, 0층', website: 'www.example.org',
       equipment: [
         {id: uid(), name: '액체 크로마토그래피 질량분석기', nameEn: 'Liquid Chromatography-Mass Spectrometer', category: '화합물전처리/분석장비', usage: '분석', method: '분석·시험 의뢰', maker: 'Waters', model: 'XEVO TQ-S micro', location: '본관 2층 201호', desc: '액체 시료의 성분을 분리한 뒤 질량분석으로 미량 성분을 정성·정량 분석하는 장비입니다. 식품, 환경, 의약 소재의 잔류물 분석에 활용됩니다.', specs: '• 질량 범위: 2 ~ 2,048 m/z\n• 스캔 속도: 최대 20,000 Da/sec\n• 이온화: ESI / APCI\n• UPLC 연동, 자동 시료 주입기 포함', image: '', featured: true},
         {id: uid(), name: '전계방사형 주사전자현미경', nameEn: 'Field Emission Scanning Electron Microscope', category: '광학/전자영상장비', usage: '분석', method: '분석·시험 의뢰', maker: 'Hitachi', model: 'SU-8000 시리즈', location: '본관 1층 105호', desc: '시료 표면의 미세 구조를 나노미터 수준까지 관찰하고, EDS로 원소 구성을 함께 분석합니다.', specs: '• 분해능: 1.0 nm @ 15 kV\n• 배율: ×20 ~ ×800,000\n• 가속 전압: 0.5 ~ 30 kV\n• EDS 원소 분석 부착', image: '', featured: true},
-        {id: uid(), name: 'X선 회절분석기', nameEn: 'X-Ray Diffractometer', category: '물리적측정장비', usage: '분석', method: '분석·시험 의뢰', maker: 'Bruker', model: 'D8 ADVANCE', location: '본관 1층 108호', desc: '결정 구조와 상(phase)을 분석합니다.', specs: '', image: '', featured: false},
+        {id: uid(), name: 'X선 회절분석기', nameEn: 'X-Ray Diffractometer', category: '물리적측정장비', usage: '분석', method: '분석·시험 의뢰', maker: 'Bruker', model: 'D8 ADVANCE', year: '2019', location: '본관 1층 108호', fields: '소재, 이차전지, 세라믹', items: '결정상 정성·정량 분석\n결정화도, 격자상수 측정', desc: '결정 구조와 상(phase)을 분석합니다.', specs: '• X선관: Cu, 3 kW\n• 측각기 반경: 280 mm', image: '', featured: true},
         {id: uid(), name: '만능재료시험기', nameEn: 'Universal Testing Machine', category: '기계가공/시험장비', usage: '시험', method: '분석·시험 의뢰', maker: 'Instron', model: '5982', location: '시험동 1층', desc: '인장·압축·굴곡 강도를 시험합니다. 최대 100 kN.', specs: '', image: '', featured: false},
         {id: uid(), name: '마이크로 비커스 경도시험기', nameEn: 'Micro Vickers Hardness Tester', category: '기계가공/시험장비', usage: '시험', method: '직접 사용', maker: 'Mitutoyo', model: 'HM-200', location: '시험동 1층', desc: '금속·세라믹 소재의 미소 경도를 측정합니다.', specs: '', image: '', featured: false},
         {id: uid(), name: '포텐시오스텟', nameEn: 'Potentiostat', category: '전기/전자장비', usage: '계측', method: '직접 사용', maker: 'BioLogic', model: 'VSP-300', location: '본관 3층 302호', desc: '전기화학 특성(부식, 배터리, 센서)을 평가합니다.', specs: '', image: '', featured: false},
@@ -470,45 +513,53 @@ function renderForm() {
   const c = cur();
   if (!c) { $('#form').innerHTML = ''; return; }
   const P = `companies.${state.ui.current}`, t = state.ui.tab;
-  const tabs = [['basic', '표지·기본정보'], ['about', '소개·이용안내'], ['eq', `장비 (${c.equipment.length})`]];
+  const tabs = [['basic', '기본정보'], ['about', '소개·이용안내'], ['eq', `대표 장비 (${c.equipment.length})`]];
   let h = `<div class="tabs">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="tab" data-t="${k}">${l}</button>`).join('')}</div>`;
+  if (c.notes?.length) h += `<div class="hint"><b>확인할 것 (자동으로 채운 부분)</b><br>${c.notes.map(esc).join('<br>')}</div>`;
   if (t === 'basic') {
-    h += `${F('기관명', P + '.name')}${F('영문명', P + '.nameEn')}
-      ${F('한 줄 소개 (표지)', P + '.tagline', {rows: 2})}
-      ${F('분야 태그', P + '.tags', {hint: '쉼표로 구분 (예: 분석, 시험, 계측)'})}
-      ${IMG('표지 사진 (가로형 권장)', P + '.coverImage')}${IMG('로고 (PNG 권장)', P + '.logo', true)}
-      <div class="grid2">${F('담당 부서/담당자', P + '.manager')}${F('전화', P + '.phone')}</div>
-      <div class="grid2">${F('이메일', P + '.email')}${F('홈페이지', P + '.website')}</div>
-      ${F('주소', P + '.address')}
+    h += `${c.receiptNo ? `<div class="hint">접수번호 ${esc(c.receiptNo)} · 처리상태 ${esc(c.status || '-')}</div>` : ''}
+      ${F('기관명', P + '.name')}${F('영문명', P + '.nameEn')}
+      ${F('기관 성격', P + '.type', {ph: '공공기관 / 연구기관 / 대학'})}
+      ${F('한 줄 소개 (1p 상단 큰 문장)', P + '.tagline', {rows: 2})}
+      ${F('특화 연구분야', P + '.tags', {hint: '쉼표로 구분 (예: 바이오, 소재, 해양)'})}
+      ${IMG('대표 이미지 (1p 상단, 가로형 권장)', P + '.coverImage')}${IMG('로고 (PNG 권장)', P + '.logo', true)}
+      ${F('담당 (부서 · 성명 직위)', P + '.manager')}
+      <div class="grid2">${F('전화', P + '.phone')}${F('이메일', P + '.email')}</div>
+      <div class="grid2">${F('홈페이지', P + '.website')}${F('소재지', P + '.address')}</div>
       <button class="btn sm ghost danger" data-act="del">이 기관 삭제</button>`;
   } else if (t === 'about') {
-    h += `${F('기관 소개 (2p)', P + '.intro', {rows: 7})}${IMG('소개 사진', P + '.aboutImage')}
-      <div class="fld"><span>핵심 지표 4개 (숫자 / 설명)</span><div class="grid4">
+    h += `${F('주요 미션·소개', P + '.intro', {rows: 6})}
+      ${F('장비 인프라 개요', P + '.infra', {rows: 3})}
+      <div class="fld"><span>핵심 지표 (숫자 / 설명) — 숫자가 있는 것만 1p에 표시</span><div class="grid4">
       ${c.stats.map((s, i) => `<input type="text" data-path="${P}.stats.${i}.value" value="${esc(s.value)}" placeholder="숫자">`).join('')}
       ${c.stats.map((s, i) => `<input type="text" data-path="${P}.stats.${i}.label" value="${esc(s.label)}" placeholder="설명">`).join('')}
       </div></div>
-      ${F('핵심 역량', P + '.strengths', {rows: 5, hint: '한 줄에 하나씩 (최대 5개 권장)'})}
-      ${F('장비 이용 절차 (4p 네이비 띠)', P + '.process', {rows: 4, hint: '한 줄에 한 단계 (최대 5단계)'})}
-      ${F('이용 안내 문구 (4p 문의 영역)', P + '.notice', {rows: 3})}`;
+      ${F('분야별 주요 장비 분포', P + '.distribution', {rows: 2, ph: '예: 분석 12종 · 계측 8종'})}
+      ${F('대표 분석·활용 서비스', P + '.strengths', {rows: 4, hint: '한 줄에 하나씩 (최대 5개)'})}
+      ${F('우수 활용사례 ①', P + '.case1', {rows: 3})}${F('우수 활용사례 ②', P + '.case2', {rows: 3})}
+      ${F('장비 이용 절차', P + '.process', {rows: 4, hint: '한 줄에 한 단계 (최대 5단계). "A → B → C"로 써도 나눠서 보여 줍니다'})}`;
   } else {
-    h += `<div class="hint">★ 대표 장비로 지정한 2개는 <b>3p</b>에 크게, 나머지는 <b>4p</b> 목록에 최대 6개까지 들어갑니다. 순서는 ↑↓로 바꿉니다.</div>
+    h += `<div class="hint">기관당 4쪽: <b>1p 기관 소개</b> + <b>2~4p 대표 장비 3종</b>(장비마다 1쪽). ★ 대표로 지정한 장비가 먼저, 모자라면 목록 순서대로 3개가 들어갑니다. 4번째부터는 책자에 들어가지 않습니다.</div>
       <div class="row" style="margin-bottom:10px"><button class="btn sm primary" data-act="addeq">+ 장비 추가</button></div>`;
+    const keys = keyEq(c);
     h += c.equipment.map((e, i) => {
-      const E = `${P}.equipment.${i}`;
+      const E = `${P}.equipment.${i}`, k = keys.indexOf(e);
       return `<details class="eq" data-eqid="${e.id}" ${openEq.has(e.id) ? 'open' : ''}>
         <summary><div class="thumb" style="background-image:url('${e.image || ''}')"></div>
-          <div class="t"><b>${esc(e.name || '(이름 없음)')}</b><small>${esc([e.maker, e.model].filter(Boolean).join(' · '))}</small></div>
-          ${e.featured ? '<span class="badge">★ 대표</span>' : ''}
+          <div class="t"><b>${esc(e.name || '(이름 없음)')}</b><small>${esc([e.maker, e.model].filter(Boolean).join(' · '))}${e.beisMatch ? ` · BEIS 매칭(${esc(e.beisMatch)})` : ''}</small></div>
+          ${k >= 0 ? `<span class="badge">${k + 2}p</span>` : ''}
           <button class="btn sm ghost" data-act="equp" data-i="${i}">↑</button><button class="btn sm ghost" data-act="eqdown" data-i="${i}">↓</button>
         </summary>
         <div class="body">
-          <label class="row" style="margin:8px 0"><input type="checkbox" data-path="${E}.featured" ${e.featured ? 'checked' : ''}> 대표 장비로 크게 소개 (3p, 최대 2개)</label>
+          <label class="row" style="margin:8px 0"><input type="checkbox" data-path="${E}.featured" ${e.featured ? 'checked' : ''}> ★ 대표 장비 (최대 3개, 장비마다 1쪽)</label>
           ${F('장비명', E + '.name')}${F('영문명', E + '.nameEn')}
-          <div class="grid2">${F('표준분류', E + '.category')}${F('사용용도', E + '.usage')}</div>
           <div class="grid2">${F('제작사', E + '.maker')}${F('모델명', E + '.model')}</div>
-          <div class="grid2">${F('이용방법', E + '.method')}${F('설치장소', E + '.location')}</div>
-          ${F('장비 설명', E + '.desc', {rows: 3})}
-          ${F('구성 및 성능', E + '.specs', {rows: 4, hint: '대표 장비일 때만 표시됩니다'})}
+          <div class="grid2">${F('도입연도', E + '.year')}${F('설치 위치', E + '.location')}</div>
+          <div class="grid2">${F('표준분류', E + '.category')}${F('사용용도', E + '.usage')}</div>
+          ${F('이용방법', E + '.method')}
+          ${F('활용 분야', E + '.fields', {rows: 2})}${F('분석 가능 항목', E + '.items', {rows: 3})}
+          ${F('장비 설명', E + '.desc', {rows: 3, hint: '접수에 없는 항목입니다. BEIS에 등록된 설명을 가져오며, 비워 두면 표시하지 않습니다'})}
+          ${F('주요 사양', E + '.specs', {rows: 4})}
           ${IMG('장비 사진', E + '.image')}
           <div class="row"><button class="btn sm" data-act="dupeq" data-i="${i}">복제</button><button class="btn sm ghost danger" data-act="deleq" data-i="${i}">장비 삭제</button></div>
         </div></details>`;
@@ -527,98 +578,75 @@ const ICON = {
 const rh = (left, pn, light) => `<div class="rh ${light ? 'light' : ''}"><span>${esc(left)}</span><span>${pad(pn)}</span></div>`;
 const title = (ko, en) => `<div><h2 class="big">${esc(ko)}</h2><div class="big-en">${esc(en)}</div></div>`;
 
-function pCover(c, pn) {
-  const n = (c.name || '').length, fs = n > 16 ? 21 : n > 11 ? 25 : 30;
-  const web = (c.website || '').replace(/^https?:\/\//, '');
-  return `<div class="page">
-    <div class="cv-top duo">${img(c.coverImage)}</div>
-    <div class="cv-bar"></div>
-    ${c.logo ? `<div class="cv-logo"><img src="${c.logo}" alt=""></div>` : ''}
-    <div class="cv-contact" style="top:${c.logo ? 42 : 30}mm">
-      <div>${ICON.web}<div class="lb">Online</div><div class="vl">${esc(c.email)}<br>${esc(web)}</div></div>
-      <div>${ICON.tel}<div class="lb">Phone</div><div class="vl">${esc(c.phone)}<br>${esc(c.manager)}</div></div>
-      <div>${ICON.pin}<div class="lb">Address</div><div class="vl">${esc(c.address)}</div></div>
-    </div>
-    <div class="cv-bot">
-      <div class="cv-row"><span>${esc(c.name)}</span><span>${esc(state.catalog.title)}</span><span>${esc(state.catalog.year)}</span></div>
-      <div class="cv-title">
-        <div class="k">EQUIPMENT</div>
-        <h1 style="font-size:${fs}pt">${esc(c.name)}</h1>
-        <div class="yr">CATALOG ${esc(state.catalog.year)}</div>
-        ${c.tagline ? `<div class="tg">${esc(c.tagline)}</div>` : ''}
-        ${c.nameEn ? `<div class="en">${esc(c.nameEn)}</div>` : ''}
-        <div class="cv-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-      </div>
-      <div class="cv-web">${esc(web)}</div>
-    </div></div>`;
+// 접수 구성: 1쪽 기관 소개 + 2~4쪽 대표 장비 3종 (장비마다 1쪽)
+function keyEq(c) {
+  const eq = c.equipment || [];
+  let k = eq.filter(e => e.featured).slice(0, 3);
+  if (k.length < 3) k = k.concat(eq.filter(e => !k.includes(e)).slice(0, 3 - k.length));
+  return k;
+}
+function procSteps(c) {
+  let pr = lines(c.process);
+  if (pr.length === 1 && /→|->|>/.test(pr[0])) pr = pr[0].split(/\s*(?:→|->|>)\s*/).filter(Boolean);
+  return pr.slice(0, 5);
+}
+function contactRows(c) {
+  return [['담당', c.manager], ['전화', c.phone], ['이메일', c.email], ['주소', c.address], ['홈페이지', c.website]].filter(x => x[1]);
 }
 
-function pAbout(c, pn) {
-  const st = lines(c.strengths);
+function pIntro(c, pn) {
+  const n = (c.name || '').length, fs = n > 18 ? 20 : n > 12 ? 23 : 27;
+  const svc = lines(c.strengths).slice(0, 5), pr = procSteps(c), cases = [c.case1, c.case2].filter(s => String(s || '').trim());
+  const stats = (c.stats || []).filter(s => String(s.value || '').trim());
   return `<div class="page ${state.theme.mono ? 'mono' : ''}">
-    <div class="ab-photo duo">${img(c.aboutImage)}</div>${rh(state.catalog.title, pn, true)}
-    ${c.tagline ? `<div class="ab-q">${esc(c.tagline)}</div>` : ''}
-    <div class="ab-body">
-      ${title('기관 소개', 'ABOUT US')}
-      <div class="ab-grid">
-        <div>${c.stats.filter(s => s.value || s.label).map(s => `<div class="st"><div class="v">${esc(s.value || '-')}</div><div class="l">${esc(s.label)}</div></div>`).join('')}</div>
-        <div class="ab-r">
-          <p class="sub">${esc(c.name)} 개요</p>
-          <div class="ab-intro pre fit">${esc(c.intro)}</div>
-          ${st.length ? `<p class="sub">핵심 역량</p><ul class="svc fit">${st.map((s, i) => `<li><i>${pad(i + 1)}</i><span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
+    <div class="in-hero duo">${img(c.coverImage)}</div>${rh(state.catalog.title, pn, true)}
+    ${c.logo ? `<div class="cv-logo"><img src="${c.logo}" alt=""></div>` : ''}
+    <div class="in-head">
+      ${c.type ? `<span class="in-type">${esc(c.type)}</span>` : ''}
+      <h1 style="font-size:${fs}pt">${esc(c.name)}</h1>
+      ${c.nameEn ? `<div class="in-en">${esc(c.nameEn)}</div>` : ''}
+      ${c.tagline ? `<div class="in-tag">${esc(c.tagline)}</div>` : ''}
+    </div>
+    <div class="in-body">
+      <div class="in-grid">
+        <div class="in-l">
+          ${stats.length ? `<div class="in-stats">${stats.map(s => `<div class="st"><div class="v">${esc(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join('')}</div>` : ''}
+          ${c.distribution ? `<div class="in-lb">분야별 주요 장비</div><div class="in-dist pre fit">${esc(c.distribution)}</div>` : ''}
+          ${tags(c.tags).length ? `<div class="in-lb">특화 연구분야</div><div class="in-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        </div>
+        <div class="in-r">
+          <p class="sub">기관 소개</p><div class="in-txt pre fit" style="max-height:${c.infra ? 26 : 44}mm">${esc(c.intro)}</div>
+          ${c.infra ? `<p class="sub">장비 인프라</p><div class="in-txt pre fit" style="max-height:18mm">${esc(c.infra)}</div>` : ''}
+          ${svc.length ? `<p class="sub">대표 분석·활용 서비스</p><ul class="svc fit">${svc.map((s, i) => `<li><i>${pad(i + 1)}</i><span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
         </div>
       </div>
-    </div></div>`;
-}
-
-function splitEq(c) {
-  const eq = c.equipment || [];
-  let feat = eq.filter(e => e.featured).slice(0, 2);
-  if (feat.length < 2) feat = feat.concat(eq.filter(e => !feat.includes(e)).slice(0, 2 - feat.length));
-  const rest = eq.filter(e => !feat.includes(e));
-  return {feat, rest: rest.slice(0, 6), hidden: Math.max(0, rest.length - 6)};
-}
-
-function featBlock(e, i) {
-  if (!e) return `<div class="feat"><div class="f-img">${img('')}</div><div class="f-info" style="justify-content:center;color:#a2a8b2">대표 장비를 추가하세요</div></div>`;
-  const meta = [['제작사', e.maker], ['모델명', e.model], ['이용방법', e.method], ['설치장소', e.location]].filter(x => x[1]);
-  return `<div class="feat ${i % 2 ? 'rev' : ''}">
-    <div class="f-img">${img(e.image)}<div class="f-no">${pad(i + 1)}</div></div>
-    <div class="f-info">
-      <div class="f-cat">${esc([e.category, e.usage].filter(Boolean).join('  /  '))}</div>
-      <h3>${esc(e.name)}</h3><div class="f-en">${esc(e.nameEn)}</div>
-      ${e.desc ? `<div class="quote f-desc pre fit">${esc(e.desc)}</div>` : ''}
-      ${meta.length ? `<div class="meta">${meta.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join('')}</div>` : ''}
-      ${e.specs ? `<div class="specs-t">구성 및 성능</div><div class="specs pre fit">${esc(e.specs)}</div>` : ''}
-    </div></div>`;
-}
-function pFeatured(c, pn) {
-  const {feat} = splitEq(c);
-  return `<div class="page ${state.theme.mono ? 'mono' : ''}">${rh(state.catalog.title, pn)}
-    <div class="body">${title('대표 장비', 'KEY EQUIPMENT')}<div style="height:7mm"></div>
-      ${featBlock(feat[0], 0)}<div class="f-sep"></div>${featBlock(feat[1], 1)}</div></div>`;
-}
-
-function pList(c, pn) {
-  const {rest, hidden} = splitEq(c);
-  const pr = lines(c.process).slice(0, 5);
-  const cards = rest.length ? rest.map(e => `<div class="card">${img(e.image)}
-      <div class="cat">${esc(e.category || e.usage)}</div><h4>${esc(e.name)}</h4>
-      <div class="md">${esc([e.maker, e.model].filter(Boolean).join(' · ') || e.nameEn)}</div>
-      ${e.desc ? `<div class="d fit">${esc(e.desc)}</div>` : ''}</div>`).join('')
-    : `<div class="card none">추가 장비가 없습니다</div>`;
-  const cl = [['담당', c.manager], ['전화', c.phone], ['이메일', c.email], ['주소', c.address], ['홈페이지', c.website]].filter(x => x[1]);
-  return `<div class="page ${state.theme.mono ? 'mono' : ''}">${rh(state.catalog.title, pn)}
-    <div class="body">
-      ${title('보유 장비', 'EQUIPMENT LIST')}
-      <div class="cards">${cards}</div>
-      ${hidden ? `<div class="more">외 ${hidden}종 장비 보유 — 전체 목록은 기관에 문의하세요</div>` : ''}
+      ${cases.length ? `<div class="in-cases" style="grid-template-columns:repeat(${cases.length},1fr)">${cases.map((s, i) => `<div class="in-case"><b>우수 활용사례 ${pad(i + 1)}</b><div class="pre fit">${esc(s)}</div></div>`).join('')}</div>` : ''}
       ${pr.length ? `<div class="proc"><div class="pt">장비 이용 절차 · PROCESS</div>
         <ol style="grid-template-columns:repeat(${pr.length},1fr)">${pr.map((s, i) => `<li><i>${pad(i + 1)}</i><b>${esc(s)}</b></li>`).join('')}</ol></div>` : ''}
-      <div class="contact">
-        <div><div class="ct-t">장비 이용 문의</div><div class="quote pre fit">${esc(c.notice || '장비 이용과 관련한 문의는 오른쪽 연락처로 해주세요.')}</div></div>
-        <div class="cl">${cl.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join('')}</div>
+      <div class="in-contact">${contactRows(c).map(([k, v]) => `<div><em>${k}</em>${esc(v)}</div>`).join('')}</div>
+    </div></div>`;
+}
+
+function pEquip(c, e, i, pn) {
+  if (!e) return `<div class="page">${rh(state.catalog.title, pn)}<div class="body" style="align-items:center;justify-content:center;color:#a2a8b2">대표 장비 ${i + 1}을(를) 추가하세요</div></div>`;
+  const meta = [['제작사', e.maker], ['모델명', e.model], ['도입연도', e.year], ['설치장소', e.location], ['이용방법', e.method], ['표준분류', e.category]].filter(x => x[1]);
+  const web = (c.website || '').replace(/^https?:\/\//, '');
+  return `<div class="page ${state.theme.mono ? 'mono' : ''}">${rh(state.catalog.title, pn)}
+    <div class="body">
+      <div class="eqp-top"><span>${esc(c.name)}</span><b>KEY EQUIPMENT ${pad(i + 1)}</b></div>
+      <div class="eqp-img">${img(e.image)}<div class="f-no">${pad(i + 1)}</div></div>
+      <div class="f-cat" style="margin-top:6mm">${esc([e.usage, e.fields].filter(Boolean).join('  /  '))}</div>
+      <h3 class="eqp-name">${esc(e.name)}</h3><div class="f-en">${esc(e.nameEn)}</div>
+      ${e.desc ? `<div class="quote eqp-desc pre fit">${esc(e.desc)}</div>` : ''}
+      <div class="eqp-grid">
+        <div>${meta.length ? `<div class="meta">${meta.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join('')}</div>` : ''}</div>
+        <div class="eqp-r">
+          ${e.fields ? `<div class="specs-t">활용 분야</div><div class="eqp-box pre fit">${esc(e.fields)}</div>` : ''}
+          ${e.items ? `<div class="specs-t">분석 가능 항목</div><div class="eqp-box pre fit">${esc(e.items)}</div>` : ''}
+        </div>
       </div>
+      ${e.specs ? `<div class="specs-t" style="margin-top:4mm">주요 사양</div><div class="specs pre fit">${esc(e.specs)}</div>` : '<div style="flex:1"></div>'}
+      <div class="eqp-foot">${esc(c.name)}${c.phone ? ` · ${esc(c.phone)}` : ''}${c.email ? ` · ${esc(c.email)}` : ''}${web ? ` · ${esc(web)}` : ''}</div>
     </div></div>`;
 }
 
@@ -659,10 +687,9 @@ function renderPreview() {
   const list = ui.view === 'all' ? state.companies.map((c, i) => [c, i]) : (cur() ? [[cur(), ui.current]] : []);
   for (const [c, i] of list) {
     const p = start + i * 4, nm = esc(c.name);
-    wrap(`${nm} · p${p} 표지`, pCover(c, p));
-    wrap(`${nm} · p${p + 1} 기관 소개`, pAbout(c, p + 1));
-    wrap(`${nm} · p${p + 2} 대표 장비`, pFeatured(c, p + 2));
-    wrap(`${nm} · p${p + 3} 장비 목록·문의`, pList(c, p + 3));
+    wrap(`${nm} · p${p} 기관 소개`, pIntro(c, p));
+    const ks = keyEq(c);
+    for (let k = 0; k < 3; k++) wrap(`${nm} · p${p + 1 + k} 대표 장비 ${k + 1}`, pEquip(c, ks[k], k, p + 1 + k));
   }
   const pv = $('#preview');
   pv.innerHTML = out.join('') || '<p>기관을 추가하세요.</p>';
@@ -734,7 +761,7 @@ $('#import').addEventListener('change', async e => {
     const d = JSON.parse(await f.text());
     if (!Array.isArray(d.companies)) throw new Error('companies 목록이 없습니다');
     if (!confirm('현재 내용을 불러온 파일로 바꿀까요?')) return;
-    d.companies.forEach(c => { Object.keys(blankCompany()).forEach(k => c[k] ??= blankCompany()[k]); c.equipment.forEach(x => x.id ||= uid()); });
+    d.companies.forEach(fixCompany);
     state = {catalog: {...SAMPLE.catalog, ...d.catalog}, theme: {...SAMPLE.theme, ...d.theme}, companies: d.companies, ui: {...DEFAULT_UI}};
     renderEditor(); syncBar(); saveSoon(); renderPreview();
   } catch (err) { alert('불러오기 실패: ' + err.message); }
@@ -911,7 +938,7 @@ $('#imp-go').onclick = async () => {
       c.phone ||= r.phone || ''; c.address ||= r.address || '';
       const old = c.equipment.find(e => e.beisId === id) || exist;
       if (old) { Object.assign(old, {...eq, id: old.id, featured: old.featured, image: eq.image || old.image}); updated++; }
-      else { c.equipment.push(eq); added++; }
+      else { eq.featured = c.equipment.filter(x => x.featured).length < 3; c.equipment.push(eq); added++; }
       touched.add(c);
       impLog(`${n + 1}/${ids.length} ✓ ${eq.name}  →  ${org}`);
     } catch (e) { failed++; impLog(`${n + 1}/${ids.length} ✕ ID ${id}: ${e.message}`); }
@@ -928,11 +955,135 @@ $('#imp-go').onclick = async () => {
   renderEditor(); saveSoon(); renderPreview(); if (imp.results.length) renderResults();
 };
 
+/* ===================== 접수 시트 → 편집기 ===================== */
+// 구글 시트 「BEIS_기관접수」를 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 받은 파일을 읽습니다.
+const intake = {rows: [], eqs: []};
+let XLSXlib;
+async function loadXLSX() {
+  if (XLSXlib) return XLSXlib;
+  await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('엑셀 읽기 도구를 불러오지 못했습니다 (인터넷 연결 확인)')); document.head.appendChild(s); });
+  return (XLSXlib = window.XLSX);
+}
+const cellStr = v => String(v ?? '').trim();
+// "파일명.png https://drive.google.com/file/d/ID/view" → 드라이브 미리보기 주소
+function driveImg(v) {
+  const m = cellStr(v).match(/https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/);
+  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w2000` : '';
+}
+const firstSentence = s => { const t = cellStr(s).replace(/\s+/g, ' ').split(/(?<=[.!?。])\s+/)[0] || ''; return t.length > 80 ? t.slice(0, 78).trim() + '…' : t; };
+const orgCore = s => norm(s).replace(/\(재\)|\(사\)|\(주\)|국립|산학협력단|재단법인/g, '');
+// BEIS 동기화 데이터에서 같은 기관의 같은 장비를 찾음: 모델명 → 장비명 순, 하나로 좁혀질 때만 사용
+function beisMatch(snap, orgName, e) {
+  if (!snap) return null;
+  const core = orgCore(orgName); if (core.length < 2) return null;
+  const pool = snap.items.filter(x => { const o = orgCore(x.org); return o && (o.includes(core) || (o.length >= 4 && core.includes(o))); });
+  const one = (list, how) => list.length === 1 ? {r: list[0], how} : null;
+  const md = norm(e.model), nm = norm(e.name);
+  if (md.length >= 2) {
+    const byModel = pool.filter(x => norm(x.model) === md);
+    const hit = one(byModel, '모델명') || one(byModel.filter(x => norm(x.name) === nm), '모델명+장비명');
+    if (hit) return hit;
+  }
+  if (nm.length >= 2) {
+    const hit = one(pool.filter(x => norm(x.name) === nm), '장비명') || (nm.length >= 4 ? one(pool.filter(x => norm(x.name).includes(nm) || nm.includes(norm(x.name))), '장비명(일부 일치)') : null);
+    if (hit) return hit;
+  }
+  return {pool: pool.length};
+}
+function intakeToCompany(row, eqRows, snap) {
+  const c = blankCompany(), notes = [], g = k => cellStr(row[k]);
+  Object.assign(c, {receiptNo: g('접수번호'), status: g('처리상태'), name: g('기관명(국문)') || g('작성기관'), nameEn: g('기관명(영문)'),
+    type: g('기관 성격'), intro: g('주요 미션·소개'), infra: g('장비 인프라 개요'), distribution: g('분야별 주요 장비 분포'),
+    tags: g('특화 연구분야'), strengths: g('대표 분석·활용 서비스'), case1: g('우수 활용사례①'), case2: g('우수 활용사례②'),
+    manager: [g('담당부서'), [g('담당자 성명'), g('담당자 직위')].filter(Boolean).join(' ')].filter(Boolean).join(' · '),
+    phone: g('담당자 전화'), email: g('담당자 이메일'), website: g('홈페이지'), address: g('소재지'),
+    coverImage: driveImg(row['대표 이미지']), logo: driveImg(row['기관 로고']), notice: ''});
+  // 한 줄 소개: 접수에 없는 항목 → 주요 미션·소개 첫 문장
+  c.tagline = firstSentence(c.intro);
+  if (c.tagline) notes.push('한 줄 소개는 「주요 미션·소개」 첫 문장으로 채웠습니다. 기관 확인이 필요합니다.');
+  // 이용 절차: "A → B → C" 한 칸 → 단계별 줄
+  const pr = g('장비 이용 절차 요약');
+  if (pr) c.process = pr.split(/\s*(?:→|->|>|\n)\s*/).map(s => s.trim()).filter(Boolean).join('\n');
+  // 대표 분석·활용 서비스: 쉼표·줄바꿈으로 나눔
+  c.strengths = c.strengths.split(/\n|,|·(?=\s)/).map(s => s.trim()).filter(Boolean).join('\n');
+  // 지표: 보유 연구장비 총 수 (비어 있으면 BEIS 등록 수)
+  let total = g('보유 연구장비 총 수');
+  c.stats = [{value: total, label: '보유 연구장비 (대)'}, {value: '', label: ''}, {value: '', label: ''}, {value: '', label: ''}];
+  c.equipment = eqRows.sort((a, b) => (+a['순번'] || 0) - (+b['순번'] || 0)).slice(0, 3).map(r => {
+    const e = {...blankEq(), featured: true, name: cellStr(r['장비명(국문)']), nameEn: cellStr(r['장비명(영문)']), maker: cellStr(r['제조사']),
+      model: cellStr(r['모델명']), year: cellStr(r['도입연도']), location: cellStr(r['설치 위치']), specs: cellStr(r['주요 사양']),
+      fields: cellStr(r['활용 분야']), items: cellStr(r['분석 가능 항목']), image: driveImg(r['장비 사진']), seq: cellStr(r['순번'])};
+    // 표준분류·사용용도·이용방법·장비 설명: 접수에 없는 항목 → BEIS 데이터에서 찾아 채움
+    const m = beisMatch(snap, c.name, e);
+    if (m?.r) {
+      Object.assign(e, {category: m.r.category || '', usage: m.r.usage || '', method: m.r.method || '', desc: m.r.desc || '', beisId: String(m.r.id), beisMatch: m.how});
+      if (!e.nameEn) e.nameEn = m.r.nameEn || '';
+    } else notes.push(`장비 「${e.name || '(이름 없음)'}」는 BEIS 데이터에서 찾지 못해 표준분류·사용용도·이용방법·설명이 비어 있습니다.`);
+    return e;
+  });
+  if (!total && snap) {
+    const core = orgCore(c.name), n = snap.items.filter(x => { const o = orgCore(x.org); return o && (o.includes(core) || (o.length >= 4 && core.includes(o))); }).length;
+    if (n) { c.stats[0].value = String(n); notes.push(`보유 장비 수가 비어 있어 BEIS 등록 수(${n})로 채웠습니다.`); }
+  }
+  if (c.equipment.length < 3) notes.push(`대표 장비가 ${c.equipment.length}종만 접수되었습니다.`);
+  if (!c.coverImage) notes.push('대표 이미지가 없습니다.');
+  c.notes = notes;
+  return c;
+}
+function sheetRows(wb, name) {
+  const ws = wb.Sheets[name]; if (!ws) throw new Error(`「${name}」 시트가 없습니다. BEIS_기관접수 파일이 맞는지 확인해 주세요.`);
+  return XLSXlib.utils.sheet_to_json(ws, {defval: '', raw: false});
+}
+$('#intake-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    await loadXLSX();
+    const wb = XLSXlib.read(await f.arrayBuffer(), {type: 'array'});
+    intake.rows = sheetRows(wb, '접수_기관').filter(r => cellStr(r['접수번호']));
+    intake.eqs = sheetRows(wb, '접수_장비');
+    $('#ink-list').innerHTML = intake.rows.map((r, i) => {
+      const nm = cellStr(r['기관명(국문)']) || cellStr(r['작성기관']), st = cellStr(r['처리상태']);
+      const n = intake.eqs.filter(x => cellStr(x['접수번호']) === cellStr(r['접수번호'])).length;
+      const on = !/보완|테스트/.test(st + nm);
+      return `<label class="ritem"><input type="checkbox" class="ink" value="${i}" ${on ? 'checked' : ''}><span><b>${esc(nm)}</b> · 장비 ${n}종</span><em>${esc(st || '상태 없음')} · ${esc(cellStr(r['접수번호']))}</em></label>`;
+    }).join('') || '<p class="hint">접수 내역이 없습니다.</p>';
+    $('#ink').hidden = false;
+  } catch (err) { alert('접수 파일 읽기 실패: ' + err.message); }
+});
+$('#ink-close').onclick = () => { $('#ink').hidden = true; };
+$('#ink-go').onclick = async () => {
+  const pick = [...document.querySelectorAll('.ink:checked')].map(c => intake.rows[+c.value]);
+  if (!pick.length) { alert('가져올 기관을 선택하세요.'); return; }
+  $('#ink-go').disabled = true;
+  const snap = await loadSnap();
+  // 처음 열 때 들어 있는 샘플 기관은 실제 접수를 넣을 때 빼도록 물어봄
+  const samples = state.companies.filter(x => /\(Sample\)/.test(x.nameEn || ''));
+  if (samples.length && confirm(`샘플 기관 ${samples.length}곳을 지우고 접수 기관만 남길까요?`)) state.companies = state.companies.filter(x => !samples.includes(x));
+  let added = 0, updated = 0;
+  for (const r of pick) {
+    const no = cellStr(r['접수번호']);
+    const c = intakeToCompany(r, intake.eqs.filter(x => cellStr(x['접수번호']) === no), snap);
+    const i = state.companies.findIndex(x => (x.receiptNo && x.receiptNo === no) || x.name.trim() === c.name.trim());
+    if (i >= 0) {
+      const old = state.companies[i];
+      // 편집기에서 직접 넣은 사진은 접수 사진이 없을 때 유지
+      ['coverImage', 'logo'].forEach(k => { if (!c[k]) c[k] = old[k]; });
+      c.equipment.forEach((e, j) => { if (!e.image && old.equipment[j]) e.image = old.equipment[j].image; });
+      c.id = old.id; state.companies[i] = c; updated++;
+    } else { state.companies.push(c); added++; }
+  }
+  state.ui.current = state.companies.findIndex(x => x.receiptNo === cellStr(pick[0]['접수번호']));
+  $('#ink-go').disabled = false; $('#ink').hidden = true;
+  renderEditor(); saveSoon(); renderPreview();
+  alert(`접수 가져오기 완료: 새 기관 ${added} · 갱신 ${updated}${snap ? '' : '\n(BEIS 데이터를 불러오지 못해 표준분류 등은 비어 있습니다)'}`);
+};
+
 /* ===================== boot ===================== */
 let state;
 (async () => {
   const saved = await loadState();
   state = saved && Array.isArray(saved.companies) ? saved : structuredClone(SAMPLE);
+  state.companies.forEach(fixCompany);
   state.ui = {...DEFAULT_UI, ...(state.ui || {})};
   state.theme = {...SAMPLE.theme, ...state.theme};
   state.catalog = {...SAMPLE.catalog, ...state.catalog};
