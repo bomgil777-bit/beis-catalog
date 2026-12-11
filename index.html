@@ -159,8 +159,8 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .in-body{position:absolute;top:95mm;left:16mm;right:16mm;bottom:10mm;display:flex;flex-direction:column;gap:4.5mm}
 .in-grid{flex:1;display:grid;grid-template-columns:50mm 1fr;gap:9mm;min-height:0}
 .in-l{min-height:0;overflow:hidden}
-.in-l .st{padding:3mm 0 3.2mm}
-.in-l .st .v{font-size:20pt}
+.in-l .st{padding:2.2mm 0 2.4mm}
+.in-l .st .v{font-size:18pt}
 .in-lb{font-weight:700;color:#1f2530;font-size:7.8pt;margin:4mm 0 1.2mm}
 .in-dist{font-size:7.8pt;line-height:1.55;max-height:22mm;overflow:hidden}
 .in-chips{display:flex;flex-wrap:wrap;gap:1.4mm}
@@ -615,7 +615,7 @@ function pIntro(c, pn) {
           ${tags(c.tags).length ? `<div class="in-lb">특화 연구분야</div><div class="in-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
         <div class="in-r">
-          <p class="sub">기관 소개</p><div class="in-txt pre fit" style="max-height:${c.infra ? 26 : 44}mm">${esc(c.intro)}</div>
+          <p class="sub">기관 소개</p><div class="in-txt pre fit" style="max-height:${c.infra ? 32 : 50}mm">${esc(c.intro)}</div>
           ${c.infra ? `<p class="sub">장비 인프라</p><div class="in-txt pre fit" style="max-height:18mm">${esc(c.infra)}</div>` : ''}
           ${svc.length ? `<p class="sub">대표 분석·활용 서비스</p><ul class="svc fit">${svc.map((s, i) => `<li><i>${pad(i + 1)}</i><span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
         </div>
