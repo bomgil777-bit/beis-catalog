@@ -248,6 +248,77 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .toc .pg{font-family:Montserrat,sans-serif;font-size:8pt;font-weight:600}
 .toc-intro{position:absolute;left:16mm;width:52mm;top:72mm;font-size:8pt;color:rgba(255,255,255,.85)}
 .toc-intro b{display:block;font-family:Montserrat,Pretendard,sans-serif;font-size:7pt;letter-spacing:.12em;margin-bottom:2mm;color:#fff}
+.toc.dense li{padding:1.3mm 0}
+.toc.dense b{font-size:8.6pt}
+.toc.dense small{display:inline;margin-left:2mm}
+.toc li.sec-beis b{font-weight:800}
+
+/* ---- BEIS 소개 (앞부분 4쪽, 부산TP 소개자료 기준) ---- */
+.bz-hero{position:absolute;top:0;left:0;right:0;height:92mm;background:linear-gradient(150deg,var(--primary),var(--accent2) 70%,var(--accent));color:#fff}
+.bz-logo{position:absolute;top:22mm;left:16mm;background:#fff;border-radius:1.2mm;padding:2.2mm 3.5mm;height:13mm;display:flex;align-items:center}
+.bz-logo img{height:8.5mm}
+.bz-head{position:absolute;left:16mm;right:16mm;bottom:9mm}
+.bz-head .in-type{margin-bottom:2mm}
+.bz-head h1{margin:0;font-size:25pt;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.bz-head .tg{font-size:11pt;font-weight:600;margin-top:2.5mm;line-height:1.5}
+.bz-head .url{font-family:Montserrat,sans-serif;font-size:7.5pt;letter-spacing:.3em;opacity:.8;margin-top:1.5mm}
+.bz-body{position:absolute;top:100mm;left:16mm;right:16mm;bottom:12mm;display:flex;flex-direction:column;gap:6mm}
+.bz-sec{display:flex;align-items:baseline;gap:3mm;border-bottom:.3mm solid var(--accent);padding-bottom:1.6mm;margin-bottom:3mm}
+.bz-sec i{font-style:normal;font-family:Montserrat,sans-serif;font-weight:800;color:var(--accent);font-size:13pt}
+.bz-sec b{font-size:12pt;color:#1f2530;font-weight:800}
+.bz-sec small{margin-left:auto;font-size:6.8pt;color:#8a9099}
+.bz-list{list-style:none;margin:0;padding:0}
+.bz-list li{position:relative;padding:1.3mm 0 1.3mm 5mm;font-size:8.6pt;color:#3a4049;line-height:1.55}
+.bz-list li::before{content:"";position:absolute;left:.5mm;top:3.3mm;width:1.6mm;height:1.6mm;background:var(--accent);border-radius:50%}
+.bz-list.sm li{font-size:7.6pt;padding:.8mm 0 .8mm 4.5mm}
+.bz-list.sm li::before{top:2.6mm;width:1.3mm;height:1.3mm}
+.bz-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.bz-kpi .st{padding:3mm 0 3.2mm}
+.bz-kpi .st:last-child{border-bottom:0}
+.bz-kpi .st .v{font-size:19pt}
+.bz-kpi .st .v small{font-size:9pt;margin-left:.5mm}
+.bz-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.bz-card{background:var(--tint);border-top:.6mm solid var(--accent);padding:3.2mm 3.6mm 3.6mm;min-height:0}
+.bz-card b{display:block;color:#1f2530;font-size:9.2pt;margin-bottom:1.2mm}
+.bz-card b em{font-style:normal;font-family:Montserrat,sans-serif;color:var(--accent);margin-right:1.5mm}
+.bz-card p{margin:0;font-size:7.6pt;line-height:1.55}
+.bz-tbl{width:100%;border-collapse:collapse;font-size:7.8pt}
+.bz-tbl th{background:var(--primary);color:#fff;font-weight:700;padding:1.8mm 2mm;text-align:left}
+.bz-tbl td{padding:1.8mm 2mm;border-bottom:.25mm solid #dfe3e8;vertical-align:top}
+.bz-tbl td.n{text-align:right;font-family:Montserrat,sans-serif;white-space:nowrap}
+.bz-tbl tr.sum td{font-weight:700;color:#1f2530;border-bottom:.4mm solid var(--primary)}
+.bz-tbl th.k,.bz-tbl td.k{color:var(--accent);font-weight:700;white-space:nowrap;width:24mm}
+.bz-tbl.kv th.k{background:var(--tint)}
+.bz-bar{height:2.2mm;background:#e6e9ee;margin-top:1mm}
+.bz-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bz-note{font-size:6.8pt;color:#8a9099;margin-top:1.5mm}
+.bz-charts{display:grid;grid-template-columns:1fr 1fr;gap:7mm 9mm}
+.bz-charts h4{margin:0 0 2.5mm;font-size:9pt;color:#1f2530}
+.bz-hb{display:grid;grid-template-columns:30mm 1fr 20mm;gap:2.5mm;align-items:center;font-size:7.6pt;padding:1.1mm 0}
+.bz-hb>div{height:3.6mm;background:#e6e9ee}
+.bz-hb i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bz-hb b{font-family:Montserrat,sans-serif;font-size:7.8pt;color:#1f2530;text-align:right;white-space:nowrap}
+.bz-hb b small{font-weight:400;color:#8a9099;font-size:6.6pt}
+.bz-sec i:empty{display:none}
+.bz-who{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.bz-who>div{border:.3mm solid var(--accent);border-top-width:1.2mm;padding:3.5mm}
+.bz-who h4{margin:0 0 2mm;color:var(--accent);font-size:10pt}
+.bz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2mm}
+.bz-steps li{background:var(--accent);color:#fff;padding:3mm 2mm;text-align:center;display:flex;flex-direction:column;gap:1mm;position:relative}
+.bz-steps li.org{background:#7d8590}
+.bz-steps li em{font-style:normal;font-family:Montserrat,sans-serif;font-size:6.3pt;letter-spacing:.1em;opacity:.85}
+.bz-steps li b{font-size:7.6pt;line-height:1.35}
+.bz-steps li small{font-size:6.3pt;opacity:.85;margin-top:auto}
+.bz-legend{display:flex;gap:4mm;font-size:6.8pt;color:#8a9099;margin-top:2mm}
+.bz-legend span::before{content:"";display:inline-block;width:2.6mm;height:2.6mm;margin-right:1.2mm;vertical-align:-.3mm;background:var(--accent)}
+.bz-legend span.org::before{background:#7d8590}
+.bz-two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.bz-hist{list-style:none;margin:0;padding:0;border-left:.4mm solid var(--accent)}
+.bz-hist li{position:relative;padding:0 0 3mm 5mm;font-size:7.8pt;line-height:1.5}
+.bz-hist li::before{content:"";position:absolute;left:-1.5mm;top:1.2mm;width:2.6mm;height:2.6mm;border-radius:50%;background:#fff;border:.4mm solid var(--accent)}
+.bz-hist b{display:block;color:var(--accent);font-family:Montserrat,Pretendard,sans-serif;font-size:8pt}
+.bz-foot{margin:auto -16mm -12mm;background:var(--primary);color:#fff;padding:5mm 16mm 6mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt}
+.bz-foot b{font-size:11pt}
 
 /* ---------- print ---------- */
 @page{size:A4;margin:0}
@@ -274,6 +345,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
       <button class="btn sm" data-act="export">JSON 백업</button>
       <label class="btn sm">JSON 불러오기<input type="file" accept=".json,application/json" id="import" hidden></label>
       <label class="btn sm primary" title="구글 시트 BEIS_기관접수를 엑셀(.xlsx)로 내려받아 선택">접수 시트 불러오기<input type="file" accept=".xlsx" id="intake-file" hidden></label>
+      <label class="btn sm" title="접수_첨부파일 폴더(또는 기관 폴더)를 고르면 접수 사진을 파일 이름으로 찾아 넣습니다">첨부 사진 폴더<input type="file" id="photo-dir" webkitdirectory multiple hidden></label>
     </div>
 
     <details class="sec" id="cat-sec">
@@ -306,6 +378,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
         </select>
       </label>
       <label><input type="checkbox" id="front"> 표지·목차 포함</label>
+      <label title="전체 카탈로그에서 목차 다음에 BEIS 소개 4쪽을 넣습니다"><input type="checkbox" id="beis"> BEIS 소개 포함</label>
       <label>확대 <input type="range" id="zoom" min="0.25" max="1" step="0.05"></label>
       <span id="warn"></span>
       <span style="margin-left:auto"></span>
@@ -354,9 +427,9 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 <script>
 /* ===================== data ===================== */
 const uid = () => Math.random().toString(36).slice(2, 9);
-const blankEq = () => ({id: uid(), name: '새 장비', nameEn: '', category: '', usage: '', method: '', maker: '', model: '', year: '', location: '', fields: '', items: '', desc: '', specs: '', image: '', featured: false});
+const blankEq = () => ({id: uid(), name: '새 장비', nameEn: '', category: '', usage: '', method: '', maker: '', model: '', year: '', location: '', fields: '', items: '', desc: '', specs: '', image: '', imageFile: '', featured: false});
 const blankCompany = () => ({
-  id: uid(), name: '새 기관', nameEn: '', type: '', tagline: '', tags: '', intro: '', infra: '', distribution: '', case1: '', case2: '', logo: '', coverImage: '', aboutImage: '',
+  id: uid(), name: '새 기관', nameEn: '', type: '', tagline: '', tags: '', intro: '', infra: '', distribution: '', case1: '', case2: '', logo: '', coverImage: '', aboutImage: '', coverFile: '', logoFile: '',
   stats: [{value: '', label: '보유 장비'}, {value: '', label: '연간 지원 건수'}, {value: '', label: '전문 인력'}, {value: '', label: '설립 연도'}],
   strengths: '', process: '이용 문의 (전화·이메일)\n장비 예약 및 상담\n시험·분석 수행\n결과 보고서 발급',
   notice: '', manager: '', phone: '', email: '', address: '', website: '', receiptNo: '', status: '', notes: [], equipment: []
@@ -413,7 +486,7 @@ const SAMPLE = {
     }
   ]
 };
-const DEFAULT_UI = {current: 0, tab: 'basic', view: 'current', zoom: 0.5, front: true};
+const DEFAULT_UI = {current: 0, tab: 'basic', view: 'current', zoom: 0.5, front: true, beis: true};
 
 /* ===================== storage (IndexedDB: 이미지가 커도 저장됨) ===================== */
 const DB = 'beis-catalog-editor', STORE = 'kv';
@@ -618,7 +691,7 @@ function pIntro(c, pn) {
         </div>
         <div class="in-r">
           <p class="sub">기관 소개</p><div class="in-txt in-intro pre fit">${esc(c.intro)}</div>
-          ${c.infra ? `<p class="sub">장비 인프라</p><div class="in-txt pre fit" style="max-height:18mm">${esc(c.infra)}</div>` : ''}
+          ${c.infra ? `<p class="sub">장비 인프라</p><div class="in-txt in-intro pre fit" style="max-height:32mm">${esc(c.infra)}</div>` : ''}
           ${svc.length ? `<p class="sub">대표 분석·활용 서비스</p><ul class="svc fit">${svc.map((s, i) => `<li><i>${pad(i + 1)}</i><span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
         </div>
       </div>
@@ -668,12 +741,140 @@ function pFront() {
       <div class="cv-web">${esc(k.publisher)}</div>
     </div></div>`;
 }
-function pToc(start) {
+// 목차: BEIS 소개(넣을 때) → 기관 순서. 기관이 많으면 줄 간격을 줄임
+function pToc(start, beisFrom) {
+  const rows = [];
+  if (beisFrom) rows.push(`<li class="sec-beis"><span class="n">00</span><span><b>부산연구장비정보시스템(BEIS) 소개</b><small>BEIS란 · 등록 장비 현황 · 주요 서비스 · 이용 절차 · 지원사업</small></span><span class="pg">${pad(beisFrom)}–${pad(beisFrom + BEIS_PAGES - 1)}</span></li>`);
+  state.companies.forEach((c, i) => rows.push(`<li><span class="n">${pad(i + 1)}</span>
+        <span><b>${esc(c.name)}</b><small>${esc(tags(c.tags).join(' · '))}</small></span><span class="pg">${pad(start + i * 4)}–${pad(start + i * 4 + 3)}</span></li>`));
   return `<div class="page toc-pg">${rh(state.catalog.title, 2, true)}
     <div class="body">${title('목차', 'TABLE OF CONTENTS')}
       <div class="toc-intro"><b>${esc(state.catalog.title)}</b>${esc(state.catalog.subtitle)}</div>
-      <ul class="toc fit">${state.companies.map((c, i) => `<li><span class="n">${pad(i + 1)}</span>
-        <span><b>${esc(c.name)}</b><small>${esc(tags(c.tags).join(' · '))}</small></span><span class="pg">${pad(start + i * 4)}–${pad(start + i * 4 + 3)}</span></li>`).join('')}</ul>
+      <ul class="toc fit ${rows.length > 14 ? 'dense' : ''}">${rows.join('')}</ul>
+    </div></div>`;
+}
+
+/* ===================== BEIS 소개 (앞부분 4쪽) ===================== */
+// 출처: 부산TP 「부산연구장비정보시스템(BEIS) 소개자료」(2026. 12., 등록 현황은 '26. 12. 14. 기준). 내용을 바꾸려면 여기만 고치면 됩니다.
+const BEIS = {
+  asOf: "'26. 12. 14. 기준",
+  tagline: '부산의 모든 연구장비, 하나의 플랫폼에서 찾고 · 묻고 · 이용하세요',
+  what: [
+    '부산 산·학·연·관이 보유한 연구장비 정보를 한곳에 모아 누구나 찾고·문의하고·이용 신청할 수 있게 돕는 온라인 장비 활용 포털',
+    '「부산광역시 연구개발장비 공동활용에 관한 조례」에 따라 운영',
+    '국가연구시설장비 공동활용 서비스(ZEUS)와 연동해 부산 장비를 한 번에 검색',
+    '유사 장비 중복 구입 방지(R&D 예산 절감)와 보유 장비의 효율적 관리·공동활용 촉진'
+  ],
+  kpi: [['237', '개', '참여 기관'], ['4,837', '점', '등록 장비'], ['1,431', '점', '공동활용 서비스 가능'], ['96.7', '%', 'ZEUS 연동 장비']],
+  services: [
+    ['장비 검색', '기관·활용용도·표준분류·지역 필터로 검색, 장비 사양·설치장소·담당자 확인, 즐겨찾기'],
+    ['장비 예약', '부산TP 장비 온라인 예약 신청 → 장비담당자 이메일 자동 알림 → 마이페이지에서 상태 확인·취소'],
+    ['수수료 지원', '장비사용 수수료 지원사업 온라인 신청, 선정·지원금 신청·만족도 조사까지 BEIS에서 처리'],
+    ['통계정보', '기관유형·지역·표준분류·활용용도별 장비 구축 현황 제공(정책 기획·연구 계획 자료)'],
+    ['자료실·커뮤니티', '참여기관 브로슈어, 웹진, 홍보영상, 공지사항, 사업공고(중기부 등 지원사업 정보), Q&A'],
+    ['기관·장비담당자', '소속 기관 장비 정보 수정·직접 등록, 장비목록 엑셀 내려받기, 들어온 예약 신청 처리']
+  ],
+  types: [
+    ['공공기관', '10', '253', 5.2, '한국해양과학기술원(169), 동남권원자력의학원(64), 부산대학교병원(8)'],
+    ['연구기관', '35', '1,583', 32.7, '(재)부산테크노파크(481), 국립수산과학원(212), 한국소재융합연구원(157)'],
+    ['대학', '44', '2,434', 50.3, '부산대학교(544), 국립부경대학교(445), 국립한국해양대학교(160)'],
+    ['기업', '148', '567', 11.7, '부산 소재 민간기업 148개사']
+  ],
+  typesSum: ['합계', '237', '4,837', 100, 'ZEUS 연동 장비 96.7%, BEIS 직접 등록 장비 3.3%'],
+  typesNote: '※ 기관명은 BEIS 등록 단위 기준(같은 대학도 본교·산학협력단 등으로 나뉘어 등록)',
+  facts: [
+    '활용범위: 공동활용 서비스 가능 1,431점(29.6%) · 공동활용 허용 가능 3,256점(67.3%)',
+    '서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 / 허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비',
+    '활용용도: 분석 1,657점(34.3%) · 시험 1,508점(31.2%)이 전체의 65%',
+    '표준분류: 기계가공·시험장비 1,219점, 화합물전처리·분석장비 1,210점, 광학·전자영상장비 647점 순',
+    '지역(설치 주소): 남구 901점, 금정구 720점, 강서구 590점, 기장군 513점, 영도구 496점 순'
+  ],
+  // 막대 그래프: [이름, 수, 비중(%) 또는 빈칸]
+  charts: [
+    ['활용범위', [['공동활용 허용 가능', 3256, 67.3], ['공동활용 서비스 가능', 1431, 29.6]], '서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 / 허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비'],
+    ['활용용도', [['분석', 1657, 34.3], ['시험', 1508, 31.2]], '분석·시험이 전체의 65%'],
+    ['표준분류 (상위 3)', [['기계가공·시험장비', 1219], ['화합물전처리·분석장비', 1210], ['광학·전자영상장비', 647]], ''],
+    ['지역 · 설치 주소 (상위 5)', [['남구', 901], ['금정구', 720], ['강서구', 590], ['기장군', 513], ['영도구', 496]], '']
+  ],
+  who: [
+    ['기업·연구자', ['필요한 장비의 보유기관·사양·담당자를 한 번에 확인', '장비를 새로 사지 않고 공동활용으로 연구개발 비용·시간 절감', '부산TP 장비 사용료 60% 지원(연 최대 600만원) 온라인 신청']],
+    ['장비 보유기관', ['보유 장비를 지역 기업·연구자에게 알리는 홍보 창구', '장비 정보 수정·담당자 지정·목록 내려받기로 장비 정보 관리', '예약 신청 이메일 알림, 실무자협의회로 기관 간 협력']],
+    ['부산시·정책', ['지역·분야별 장비 구축 현황 통계 제공', '중복 투자 방지, 신규 장비 도입·인프라 계획의 기초자료', '연구개발장비 공동활용 계획 수립·실적 평가 근거']]
+  ],
+  steps: [['장비 조회·상담', 0], ['온라인·오프라인 신청', 0], ['상담·접수\n(방법·사용료)', 1], ['시험 또는\n장비 이용', 1], ['청구서·계산서 발급', 1], ['사용료 입금', 0], ['시험성적서·\n결과보고서 발행', 1]],
+  stepNotes: [
+    '회원 가입: 기업·개인 회원으로 이용 / 장비담당자는 장비에 등록된 이메일로 가입하면 담당 장비 관리 권한이 자동으로 생김',
+    '온라인 예약은 부산테크노파크 보유 장비 대상만 적용, 다른 기관 장비는 장비 상세 화면의 담당자에게 문의',
+    '장비 이용은 사용 시작 7일 전 신청이 원칙, 일정이 취소되면 해당 기관에 반드시 예약 취소'
+  ],
+  fee: [
+    ['지원 대상', '부산 소재 중소·중견기업(공고일 기준 사업자등록증상 본사·지사·연구소 등 소재지 확인)'],
+    ['지원 내용', '부산테크노파크 연구개발장비 사용료의 60%(부가세 제외), 기업당 연 최대 600만원(최대 3회)'],
+    ['지원 절차', '① 장비사용 신청(BEIS, 장비담당자 사전 협의) → ② 지원대상 선정·통보 → ③ 장비 사용 → ④ 세금계산서 발급 후 사용료 납부 → ⑤ 지원금 신청(BEIS) → ⑥ 사용료 환급'],
+    ['신청 방법', 'BEIS 「수수료지원 > 지원신청」에서 기업회원(대표 아이디)으로 로그인해 온라인 신청']
+  ],
+  org: [
+    ['부산광역시', '공동활용 계획 수립·시행, 전담기관 지정, 사업비 지원, 공동활용 실적 평가'],
+    ['연구개발장비 운영협의회', '공동활용 계획·전담기관 지정·실적 평가 등 심의'],
+    ['(재)부산테크노파크 (전담기관)', 'BEIS 운영, 장비 DB 현행화, 실태조사, 사용료 지원, 교육·홍보'],
+    ['연구개발장비 실무자협의회', '참여기관 장비 실무자 협의체(연 3회): 활성화 방안·시스템 개선, 공동 홍보, 장비투어'],
+    ['참여기관 장비담당자', '보유 장비 정보 등록·현행화, 장비 문의·대응']
+  ],
+  history: [
+    ["'19. 12.", '부산광역시 연구장비 정보시스템 구축'],
+    ["'20. 2.", '「부산광역시 연구개발장비 공동활용에 관한 조례」 제정, 같은 해 11월 전담기관 지정'],
+    ["'20.~'21.", '시스템 고도화·개편(장비 예약 절차, 전문가 상담 서비스 구축)'],
+    ["'25. 6.~12.", '홈페이지 전면 개편(반응형 웹, 장비 예약·회원 관리·통계·방문자 분석)'],
+    ["'26.", '수수료 지원 온라인 접수 운영, 수수료지원·시험성적서 시스템 고도화']
+  ],
+  foot: ['필요한 장비, 부산에서 찾다', 'www.beis.or.kr', '문의 (재)부산테크노파크 기업지원단 051-320-3576']
+};
+const BEIS_PAGES = 4;
+const bzSec = (n, t, small = '') => `<div class="bz-sec"><i>${n}</i><b>${esc(t)}</b>${small ? `<small>${esc(small)}</small>` : ''}</div>`;
+const bzList = (a, cls = '') => `<ul class="bz-list ${cls}">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+function pBeis(k, pn) {
+  const B = BEIS, head = rh(state.catalog.title, pn);
+  if (k === 0) return `<div class="page">
+    <div class="bz-hero">${rh(state.catalog.title, pn, true)}
+      <div class="bz-logo"><img src="assets/beis-logo.png" alt="BEIS 부산연구장비정보시스템"></div>
+      <div class="bz-head"><span class="in-type">BEIS 소개</span><h1>부산연구장비정보시스템(BEIS)</h1>
+        <div class="tg">${esc(B.tagline)}</div><div class="url">WWW.BEIS.OR.KR</div></div></div>
+    <div class="bz-body">
+      <div>${bzSec('01', 'BEIS란?')}${bzList(B.what)}</div>
+      <div class="bz-kpi">${B.kpi.map(([v, u, l]) => `<div class="st"><div class="v">${esc(v)}<small>${esc(u)}</small></div><div class="l">${esc(l)}</div></div>`).join('')}</div>
+      <div class="bz-note" style="margin-top:-4mm">등록 현황 ${esc(B.asOf)}</div>
+      <div>${bzSec('03', '주요 서비스')}<div class="bz-cards">${B.services.map(([t, d], i) => `<div class="bz-card"><b><em>${pad(i + 1)}</em>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div>
+    </div></div>`;
+  if (k === 1) return `<div class="page">${head}<div class="body" style="gap:6mm">
+      ${title('등록 장비 현황', 'REGISTERED EQUIPMENT')}
+      <div>${bzSec('02', '기관유형별 등록 현황', B.asOf + ', 단위: 개, 점')}
+        <table class="bz-tbl"><tr><th>기관유형</th><th style="text-align:right">기관 수</th><th style="text-align:right">장비 수</th><th style="width:34mm">비중</th><th>장비가 많은 기관(장비 수)</th></tr>
+        ${B.types.map(r => `<tr><td class="k">${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}%<div class="bz-bar"><span style="width:${r[3]}%"></span></div></td><td>${esc(r[4])}</td></tr>`).join('')}
+        <tr class="sum"><td>${B.typesSum[0]}</td><td class="n">${B.typesSum[1]}</td><td class="n">${B.typesSum[2]}</td><td>${B.typesSum[3]}%</td><td>${esc(B.typesSum[4])}</td></tr></table>
+        <div class="bz-note">${esc(B.typesNote)}</div></div>
+      <div>${bzSec('', '활용범위 · 용도 · 분류 · 지역', B.asOf + ', 단위: 점')}
+        <div class="bz-charts">${B.charts.map(([t, rows, note]) => { const mx = Math.max(...rows.map(r => r[1]));
+          return `<div><h4>${esc(t)}</h4>${rows.map(([l, v, pc]) => `<div class="bz-hb"><span>${esc(l)}</span><div><i style="width:${(v / mx * 100).toFixed(1)}%"></i></div><b>${v.toLocaleString()}${pc != null ? `<small> ${pc}%</small>` : ''}</b></div>`).join('')}${note ? `<div class="bz-note">${esc(note)}</div>` : ''}</div>`; }).join('')}</div></div>
+    </div></div>`;
+  if (k === 2) return `<div class="page">${head}<div class="body" style="gap:8mm">
+      ${title('활용과 이용 절차', 'HOW TO USE')}
+      <div>${bzSec('04', '누가, 어떻게 활용하나요?')}
+        <div class="bz-who">${B.who.map(([t, a]) => `<div><h4>${esc(t)}</h4>${bzList(a, 'sm')}</div>`).join('')}</div></div>
+      <div>${bzSec('05', '장비 이용 절차')}
+        <ol class="bz-steps">${B.steps.map(([t, o], i) => `<li class="${o ? 'org' : ''}"><em>STEP ${i + 1}</em><b class="pre">${esc(t)}</b><small>${o ? '보유기관' : '신청자'}</small></li>`).join('')}</ol>
+        <div class="bz-legend"><span>신청자(기업·연구자)</span><span class="org">장비 보유기관</span></div>
+        <div style="margin-top:4mm">${bzList(B.stepNotes, 'sm')}</div></div>
+    </div></div>`;
+  return `<div class="page">${head}<div class="body" style="gap:7mm">
+      ${title('지원사업과 추진 체계', 'SUPPORT & HISTORY')}
+      <div>${bzSec('06', '연구개발장비 공동활용 지원사업', '장비사용 수수료 지원')}
+        <table class="bz-tbl kv">${B.fee.map(([a, b]) => `<tr><th class="k">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></div>
+      <div>${bzSec('07', '추진 체계 및 연혁')}
+        <div class="bz-two">
+          <table class="bz-tbl kv">${B.org.map(([a, b]) => `<tr><th class="k" style="width:30mm;white-space:normal">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>
+          <ul class="bz-hist">${B.history.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
+        </div></div>
+      <div class="bz-foot"><b>${esc(B.foot[0])}</b><span>${esc(B.foot[1])}</span><span>${esc(B.foot[2])}</span></div>
     </div></div>`;
 }
 
@@ -682,10 +883,13 @@ let renderTimer;
 const renderSoon = () => { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreview, 250); };
 
 function renderPreview() {
-  const ui = state.ui, front = ui.front, start = front ? 3 : 1;
+  // 전체 카탈로그: 표지(1) · 목차(2) · BEIS 소개(3~6) · 기관별 4쪽
+  const ui = state.ui, front = ui.front, beis = ui.view === 'all' && ui.beis;
+  const beisFrom = beis ? (front ? 3 : 1) : 0, start = (front ? 3 : 1) + (beis ? BEIS_PAGES : 0);
   const out = [];
   const wrap = (label, html) => out.push(`<div class="pw"><div class="pw-label">${label}</div>${html}</div>`);
-  if (ui.view === 'all' && front) { wrap('표지', pFront()); wrap('목차', pToc(start)); }
+  if (ui.view === 'all' && front) { wrap('표지', pFront()); wrap('목차', pToc(start, beisFrom)); }
+  if (beis) for (let k = 0; k < BEIS_PAGES; k++) wrap(`BEIS 소개 · p${beisFrom + k}`, pBeis(k, beisFrom + k));
   const list = ui.view === 'all' ? state.companies.map((c, i) => [c, i]) : (cur() ? [[cur(), ui.current]] : []);
   for (const [c, i] of list) {
     const p = start + i * 4, nm = esc(c.name);
@@ -770,9 +974,10 @@ $('#import').addEventListener('change', async e => {
   e.target.value = '';
 });
 
-function syncBar() { $('#view').value = state.ui.view; $('#front').checked = state.ui.front; $('#zoom').value = state.ui.zoom; }
+function syncBar() { $('#view').value = state.ui.view; $('#front').checked = state.ui.front; $('#beis').checked = state.ui.beis; $('#zoom').value = state.ui.zoom; }
 $('#view').onchange = e => { state.ui.view = e.target.value; saveSoon(); renderPreview(); };
 $('#front').onchange = e => { state.ui.front = e.target.checked; saveSoon(); renderPreview(); };
+$('#beis').onchange = e => { state.ui.beis = e.target.checked; saveSoon(); renderPreview(); };
 $('#zoom').oninput = e => { state.ui.zoom = +e.target.value; $('#preview').style.zoom = state.ui.zoom; };
 $('#zoom').onchange = () => saveSoon();
 $('#print').onclick = () => {
@@ -968,6 +1173,8 @@ async function loadXLSX() {
 }
 const cellStr = v => String(v ?? '').trim();
 // "파일명.png https://drive.google.com/file/d/ID/view" → 드라이브 미리보기 주소
+// 같은 칸의 파일 이름 (첨부 사진 폴더에서 찾을 때 씀)
+const cellFile = v => cellStr(v).split(/\s+https?:\/\//)[0].trim();
 function driveImg(v) {
   const m = cellStr(v).match(/https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/);
   return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w2000` : '';
@@ -1013,7 +1220,8 @@ function intakeToCompany(row, eqRows, snap) {
     tags: g('특화 연구분야'), strengths: g('대표 분석·활용 서비스'), case1: g('우수 활용사례①'), case2: g('우수 활용사례②'),
     manager: [g('담당부서'), [g('담당자 성명'), g('담당자 직위')].filter(Boolean).join(' ')].filter(Boolean).join(' · '),
     phone: g('담당자 전화'), email: g('담당자 이메일'), website: g('홈페이지'), address: g('소재지'),
-    coverImage: driveImg(row['대표 이미지']), logo: driveImg(row['기관 로고']), notice: ''});
+    coverImage: driveImg(row['대표 이미지']), logo: driveImg(row['기관 로고']), notice: '',
+    coverFile: cellFile(row['대표 이미지']), logoFile: cellFile(row['기관 로고'])});
   // 한 줄 소개: 접수에 없는 항목 → 주요 미션·소개 첫 문장
   c.tagline = firstSentence(c.intro);
   if (c.tagline) notes.push('한 줄 소개는 「주요 미션·소개」 첫 문장으로 채웠습니다. 기관 확인이 필요합니다.');
@@ -1032,7 +1240,7 @@ function intakeToCompany(row, eqRows, snap) {
   c.equipment = eqRows.sort((a, b) => (+a['순번'] || 0) - (+b['순번'] || 0)).slice(0, 3).map(r => {
     const e = {...blankEq(), featured: true, name: cellStr(r['장비명(국문)']), nameEn: cellStr(r['장비명(영문)']), maker: cellStr(r['제조사']),
       model: cellStr(r['모델명']), year: cellStr(r['도입연도']), location: cellStr(r['설치 위치']), specs: cellStr(r['주요 사양']),
-      fields: cellStr(r['활용 분야']), items: cellStr(r['분석 가능 항목']), image: driveImg(r['장비 사진']), seq: cellStr(r['순번'])};
+      fields: cellStr(r['활용 분야']), items: cellStr(r['분석 가능 항목']), image: driveImg(r['장비 사진']), imageFile: cellFile(r['장비 사진']), seq: cellStr(r['순번'])};
     // 표준분류·사용용도·이용방법·장비 설명: 접수에 없는 항목 → BEIS 데이터에서 찾아 채움
     const m = beisMatch(snap, c.name, e);
     if (m?.r) {
@@ -1047,6 +1255,7 @@ function intakeToCompany(row, eqRows, snap) {
   }
   if (c.equipment.length < 3) notes.push(`대표 장비가 ${c.equipment.length}종만 접수되었습니다.`);
   if (!c.coverImage) notes.push('대표 이미지가 없습니다.');
+  else notes.push('사진은 구글 드라이브 주소로 불러왔습니다. 미리보기에 사진이 안 보이면 위쪽 「첨부 사진 폴더」로 접수_첨부파일 폴더를 골라 넣어 주세요.');
   c.notes = notes;
   return c;
 }
@@ -1071,6 +1280,30 @@ $('#intake-file').addEventListener('change', async e => {
   } catch (err) { alert('접수 파일 읽기 실패: ' + err.message); }
 });
 $('#ink-close').onclick = () => { $('#ink').hidden = true; };
+// 첨부 사진 폴더: 접수 시트의 파일 이름(없으면 「기관명_대표이미지」 같은 규칙)으로 사진을 찾아 이 브라우저에 저장
+$('#photo-dir').addEventListener('change', async e => {
+  const files = [...e.target.files].filter(f => /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name)); e.target.value = '';
+  if (!files.length) { alert('고른 폴더에 사진 파일이 없습니다.'); return; }
+  const key = s => String(s || '').normalize('NFC').replace(/\s+/g, '').toLowerCase();
+  const base = s => key(s).replace(/\.[a-z0-9]+$/, '');
+  const byName = new Map(files.map(f => [key(f.name), f]));
+  const find = (fname, c, suffix) => byName.get(key(fname)) || files.find(f => base(f.name) === key(c.name) + '_' + suffix);
+  let n = 0; const missing = [], done = [];
+  $('#status').textContent = '사진 넣는 중…';
+  for (const c of state.companies) {
+    const slots = [['coverImage', c.coverFile, '대표이미지', 1800, c], ['logo', c.logoFile, '로고', 800, c],
+      ...c.equipment.slice(0, 3).map((x, j) => ['image', x.imageFile, `장비${x.seq || j + 1}_사진1`, 1800, x])];
+    let hit = 0;
+    for (const [k, fname, suf, max, obj] of slots) {
+      const f = find(fname, c, suf); if (!f) continue;
+      try { obj[k] = await readImage(f, max); hit++; } catch (err) { missing.push(`${c.name}: ${f.name} (읽기 실패)`); }
+    }
+    n += hit; if (hit) done.push(`${c.name}: ${hit}장`);
+  }
+  renderEditor(); saveSoon(); renderPreview();
+  alert(n ? `사진 ${n}장을 넣었습니다.\n${done.join('\n')}` + (missing.length ? `\n\n${missing.join('\n')}` : '')
+          : '맞는 사진을 찾지 못했습니다. 접수_첨부파일 폴더(또는 그 안의 기관 폴더)를 골랐는지 확인해 주세요.');
+});
 $('#ink-go').onclick = async () => {
   const pick = [...document.querySelectorAll('.ink:checked')].map(c => intake.rows[+c.value]);
   if (!pick.length) { alert('가져올 기관을 선택하세요.'); return; }
