@@ -177,7 +177,7 @@ async function readPdf(file) {
           if (bw * bh > vp.width * vp.height * 0.8) continue;                            // 쪽 전체 배경 (글자가 겹쳐 있음)
           if (boxes.some(b => Math.abs(b.x0 - x0) < 4 && Math.abs(b.y0 - y0) < 4)) continue;
           if (name) seen[name] = (seen[name] || new Set()).add(pn);
-          boxes.push({x0, y0, x1, y1, name});
+          boxes.push({x0, y0, x1, y1, name, ctm: ctm.slice()});
         }
       }
       if (!boxes.length) continue;
@@ -186,10 +186,15 @@ async function readPdf(file) {
       boxes.sort((p, q) => (p.y0 - q.y0) || (p.x0 - q.x0));
       let n = 0;
       for (const b of boxes) {
-        const w = Math.round(b.x1 - b.x0), h = Math.round(b.y1 - b.y0);
-        const c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
-        c2.getContext('2d').drawImage(cv, b.x0, b.y0, w, h, 0, 0, w, h);
-        const blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', 0.9));
+        // PDF 안의 원본 사진을 그대로 꺼냄 (안 되면 쪽 그림에서 잘라 냄)
+        let c2 = nativeImage(page, b);
+        const cw = Math.round(b.x1 - b.x0), ch = Math.round(b.y1 - b.y0);
+        if (!c2 || c2.width * c2.height < cw * ch) {
+          c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch;
+          c2.getContext('2d').drawImage(cv, b.x0, b.y0, cw, ch, 0, 0, cw, ch);
+        }
+        const w = c2.width, h = c2.height;
+        const blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', 0.92));
         const id = `p${String(pn).padStart(2, '0')}_${String(++n).padStart(2, '0')}`;
         found.push({id, page: pn, w, h, blob, name: b.name, caption: captionFor(items, b, SC)});
       }
@@ -208,6 +213,30 @@ async function readPdf(file) {
     done('#s1', true); $('#openGal').disabled = false; $('#copyPrompt').disabled = false;
     refresh();
   } catch (e) { console.error(e); msg('#m1', 'PDF를 읽지 못했습니다: ' + e.message, true); }
+}
+
+function nativeImage(page, b) {
+  try {
+    const m = b.ctm;
+    if (!b.name || Math.abs(m[1]) > 1e-3 || Math.abs(m[2]) > 1e-3) return null;   // 비스듬히 놓인 사진은 잘라 내기로
+    const o = (b.name.startsWith('g_') ? page.commonObjs : page.objs).get(b.name);
+    let src, w, h;
+    if (o.bitmap) { src = o.bitmap; w = src.width; h = src.height; }
+    else if (o.data && (o.kind === 2 || o.kind === 3)) {
+      w = o.width; h = o.height; const px = new Uint8ClampedArray(w * h * 4);
+      if (o.kind === 3) px.set(o.data);
+      else for (let i = 0, j = 0; i < w * h; i++) { px[j++] = o.data[i * 3]; px[j++] = o.data[i * 3 + 1]; px[j++] = o.data[i * 3 + 2]; px[j++] = 255; }
+      src = document.createElement('canvas'); src.width = w; src.height = h; src.getContext('2d').putImageData(new ImageData(px, w, h), 0, 0);
+    } else return null;
+    const k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    // 쪽에 뒤집어 놓은 사진은 같은 방향으로 (좌우: a<0, 상하: 화면 기준 d>0)
+    if (m[0] < 0) { x.translate(c.width, 0); x.scale(-1, 1); }
+    if (m[3] > 0) { x.translate(0, c.height); x.scale(1, -1); }
+    x.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  } catch (e) { return null; }
 }
 
 // 사진 바로 아래(28pt 안)에서 가로 가운데가 사진 폭 안에 드는 글을 설명으로
