@@ -717,7 +717,7 @@ function pEquip(c, e, i, pn) {
         <div>${meta.length ? `<div class="meta">${meta.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join('')}</div>` : ''}</div>
         <div class="eqp-r">
           ${e.fields ? `<div class="specs-t">활용 분야</div><div class="eqp-box pre fit">${esc(e.fields)}</div>` : ''}
-          ${e.items ? `<div class="specs-t">분석 가능 항목</div><div class="eqp-box pre fit">${esc(e.items)}</div>` : ''}
+          ${e.items ? `<div class="specs-t">분석 가능 항목</div><div class="eqp-box pre fit" style="max-height:40mm">${esc(e.items)}</div>` : ''}
         </div>
       </div>
       ${e.specs ? `<div class="specs-t" style="margin-top:4mm">주요 사양</div><div class="specs pre fit">${esc(e.specs)}</div>` : '<div style="flex:1"></div>'}
