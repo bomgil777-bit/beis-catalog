@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연구장비 카탈로그 편집기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap">
 <style>
 :root{--ui-bg:#f4f6f9;--ui-line:#dfe3ea;--ui-text:#1f2733;--ui-sub:#6b7484;--ui-brand:#1f5eff}
 *{box-sizing:border-box}
@@ -319,6 +320,57 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .bz-hist b{display:block;color:var(--accent);font-family:Montserrat,Pretendard,sans-serif;font-size:8pt}
 .bz-foot{margin:auto -16mm -12mm;background:var(--primary);color:#fff;padding:5mm 16mm 6mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt}
 .bz-foot b{font-size:11pt}
+
+
+/* ---- 표지·목차 (다크 네이비 + 일렉트릭 블루, 원형 라인) ---- */
+.nv{--nv-blue:color-mix(in srgb,var(--accent2) 45%,#2f4dff);--nv-dark:#060a1a;color:#fff;background:var(--nv-dark)}
+.nv .rh{color:rgba(255,255,255,.6)}
+.nv-bg{position:absolute;inset:0}
+.nv-cover .nv-bg{background:radial-gradient(90mm 90mm at 105mm 128mm,color-mix(in srgb,var(--nv-blue) 45%,transparent),transparent 72%),radial-gradient(160mm 140mm at 210mm 0,color-mix(in srgb,var(--nv-blue) 70%,transparent),transparent 70%),linear-gradient(170deg,#05081a 0%,#0a1236 50%,var(--nv-blue) 100%)}
+.nv-photo{position:absolute;top:0;left:0;right:0;height:175mm;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);--duo:var(--nv-blue)}
+.nv-photo>.ph{position:absolute;inset:0}
+.nv-photo.duo::after{opacity:.72}
+.nv-photo .ph.empty{background:transparent;color:transparent}
+.nv-rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nv-rings circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:.25}
+.nv-rings circle.d{stroke-dasharray:1.2 1.4;stroke:rgba(255,255,255,.4)}
+.nv-rings circle.solid{stroke:rgba(255,255,255,.14);fill:rgba(255,255,255,.035)}
+.nv-plus{position:absolute;width:7mm;height:7mm;margin:-3.5mm 0 0 -3.5mm;border-radius:50%;background:#fff;color:var(--nv-blue);display:flex;align-items:center;justify-content:center;font:700 12pt/1 Montserrat,sans-serif;box-shadow:0 0 0 1.5mm rgba(255,255,255,.12)}
+.nv-top{position:absolute;top:13mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-size:7pt;letter-spacing:.06em;color:rgba(255,255,255,.75);z-index:2}
+.nv-center{position:absolute;left:20mm;right:20mm;top:96mm;text-align:center;z-index:2}
+.nv-kicker{font:500 7pt Montserrat,Pretendard,sans-serif;letter-spacing:.32em;color:rgba(255,255,255,.75);text-transform:uppercase}
+.nv-title{margin:4mm 0 0;font-weight:700;line-height:1.1;letter-spacing:-.035em}
+.nv-sub{font-size:10pt;line-height:1.6;color:rgba(255,255,255,.82);margin:5mm auto 0;max-width:130mm;font-weight:400}
+.nv-pill{display:inline-flex;align-items:center;gap:4mm;margin-top:8mm;background:#fff;color:#16205a;border-radius:99px;padding:1.2mm 1.2mm 1.2mm 5mm;font:600 8pt Montserrat,Pretendard,sans-serif;letter-spacing:.02em}
+.nv-pill i{width:7mm;height:7mm;border-radius:50%;background:var(--nv-blue);display:flex;align-items:center;justify-content:center}
+.nv-pill svg,.nv-arrow{width:3.4mm;height:3.4mm;stroke:#fff;fill:none;stroke-width:1.6}
+.nv-stats{position:absolute;left:16mm;right:16mm;bottom:24mm;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;z-index:2}
+.nv-stats>div{border-top:.3mm solid rgba(255,255,255,.4);padding-top:3mm}
+.nv-num{font:200 36pt/1 Montserrat,sans-serif;letter-spacing:-.04em}
+.nv-num small{font-size:13pt;font-weight:300;margin-left:1.5mm;letter-spacing:0}
+.nv-lb{font-size:8pt;color:rgba(255,255,255,.8);margin-top:2mm}
+.nv-foot{position:absolute;left:16mm;right:16mm;bottom:11mm;display:flex;justify-content:space-between;font:500 6.8pt Montserrat,Pretendard,sans-serif;letter-spacing:.24em;color:rgba(255,255,255,.65);text-transform:uppercase;z-index:2}
+/* 목차 */
+.nv-toc .nv-bg{background:radial-gradient(150mm 150mm at 30mm 20mm,color-mix(in srgb,var(--nv-blue) 90%,#fff 4%),transparent 75%),linear-gradient(165deg,var(--nv-blue) 0%,#14228a 42%,#060a1a 100%)}
+.nv-tl{position:absolute;top:24mm;left:16mm;width:66mm;bottom:14mm;display:flex;flex-direction:column;z-index:2}
+.nv-tl h2{margin:3mm 0 0;font-size:30pt;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.nv-tl .nv-sub{text-align:left;margin:5mm 0 0;font-size:8.6pt}
+.nv-big{margin-top:auto}
+.nv-big .nv-num{font-size:64pt}
+.nv-big .nv-num small{font-size:20pt}
+.nv-big .nv-lb{font-size:11pt;line-height:1.4;margin:1mm 0 6mm;color:#fff;font-weight:300}
+.nv-tr{position:absolute;top:24mm;left:92mm;right:16mm;bottom:14mm;display:flex;flex-direction:column;z-index:2}
+.nv-lead{font-size:11.5pt;line-height:1.5;font-weight:300;color:#fff;margin:0 0 7mm;letter-spacing:-.01em}
+.nv-list{list-style:none;margin:0;padding:0;flex:1;overflow:hidden;border-top:.25mm solid rgba(255,255,255,.35)}
+.nv-list li{display:grid;grid-template-columns:7mm 1fr auto;gap:2.5mm;align-items:start;padding:3mm 0;border-bottom:.25mm solid rgba(255,255,255,.35)}
+.nv-list .nv-arrow{width:4.2mm;height:4.2mm;stroke:rgba(255,255,255,.8);stroke-width:1.1;margin-top:.6mm}
+.nv-list b{display:block;font-size:9.6pt;font-weight:500;line-height:1.35}
+.nv-list small{display:block;font-size:6.8pt;color:rgba(255,255,255,.65);margin-top:.6mm}
+.nv-list .pg{font:500 8pt Montserrat,sans-serif;color:rgba(255,255,255,.85);padding-top:.5mm}
+.nv-list li.lead b{font-weight:700}
+.nv-list.dense li{padding:1.6mm 0}
+.nv-list.dense b{font-size:8.4pt}
+.nv-list.dense small{display:none}
 
 /* ---------- print ---------- */
 @page{size:A4;margin:0}
@@ -725,33 +777,53 @@ function pEquip(c, e, i, pn) {
     </div></div>`;
 }
 
+const ARROW = '<svg class="nv-arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
+// 원형 라인 장식: 중심(cx, cy)과 반지름(mm)
+const rings = list => `<svg class="nv-rings" viewBox="0 0 210 297" preserveAspectRatio="none">${list.map(([cx, cy, r, c]) => `<circle cx="${cx}" cy="${cy}" r="${r}" class="${c || ''}"/>`).join('')}</svg>`;
+const plusAt = (cx, cy, r, deg) => { const a = deg * Math.PI / 180; return `<span class="nv-plus" style="left:${cx + r * Math.cos(a)}mm;top:${cy + r * Math.sin(a)}mm">+</span>`; };
+function frontStats() {
+  const orgs = state.companies.length, eq = state.companies.reduce((n, c) => n + keyEq(c).length, 0);
+  return {orgs, eq};
+}
 function pFront() {
-  const k = state.catalog, eqn = state.companies.reduce((a, c) => a + c.equipment.length, 0);
-  return `<div class="page">
-    <div class="fr-top duo">${img(k.coverImage)}</div><div class="cv-bar"></div><div class="fr-year">${esc(k.year)}</div>
-    <div class="cv-bot">
-      <div class="cv-row"><span>${esc(k.publisher)}</span><span>Research Equipment Catalog</span><span>${esc(k.year)}</span></div>
-      <div class="cv-title">
-        <div class="k">RESEARCH EQUIPMENT</div>
-        <h1 style="font-size:${(k.title || '').length > 12 ? 24 : 30}pt">${esc(k.title)}</h1>
-        <div class="yr">${esc(k.year)}</div>
-        ${k.subtitle ? `<div class="tg pre">${esc(k.subtitle)}</div>` : ''}
-        <div class="cv-chips"><span>${state.companies.length}개 기관</span><span>${eqn}종 장비</span></div>
-      </div>
-      <div class="cv-web">${esc(k.publisher)}</div>
-    </div></div>`;
+  const k = state.catalog, {orgs, eq} = frontStats(), t = k.title || '', fs = t.length > 16 ? 26 : t.length > 10 ? 32 : 38;
+  return `<div class="page nv nv-cover"><div class="nv-bg"></div>
+    ${k.coverImage ? `<div class="nv-photo duo">${img(k.coverImage)}</div>` : ''}
+    ${rings([[105, 128, 78, 'solid'], [105, 128, 96, 'd'], [105, 128, 122], [12, 60, 70, 'd']])}
+    ${plusAt(105, 128, 96, 200)}${plusAt(105, 128, 96, -25)}
+    <div class="nv-top"><span>${esc(k.publisher)}</span><span>${esc(k.year)}</span></div>
+    <div class="nv-center">
+      <div class="nv-kicker">Research Equipment Catalog</div>
+      <h1 class="nv-title" style="font-size:${fs}pt">${esc(t)}</h1>
+      ${k.subtitle ? `<div class="nv-sub pre">${esc(k.subtitle)}</div>` : ''}
+      <div class="nv-pill">${esc(BEIS.foot[1])}<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></div>
+    </div>
+    <div class="nv-stats">
+      <div><div class="nv-num">${orgs}<small>개</small></div><div class="nv-lb">수록 기관</div></div>
+      <div><div class="nv-num">${eq}<small>종</small></div><div class="nv-lb">대표 연구장비</div></div>
+      <div><div class="nv-num">${esc(k.year)}</div><div class="nv-lb">발행 연도</div></div>
+    </div>
+    <div class="nv-foot"><span>Busan Research Equipment</span><span>${esc(k.publisher)}</span></div>
+  </div>`;
 }
 // 목차: BEIS 소개(넣을 때) → 기관 순서. 기관이 많으면 줄 간격을 줄임
 function pToc(start, beisFrom) {
-  const rows = [];
-  if (beisFrom) rows.push(`<li class="sec-beis"><span class="n">00</span><span><b>부산연구장비정보시스템(BEIS) 소개</b><small>BEIS란 · 등록 장비 현황 · 주요 서비스 · 이용 절차 · 지원사업</small></span><span class="pg">${pad(beisFrom)}–${pad(beisFrom + BEIS_PAGES - 1)}</span></li>`);
-  state.companies.forEach((c, i) => rows.push(`<li><span class="n">${pad(i + 1)}</span>
-        <span><b>${esc(c.name)}</b><small>${esc(tags(c.tags).join(' · '))}</small></span><span class="pg">${pad(start + i * 4)}–${pad(start + i * 4 + 3)}</span></li>`));
-  return `<div class="page toc-pg">${rh(state.catalog.title, 2, true)}
-    <div class="body">${title('목차', 'TABLE OF CONTENTS')}
-      <div class="toc-intro"><b>${esc(state.catalog.title)}</b>${esc(state.catalog.subtitle)}</div>
-      <ul class="toc fit ${rows.length > 14 ? 'dense' : ''}">${rows.join('')}</ul>
-    </div></div>`;
+  const rows = [], {orgs, eq} = frontStats();
+  if (beisFrom) rows.push(`<li class="lead">${ARROW}<span><b>부산연구장비정보시스템(BEIS) 소개</b><small>BEIS란 · 등록 장비 현황 · 주요 서비스 · 이용 절차 · 지원사업</small></span><span class="pg">${pad(beisFrom)}–${pad(beisFrom + BEIS_PAGES - 1)}</span></li>`);
+  state.companies.forEach((c, i) => rows.push(`<li>${ARROW}<span><b>${esc(c.name)}</b><small>${esc(tags(c.tags).join(' · '))}</small></span><span class="pg">${pad(start + i * 4)}–${pad(start + i * 4 + 3)}</span></li>`));
+  return `<div class="page nv nv-toc"><div class="nv-bg"></div>
+    ${rings([[-10, 250, 70, 'solid'], [-10, 250, 92, 'd'], [-10, 250, 118]])}
+    ${rh(state.catalog.title, 2, true)}
+    <div class="nv-tl">
+      <div class="nv-kicker">Contents</div><h2>목차</h2>
+      <div class="nv-big"><div class="nv-num">${orgs}<small>개 기관</small></div>
+        <div class="nv-lb">기관이 보유한<br>대표 연구장비 ${eq}종</div></div>
+    </div>
+    <div class="nv-tr">
+      <p class="nv-lead">${esc(state.catalog.subtitle || state.catalog.title)}</p>
+      <ul class="nv-list fit ${rows.length > 12 ? 'dense' : ''}">${rows.join('')}</ul>
+    </div>
+  </div>`;
 }
 
 /* ===================== BEIS 소개 (앞부분 4쪽) ===================== */
