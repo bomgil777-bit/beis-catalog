@@ -62,3 +62,13 @@ beis.or.kr(부산연구장비정보시스템)에 등록된 장비 정보와 기�
 | `data/equipment.json` | beis 장비 동기화 데이터 (자동 생성) |
 | `scripts/sync-beis.ps1` | 동기화 스크립트 |
 | `server.ps1`, `start.bat` | PC용 로컬 서버 |
+
+## 웹진 편집기 (webzine/)
+https://bomgil777-bit.github.io/beis-catalog/webzine/
+기관 팜플렛 PDF로 BEIS 웹진 본문 HTML을 만듭니다. API 키 없이 씁니다.
+1. PDF를 끌어다 놓으면 사진이 설명(사진 아래 글)과 함께 뽑힙니다 (브라우저 안에서만 처리, 밖으로 안 나감)
+2. 「기사 요청문 복사」 → Claude·ChatGPT·Gemini 대화창에 붙여 넣기 → 답변을 「원고 붙여 넣기」에
+3. 미리보기에서 글자 클릭해 고치기, 사진 클릭해 바꾸기, 덩어리 위/아래/삭제
+4. 사진 내려받기(zip) → 관리자 BEIS → 자료목록에 01번부터 올리기 → 자료목록 화면 긁어 붙여 「주소 넣기」
+5. 「본문 HTML 복사」 → 웹진 편집 「본문」 칸에 붙여 넣고 저장
+작업 내용은 브라우저에 자동 저장되고, 사진은 같은 PDF를 다시 넣으면 다시 연결됩니다.
