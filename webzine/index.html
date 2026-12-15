@@ -57,7 +57,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>BEIS 웹진 편집기</h1><small>팜플렛 PDF → 웹진 본문 HTML</small><span class="sp"></span>
+<header><h1>BEIS 웹진 편집기</h1><small>팜플렛 PDF → 웹진 본문 HTML · v2 원본 화질</small><span class="sp"></span>
   <button class="g" id="new">새로 시작</button></header>
 
 <aside id="side">
@@ -196,7 +196,7 @@ async function readPdf(file) {
         const w = c2.width, h = c2.height;
         const blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', 0.92));
         const id = `p${String(pn).padStart(2, '0')}_${String(++n).padStart(2, '0')}`;
-        found.push({id, page: pn, w, h, blob, name: b.name, caption: captionFor(items, b, SC)});
+        found.push({id, page: pn, w, h, blob, name: b.name, native: c2.dataset.n === '1', caption: captionFor(items, b, SC)});
       }
       page.cleanup();
     }
@@ -234,7 +234,7 @@ function nativeImage(page, b) {
     // 쪽에 뒤집어 놓은 사진은 같은 방향으로 (좌우: a<0, 상하: 화면 기준 d>0)
     if (m[0] < 0) { x.translate(c.width, 0); x.scale(-1, 1); }
     if (m[3] > 0) { x.translate(0, c.height); x.scale(1, -1); }
-    x.drawImage(src, 0, 0, c.width, c.height);
+    x.drawImage(src, 0, 0, c.width, c.height); c.dataset.n = '1';
     return c;
   } catch (e) { return null; }
 }
@@ -444,7 +444,7 @@ function pick(path) {
 function openGal(title) {
   const used = new Set(order());
   $('#galTitle').textContent = title;
-  $('#galGrid').innerHTML = Object.values(photos).map(p => `<figure data-id="${p.id}" class="${used.has(p.id) ? 'used' : ''}"><img src="${p.url}"><figcaption><em>${p.id}</em>${p.page}쪽 · ${E(p.caption || '설명 없음')}</figcaption></figure>`).join('');
+  $('#galGrid').innerHTML = Object.values(photos).map(p => `<figure data-id="${p.id}" class="${used.has(p.id) ? 'used' : ''}"><img src="${p.url}"><figcaption><em>${p.id}</em>${p.page}쪽 · ${p.w}×${p.h}px${p.native ? '' : ' (잘라 냄)'}<br>${E(p.caption || '설명 없음')}</figcaption></figure>`).join('');
   $('#gal').classList.add('on');
 }
 $('#openGal').onclick = () => { picking = null; openGal('사진 모음 (초록 테두리 = 본문에 쓰는 사진)'); };
