@@ -55,13 +55,13 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 #gal figure.used{border-color:#16a34a}
 #gal figure img{width:100%;height:130px;object-fit:contain;background:#e9edf2;display:block}
 #gal figcaption{padding:6px 8px;font-size:12px;line-height:1.35}
-.gr{font-size:11px;padding:0 6px;border-radius:8px;color:#fff;margin-right:2px}.gA{background:#16a34a}.gB{background:#d97706}.gC{background:#9ca3af}
+.gr{font-size:11px;padding:0 6px;border-radius:8px;color:#fff;margin-right:2px}.gA{background:#16a34a}.gB{background:#d97706}.gC{background:#9ca3af}.gD{background:#6b21a8}
 #gal figcaption em{font-style:normal;color:#1f4fd8;font-weight:600;margin-right:4px}
 .empty{position:absolute;inset:0;display:grid;place-items:center;color:#6b7280;text-align:center;padding:40px;font-size:15px}
 </style>
 </head>
 <body>
-<header><h1>BEIS 웹진 편집기</h1><small>팜플렛 PDF → 웹진 본문 HTML · v3 원본 화질·썸네일</small><span class="sp"></span>
+<header><h1>BEIS 웹진 편집기</h1><small>팜플렛 PDF → 웹진 본문 HTML · v4 장식 그림 거르기·사진 목록 이미지</small><span class="sp"></span>
   <button class="g" id="new">새로 시작</button></header>
 
 <aside id="side">
@@ -74,6 +74,8 @@ label.chk{display:block;font-size:12px;margin:4px 0}
   <div class="step" id="s2"><h2><b>2</b>기사 요청문 복사</h2>
     <p>버튼을 누른 뒤 Claude·ChatGPT·Gemini 대화창에 붙여 넣으세요. 팜플렛 글과 사진 목록, 웹진 작성 규칙이 들어 있습니다.</p>
     <button id="copyPrompt" disabled>기사 요청문 복사</button>
+    <p style="margin-top:8px">더 잘 고르게 하려면 <b>사진 목록 이미지</b>도 받아 대화창에 함께 첨부하세요 (AI가 사진을 직접 보고 고름).</p>
+    <div id="sheets"></div>
     <div class="msg" id="m2"></div>
   </div>
 
@@ -113,7 +115,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 <main id="main">
   <iframe id="pv" title="미리보기"></iframe>
   <div class="empty" id="empty">① PDF를 넣고 ② 요청문을 AI에 붙여 넣은 뒤 ③ 답변을 붙여 넣으면<br>여기에 BEIS 웹진 화면 그대로 미리보기가 나옵니다.</div>
-  <div id="gal"><div class="box"><div class="hd"><b id="galTitle">사진 모음</b><label class="chk"><input type="checkbox" id="galGood" checked> 저화질 숨기기</label><button class="g" id="galClose">닫기</button></div><div class="grid" id="galGrid"></div></div></div>
+  <div id="gal"><div class="box"><div class="hd"><b id="galTitle">사진 모음</b><label class="chk"><input type="checkbox" id="galGood" checked> 저화질·장식 숨기기</label><button class="g" id="galClose">닫기</button></div><div class="grid" id="galGrid"></div></div></div>
 </main>
 
 <script>
@@ -141,8 +143,10 @@ drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); const f = 
 $('#pdf').onchange = e => { const f = e.target.files[0]; if (f) readPdf(f); };
 
 // 화질 등급: 좋음(가로 900px+), 보통(가로 550px+), 저화질
-const grade = p => (p.w >= 900 && Math.min(p.w, p.h) >= 450) ? 'A' : (p.w >= 550 && Math.min(p.w, p.h) >= 300) ? 'B' : 'C';
-const GRADE = {A: '좋음', B: '보통', C: '저화질'};
+const isDeco = p => p.st && (p.st.dark > 0.6 || p.st.edge < 10);   // 검은 점무늬 배경, 그라데이션 띠 같은 디자인 그림
+const grade = p => isDeco(p) ? 'D' : (p.w >= 900 && Math.min(p.w, p.h) >= 450) ? 'A' : (p.w >= 550 && Math.min(p.w, p.h) >= 300) ? 'B' : 'C';
+const GRADE = {A: '좋음', B: '보통', C: '저화질', D: '장식'};
+const usable = p => grade(p) === 'A' || grade(p) === 'B';
 // 자리별로 필요한 가로 폭 (BEIS 화면에 보이는 크기 기준)
 const NEED = {hero: 1000, imgbox: 600, images: 600, cards: 450};
 const mul = (m, n) => [m[0]*n[0] + m[2]*n[1], m[1]*n[0] + m[3]*n[1], m[0]*n[2] + m[2]*n[3], m[1]*n[2] + m[3]*n[3], m[0]*n[4] + m[2]*n[5] + m[4], m[1]*n[4] + m[3]*n[5] + m[5]];
@@ -213,7 +217,7 @@ async function readPdf(file) {
         const w = c2.width, h = c2.height;
         const blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', 0.92));
         const id = `p${String(pn).padStart(2, '0')}_${String(++n).padStart(2, '0')}`;
-        found.push({id, page: pn, w, h, blob, name: b.name, native: c2.dataset.n === '1', caption: captionFor(items, b, SC)});
+        found.push({id, page: pn, w, h, blob, name: b.name, st: stats(c2), native: c2.dataset.n === '1', caption: captionFor(items, b, SC)});
       }
       page.cleanup();
     }
@@ -226,9 +230,8 @@ async function readPdf(file) {
       if (confirm('다른 팜플렛입니다. 지금 원고를 지우고 새로 시작할까요?')) resetState();
     }
     S.pdfName = pdfName; save();
-    console.log('blank natives', nBlank);
     msg('#m1', `${doc.numPages}쪽, 사진 ${Object.keys(photos).length}장을 찾았습니다.`);
-    done('#s1', true); $('#openGal').disabled = false; $('#copyPrompt').disabled = false;
+    done('#s1', true); $('#openGal').disabled = false; $('#copyPrompt').disabled = false; showSheets();
     refresh();
   } catch (e) { console.error(e); msg('#m1', 'PDF를 읽지 못했습니다: ' + e.message, true); }
 }
@@ -238,6 +241,15 @@ async function renderRegion(page, b, scale, k, cw, ch) {
   const c = document.createElement('canvas'); c.width = Math.round(cw * k); c.height = Math.round(ch * k);
   await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
   return c;
+}
+// 사진다움 측정: 어두운 칸 비율, 글자·물체 경계 세기(평균 밝기 변화), 색 다양성
+function stats(c) {
+  const N = 48, t = document.createElement('canvas'); t.width = N; t.height = N; const x = t.getContext('2d');
+  x.drawImage(c, 0, 0, N, N); const d = x.getImageData(0, 0, N, N).data, g = new Float32Array(N * N);
+  let dark = 0, sat = 0;
+  for (let i = 0; i < N * N; i++) { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2]; g[i] = (r + gg + b) / 3; if (g[i] < 35) dark++; sat += Math.max(r, gg, b) - Math.min(r, gg, b); }
+  let edge = 0; for (let y = 0; y < N - 1; y++) for (let xx = 0; xx < N - 1; xx++) { const i = y * N + xx; edge += Math.abs(g[i + 1] - g[i]) + Math.abs(g[i + N] - g[i]); }
+  return {dark: dark / (N * N), edge: edge / ((N - 1) * (N - 1)), sat: sat / (N * N)};
 }
 // 거의 한 가지 색이면 빈 사진으로 봄
 function blank(c) {
@@ -289,6 +301,7 @@ const RULES = `당신은 부산연구장비정보시스템(BEIS) 웹진 기자�
 - 기사체 「~다」로, 문단은 3~5문장. 홍보 문구를 그대로 옮기지 말고 독자(연구자·기업)가 알기 쉽게 풀어 씁니다.
 - 흐름: 큰 사진 → 요약 상자(2문장) → 기관 소개·연혁 → 주요 시설·거점 → 사업·연구 분야 → 대표 장비(카드 3~6개) → 성과·인증 → 비전 → 맺음 상자.
 - 소제목(h3)은 짧고 구체적으로, 4~6개.
+- 「사진 목록 이미지」가 첨부돼 있으면 반드시 이미지를 보고 고릅니다. 이미지마다 빨간 글씨가 사진 ID입니다. 흐리거나, 글자가 겹쳤거나, 사람 단체사진·행사사진·배경무늬인 것은 쓰지 않고, 시설·장비가 또렷한 사진을 고릅니다.
 - 사진은 아래 [사진 목록]의 ID만 씁니다. 설명을 보고 내용에 맞는 사진을 고르고, 한 사진은 한 번만. 카드 제목은 사진 설명의 장비·시설 이름을 그대로.
 - 사진은 화질 좋은 것 위주로 모두 8~12장만 씁니다. 많이 넣지 않습니다.
 - 맨 위 큰 사진(hero)과 썸네일(thumb)은 가로 1000px 이상인 가로 사진 중 기관을 가장 잘 보여 주는 것으로. 카드·사진+설명 상자는 「좋음」을 먼저 쓰고, 「보통」은 꼭 필요할 때만.
@@ -318,14 +331,36 @@ const RULES = `당신은 부산연구장비정보시스템(BEIS) 웹진 기자�
  {"t":"quote","text":"맺음 문장"}                                맺음 상자 (맨 끝)`;
 
 function buildPrompt() {
-  const good = Object.values(photos).filter(p => grade(p) !== 'C');
+  const good = Object.values(photos).filter(usable);
   const list = good.map(p => `${p.id} | ${p.page}쪽 | ${p.w}x${p.h} ${GRADE[grade(p)]} | ${p.caption || '(설명 없음)'}`).join('\n');
   const text = pages.map(p => `--- ${p.page}쪽 ---\n${p.text}`).join('\n\n');
   return `${RULES}\n\n[사진 목록] ID | 쪽 | 크기(px) 화질 | 사진 아래 설명\n${list}\n\n[팜플렛 내용: ${pdfName}]\n${text}\n`;
 }
+// 사진 목록 이미지 (한 장에 6×6 = 36장, 사진마다 빨간 ID)
+async function makeSheet(list) {
+  const cols = 6, cw = 300, chh = 250, rows = Math.ceil(list.length / cols);
+  const c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * chh; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i], im = new Image(); im.src = p.url; await im.decode();
+    const ox = (i % cols) * cw, oy = Math.floor(i / cols) * chh, k = Math.min((cw - 12) / im.width, (chh - 44) / im.height);
+    x.drawImage(im, ox + 6, oy + 6, im.width * k, im.height * k);
+    x.fillStyle = '#d40000'; x.font = 'bold 22px sans-serif'; x.fillText(p.id, ox + 8, oy + chh - 12);
+  }
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+}
+function showSheets() {
+  const L = Object.values(photos).filter(usable), n = Math.ceil(L.length / 36);
+  $('#sheets').innerHTML = Array.from({length: n}, (_, i) => `<button class="w" data-sheet="${i}">사진 목록 이미지 ${i + 1}/${n}</button>`).join('');
+}
+$('#sheets').onclick = async e => {
+  const i = e.target.dataset.sheet; if (i == null) return;
+  const L = Object.values(photos).filter(usable).slice(+i * 36, +i * 36 + 36);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(await makeSheet(L)); a.download = `사진목록_${+i + 1}.jpg`; a.click();
+};
 $('#copyPrompt').onclick = async () => {
   const p = buildPrompt(); await copy(p);
-  msg('#m2', `복사했습니다 (${p.length.toLocaleString()}자). AI 대화창에 붙여 넣고 보내세요.`); done('#s2', true);
+  msg('#m2', `복사했습니다 (${p.length.toLocaleString()}자). AI 대화창에 붙여 넣고, 사진 목록 이미지도 첨부해서 보내세요.`); done('#s2', true);
 };
 
 /* ---------- 3. 원고 적용 ---------- */
@@ -483,7 +518,7 @@ function openGal(title) {
   const used = new Set(order());
   $('#galTitle').textContent = title;
   const only = $('#galGood').checked;
-  $('#galGrid').innerHTML = Object.values(photos).filter(p => !only || grade(p) !== 'C').map(p => `<figure data-id="${p.id}" class="${used.has(p.id) ? 'used' : ''}"><img src="${p.url}"><figcaption><em>${p.id}</em><span class="gr g${grade(p)}">${GRADE[grade(p)]}</span> ${p.page}쪽 · ${p.w}×${p.h}px<br>${E(p.caption || '설명 없음')}</figcaption></figure>`).join('');
+  $('#galGrid').innerHTML = Object.values(photos).filter(p => !only || usable(p)).map(p => `<figure data-id="${p.id}" class="${used.has(p.id) ? 'used' : ''}"><img src="${p.url}"><figcaption><em>${p.id}</em><span class="gr g${grade(p)}">${GRADE[grade(p)]}</span> ${p.page}쪽 · ${p.w}×${p.h}px<br>${E(p.caption || '설명 없음')}</figcaption></figure>`).join('');
   $('#gal').classList.add('on');
 }
 $('#openGal').onclick = () => { picking = null; openGal('사진 모음 (초록 테두리 = 본문에 쓰는 사진)'); };
