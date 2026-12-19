@@ -87,7 +87,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>BEIS 웹진 편집기</h1><small>팜플렛·문서·사진 → 웹진 본문 HTML · v8 새로고침해도 사진 유지</small><span class="sp"></span>
+<header><h1>BEIS 웹진 편집기</h1><small>팜플렛·문서·사진 → 웹진 본문 HTML · v9 BEIS 편집기에서 사진 바로 넣기</small><span class="sp"></span>
   <button class="g" id="libOpen">보관함</button><button class="g" id="load">작업 파일 열기</button><input type="file" id="loadFile" accept=".json,application/json" hidden>
   <button class="g" id="new">새로 시작</button></header>
 
@@ -136,7 +136,9 @@ label.chk{display:block;font-size:12px;margin:4px 0}
   </div>
 
   <div class="step" id="s6"><h2><b>6</b>본문 HTML 복사</h2>
-    <p>웹진 편집 「본문」 칸 내용을 모두 지우고 붙여 넣은 뒤 저장. 「스타일/스크립트」는 비워 둡니다.</p>
+    <p>웹진 편집 「본문」의 <b>&lt;&gt;(코드 보기)</b>를 열어 내용을 모두 지우고 붙여 넣은 뒤 저장. 「스타일/스크립트」는 비워 둡니다.</p>
+    <details class="memo"><summary>5단계 없이 BEIS 편집기에서 사진 바로 넣기</summary>
+      <p style="margin-top:6px">① 「사진 내려받기」로 사진만 받고, 주소 넣기는 건너뜁니다.<br>② 이 본문을 코드 보기에 붙여 넣으면 사진 자리에 <b>「사진 01」「사진 02」… 빈 칸</b>이 보입니다.<br>③ 빈 칸을 클릭 → 🖼(이미지) 버튼 → 업로드에서 같은 번호 사진을 올립니다. 너비·높이 칸은 비워 두세요.<br>④ 빈 칸이 하나도 안 남았는지 보고 저장. 편집기에서 글자도 바로 고칠 수 있습니다.<br><small>다 바꾼 뒤 코드 보기 내용을 5단계 칸에 붙여 넣고 「주소 넣기」를 하면 이 편집기에도 주소가 기록됩니다.</small></p></details>
     <button id="copyHtml" disabled>본문 HTML 복사</button>
     <div class="msg" id="m6"></div>
     <p style="margin-top:10px"><b>저장해 두기</b> · 보관함은 이 PC 브라우저에, 파일은 PC·공유 드라이브에 남습니다.</p>
@@ -628,12 +630,16 @@ function imgRefs() {
 function order() { const o = []; imgRefs().forEach(r => { const id = get(r); if (id && !o.includes(id)) o.push(id); }); return o; }
 
 // mode: 'edit' (미리보기·편집) | 'out' (붙여 넣을 HTML)
+// 주소를 아직 안 넣은 사진 자리: 번호 붙은 빈 칸 (BEIS 편집기에서 클릭 → 🖼 업로드로 바꿈)
+const PH = 'https://bomgil777-bit.github.io/beis-catalog/webzine/ph/', isPH = u => /\/webzine\/ph\/\d+\.jpg/.test(u);
+// 편집기가 바꿔 놓는 주소(../../image/…, https://www.beis.or.kr/image/…)는 /image/… 로
+const normUrl = u => { u = u.trim().replace(/&amp;/g, '&'); const k = u.indexOf('/image/'); return k >= 0 ? u.slice(k) : u; };
 function render(mode) {
   const ed = mode === 'edit', ord = order();
   const T = (path, html) => ed ? `<span class="wz-t" contenteditable="true" data-p="${path}">${html}</span>` : html;
   const IMG = (path, b) => {
     const id = get(path), n = ord.indexOf(id) + 1, nn = String(n).padStart(2, '0');
-    if (!ed) return `<img src="${E(S.urls[id] || ('사진' + nn))}" alt="">`;
+    if (!ed) return `<img src="${E(S.urls[id] || (n >= 1 && n <= 60 ? `${PH}${nn}.jpg` : '사진' + nn))}" alt="">`;
     const p = photos[id], r = RATIO[b.t];
     const st = r ? `aspect-ratio:${r};object-fit:cover;width:100%;` : '';
     const low = p && p.w < (NEED[b.t] || 0);
@@ -980,15 +986,27 @@ $('#zip').onclick = async () => {
   a.download = `${(S.pdfName || '웹진').slice(0, 30)}_올릴사진.zip`; a.click();
   msg('#m5', `사진 ${ord.length}장을 내려받았습니다. 01번부터 순서대로 자료목록에 올려 주세요.`);
 };
+$('#assets').addEventListener('paste', e => {
+  const h = e.clipboardData && e.clipboardData.getData('text/html');
+  if (h && /<img\s/i.test(h)) {   // 편집 화면(코드 보기 아님)을 복사해 와도 <img> 주소를 그대로 받음
+    e.preventDefault(); const a = $('#assets');
+    a.value = a.value.slice(0, a.selectionStart) + h + a.value.slice(a.selectionEnd);
+    msg('#m5', `붙여 넣은 내용에서 사진 ${(h.match(/<img\s/gi) || []).length}장을 찾았습니다. 「주소 넣기」를 누르세요.`);
+  }
+});
 $('#putUrls').onclick = () => {
   const ord = order(), t = $('#assets').value;
   // 웹진 에디터 「코드 보기(<>)」에서 복사한 것이면 <img src> 를 위에서부터 순서대로 (뒤집지 않음)
   const fromCode = /<img\s/i.test(t);
-  let list = fromCode ? [...new Set([...t.matchAll(/<img[^>]*\ssrc=["']([^"']+)["']/gi)].map(m => m[1]).filter(u => !/^data:|^blob:/.test(u)))]
-                      : [...new Set(t.match(/\/image\/asset\/[0-9a-f]{16,}/g) || [])];
+  const all = fromCode ? [...t.matchAll(/<img[^>]*\ssrc=["']([^"']+)["']/gi)].map(m => normUrl(m[1])).filter(u => !/^data:|^blob:/.test(u)) : [];
+  if (all.some(isPH)) {   // 6단계 본문을 BEIS에 붙여 넣고 일부를 바꾼 뒤 다시 복사해 온 경우: 자리 순서대로, 빈 칸은 건너뜀
+    let n = 0; all.forEach((u, k) => { if (ord[k] && !isPH(u)) { S.urls[ord[k]] = u; n++; } });
+    save(); showUps(); return msg('#m5', `바뀐 사진 주소 ${n}개를 넣었습니다. 아직 빈 칸: ${all.filter(isPH).length}개.`);
+  }
+  let list = fromCode ? [...new Set(all)] : [...new Set(t.match(/\/image\/asset\/[0-9a-f]{16,}/g) || [])];
   if (!list.length) list = t.split(/\n+/).map(s => s.trim()).filter(Boolean);
   if ($('#rev').checked && !fromCode) { list.reverse(); if (list.length > ord.length) list = list.slice(-ord.length); }
-  list.slice(0, ord.length).forEach((u, i) => S.urls[ord[i]] = u);
+  list.slice(0, ord.length).forEach((u, i) => S.urls[ord[i]] = normUrl(u));
   save(); showUps();
   msg('#m5', list.length < ord.length ? `주소 ${list.length}개 / 사진 ${ord.length}장: 모자란 주소를 확인하세요.` : `주소 ${ord.length}개를 넣었습니다. 아래 작은 사진과 번호가 맞는지 확인하세요.`, list.length < ord.length);
 };
@@ -1006,7 +1024,7 @@ $('#copyHtml').onclick = async () => {
   const ord = order(), miss = ord.filter(id => !S.urls[id]).length;
   const bad = imgRefs().filter(r => !get(r)).length;
   await copy(render('out'));
-  msg('#m6', '본문 HTML을 복사했습니다.' + (miss ? `\n주소를 넣지 않은 사진 ${miss}장은 「사진NN」으로 들어갑니다. 5단계를 먼저 끝내 주세요.` : '') + (bad ? `\n사진을 고르지 않은 칸이 ${bad}곳 있습니다.` : ''), !!(miss || bad));
+  msg('#m6', '본문 HTML을 복사했습니다.' + (miss ? `\n주소가 없는 사진 ${miss}장은 「사진 NN」 빈 칸으로 들어갑니다. BEIS 편집기에서 빈 칸을 클릭 → 🖼 → 업로드로 바꾼 뒤 저장하세요.` : '') + (bad ? `\n사진을 고르지 않은 칸이 ${bad}곳 있습니다.` : ''), !!bad);
   done('#s6', !miss && !bad);
 };
 
