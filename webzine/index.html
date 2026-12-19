@@ -87,7 +87,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 </style>
 </head>
 <body>
-<header><h1>BEIS 웹진 편집기</h1><small>팜플렛·문서·사진 → 웹진 본문 HTML · v7 사진 편집(자르기·글자 지우기)</small><span class="sp"></span>
+<header><h1>BEIS 웹진 편집기</h1><small>팜플렛·문서·사진 → 웹진 본문 HTML · v8 새로고침해도 사진 유지</small><span class="sp"></span>
   <button class="g" id="libOpen">보관함</button><button class="g" id="load">작업 파일 열기</button><input type="file" id="loadFile" accept=".json,application/json" hidden>
   <button class="g" id="new">새로 시작</button></header>
 
@@ -227,7 +227,12 @@ async function addFiles(files) {
   for (const f of files) {
     const kind = kindOf(f);
     if (kind.startsWith('no:')) { notes.push(`${f.name}: ` + (NOTE[kind.slice(3)] || '읽을 수 없는 형식입니다.')); continue; }
-    if (sources.some(s => s.name === f.name)) { notes.push(`${f.name}: 이미 넣은 자료입니다.`); continue; }
+    const old = sources.find(s => s.name === f.name);
+    if (old && !old.partial) { notes.push(`${f.name}: 이미 넣은 자료입니다.`); continue; }
+    if (old) {   // 보관함에서 본문 사진만 가져온 자료 → 전체를 다시 읽음
+      for (const p of Object.values(photos)) if (p.src === old.key) { URL.revokeObjectURL(p.url); delete photos[p.id]; }
+      sources.splice(sources.indexOf(old), 1);
+    }
     const src = {key: f.name, name: f.name, kind, prefix: prefixFor(f.name, kind), units: []};
     try {
       msg('#m1', `${f.name} 읽는 중…`);
@@ -242,10 +247,35 @@ async function addFiles(files) {
   for (const id of Object.keys(S.edits || {})) if (photos[id] && !photos[id].orig) await applyEdits(photos[id]);
   afterSources(notes.join('\n'));
 }
-function afterSources(note) {
+/* ---------- 브라우저 저장소(IndexedDB)에 자료·사진 보관: 새로고침해도 그대로 ---------- */
+const IDB = (() => { let pr; return () => pr || (pr = new Promise((res, rej) => { const r = indexedDB.open('beis-webzine', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); })();
+async function idb(mode, fn) { const db = await IDB(); return new Promise((res, rej) => { const t = db.transaction('kv', mode), q = fn(t.objectStore('kv')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); }
+const idbGet = k => idb('readonly', st => st.get(k)), idbPut = (k, v) => idb('readwrite', st => st.put(v, k)), idbDel = k => idb('readwrite', st => st.delete(k));
+const packPhoto = p => { const o = p.orig || p; return {id: p.id, page: p.page, where: p.where, w: o.w, h: o.h, blob: o.blob, st: p.st, native: p.native, caption: p.caption, name: p.name, src: p.src, srcName: p.srcName}; };
+const packSrc = (s, n) => ({key: s.key, name: s.name, kind: s.kind, prefix: s.prefix, units: s.units, nPhotos: n == null ? s.nPhotos : n, partial: n == null ? !!s.partial : true});
+function unpack(list) { Object.values(photos).forEach(p => URL.revokeObjectURL(p.url)); photos = {}; for (const q of list) { const p = {...q}; p.url = URL.createObjectURL(p.blob); photos[p.id] = p; } }
+let curT;
+function saveCur() {
+  clearTimeout(curT);
+  curT = setTimeout(async () => {
+    try { await idbPut('cur', {sources: sources.map(x => packSrc(x)), photos: Object.values(photos).map(packPhoto)}); }
+    catch (e) { console.warn(e); msg('#m1', '사진을 브라우저에 보관하지 못했습니다(저장 공간 부족). 새로고침하면 자료를 다시 넣어야 합니다.', true); }
+  }, 300);
+}
+async function restoreCur() {
+  try {
+    const c = await idbGet('cur'); if (!c || !c.sources || !c.sources.length) return false;
+    sources = c.sources; unpack(c.photos || []); await reapplyAll();
+    afterSources('', true); msg('#m1', `이전에 넣은 자료 ${sources.length}개와 사진 ${Object.keys(photos).length}장을 그대로 불러왔습니다.`);
+    return true;
+  } catch (e) { console.warn(e); return false; }
+}
+
+function afterSources(note, noSave) {
+  if (!noSave) saveCur();
   S.sources = sources.map(s => s.name); S.prefixes = Object.assign(S.prefixes || {}, Object.fromEntries(sources.map(s => [s.name, s.prefix]))); S.pdfName = sources.map(s => s.name.replace(/\.[^.]+$/, '')).join(' + '); save();
   const n = Object.keys(photos).length, u = Object.values(photos).filter(usable).length;
-  $('#srcList').innerHTML = sources.map((s, i) => `<div class="src"><span class="k">${KIND[s.kind]}</span><span class="nm" title="${E(s.name)}">${E(s.name)}</span><small>${s.units.length > 1 ? s.units.length + (s.kind === 'pptx' ? '장' : '쪽') + ' · ' : ''}사진 ${s.nPhotos || 0}</small><button class="g" data-rmsrc="${i}" title="이 자료 빼기">×</button></div>`).join('');
+  $('#srcList').innerHTML = sources.map((s, i) => `<div class="src"><span class="k">${KIND[s.kind]}</span><span class="nm" title="${E(s.name)}">${E(s.name)}</span><small>${s.units.length > 1 ? s.units.length + (s.kind === 'pptx' ? '장' : '쪽') + ' · ' : ''}사진 ${s.nPhotos || 0}${s.partial ? '(본문에 쓴 것만)' : ''}</small><button class="g" data-rmsrc="${i}" title="이 자료 빼기">×</button></div>`).join('');
   msg('#m1', (sources.length ? `자료 ${sources.length}개, 사진 ${n}장 (쓸 만한 사진 ${u}장)` : '') + (note ? '\n' + note : ''), !!note && !sources.length);
   const has = sources.length > 0;
   done('#s1', has); $('#openGal').disabled = !n; $('#copyPrompt').disabled = !has; showSheets(); refresh();
@@ -998,10 +1028,15 @@ function loadWork(w) {
   save(); reapplyAll().then(refresh); refresh();
   msg('#m1', `「${S.title || S.pdfName}」을(를) 불러왔습니다.` + (Object.keys(photos).length ? '' : ' 사진을 보거나 바꾸려면 같은 자료를 다시 넣어 주세요' + (S.sources && S.sources.length ? `(${S.sources.join(', ')})` : '') + '. (주소를 넣어 둔 사진은 PDF 없이도 본문 HTML 복사가 됩니다)'));
 }
-$('#libSave').onclick = () => {
+$('#libSave').onclick = async () => {
   const L = lib(), w = snapshot(), i = L.findIndex(x => x.title === w.title && x.pdfName === w.pdfName);
-  if (i >= 0) { if (!confirm('보관함에 같은 제목이 있습니다. 덮어쓸까요? (취소하면 새로 추가)')) L.push(w); else L[i] = w; } else L.push(w);
-  try { localStorage.setItem(LIB, JSON.stringify(L)); msg('#m7', `보관함에 저장했습니다 (${w.saved}). 위 「보관함」에서 다시 열 수 있습니다.`); }
+  w.key = 'L' + Date.now();
+  if (i >= 0) { if (!confirm('보관함에 같은 제목이 있습니다. 덮어쓸까요? (취소하면 새로 추가)')) L.push(w); else { w.key = L[i].key || w.key; L[i] = w; } } else L.push(w);
+  // 본문에 쓴 사진과 썸네일 사진도 함께 보관 (다시 열면 바로 보임)
+  const keep = [...new Set([...order(), thumbId()])].filter(id => photos[id]).map(id => photos[id]);
+  let kept = 0;
+  try { await idbPut('lib:' + w.key, {sources: sources.map(x => packSrc(x, keep.filter(p => p.src === x.key).length)), photos: keep.map(packPhoto)}); kept = keep.length; } catch (e) { console.warn(e); }
+  try { localStorage.setItem(LIB, JSON.stringify(L)); msg('#m7', `보관함에 저장했습니다 (${w.saved}${kept ? `, 사진 ${kept}장 포함` : ''}). 위 「보관함」에서 다시 열 수 있습니다.`); }
   catch (e) { msg('#m7', '보관함이 가득 찼습니다. 오래된 것을 지우거나 「작업 파일 저장」을 쓰세요.', true); }
 };
 $('#saveHtml').onclick = () => {
@@ -1028,19 +1063,29 @@ function showLib() {
 }
 $('#libOpen').onclick = showLib;
 $('#libClose').onclick = () => $('#lib').classList.remove('on');
-$('#libList').onclick = e => {
+$('#libList').onclick = async e => {
   const t = e.target, L = lib();
-  if (t.dataset.open) { if (S.blocks && !confirm('지금 작업을 닫고 이 웹진을 열까요? (지금 작업은 먼저 저장해 두세요)')) return; loadWork(L[+t.dataset.open]); $('#lib').classList.remove('on'); }
+  if (t.dataset.open) {
+    if (S.blocks && !confirm('지금 작업을 닫고 이 웹진을 열까요? (지금 작업은 먼저 저장해 두세요)')) return;
+    const w = L[+t.dataset.open], rec = w.key ? await idbGet('lib:' + w.key).catch(() => null) : null;
+    if (rec) { sources = rec.sources || []; unpack(rec.photos || []); }
+    loadWork(w); $('#lib').classList.remove('on');
+    if (rec) afterSources(`보관함에서 본문 사진 ${rec.photos.length}장도 함께 불러왔습니다. 다른 사진으로 바꾸려면 자료를 다시 넣어 주세요.`);
+  }
   if (t.dataset.html) { const w = L[+t.dataset.html]; download(new Blob([w.html || ''], {type: 'text/html;charset=utf-8'}), `${(w.title || '웹진').slice(0, 40)}_본문.html`); }
-  if (t.dataset.del) { const w = L[+t.dataset.del]; if (!confirm(`「${w.title}」을(를) 보관함에서 지울까요? 되돌릴 수 없습니다.`)) return; L.splice(+t.dataset.del, 1); localStorage.setItem(LIB, JSON.stringify(L)); showLib(); }
+  if (t.dataset.del) { const w = L[+t.dataset.del]; if (!confirm(`「${w.title}」을(를) 보관함에서 지울까요? 되돌릴 수 없습니다.`)) return; if (w.key) idbDel('lib:' + w.key).catch(() => {}); L.splice(+t.dataset.del, 1); localStorage.setItem(LIB, JSON.stringify(L)); showLib(); }
 };
 
 function resetState() { Object.values(photos).forEach(restore); S = {title: '', subtitle: '', keywords: '', blocks: null, urls: {}, pdfName: '', sources: sources.map(x => x.name)}; $('#answer').value = ''; save(); }
 $('#new').onclick = () => { if (confirm('넣은 자료와 원고, 사진 주소를 모두 지우고 새로 시작할까요?')) {
   Object.values(photos).forEach(p => URL.revokeObjectURL(p.url)); photos = {}; sources = [];
   resetState(); ['#s1', '#s2', '#s3', '#s5', '#s6'].forEach(s => done(s, false)); afterSources(''); } };
-if (S.blocks) msg('#m1', `이전 작업(${S.pdfName || '이름 없음'})을 불러왔습니다. 사진을 보려면 같은 자료를 다시 넣어 주세요.`);
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // 브라우저가 저장소를 함부로 비우지 않게
 refresh();
+restoreCur().then(ok => {
+  if (ok) refresh();
+  else if (S.blocks) msg('#m1', `이전 작업(${S.pdfName || '이름 없음'})을 불러왔습니다. 사진을 보려면 같은 자료를 다시 넣어 주세요.`);
+});
 </script>
 </body>
 </html>
