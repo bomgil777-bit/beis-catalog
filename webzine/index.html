@@ -98,7 +98,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
     <p>① 「사진 내려받기」로 번호 붙은 사진을 받습니다.<br>② 관리자 <b>BEIS → 자료목록 → 자료 등록</b>에 01번부터 순서대로 올립니다. <b>00_썸네일</b>은 웹진 편집 「파일」 탭 썸네일에.<br>③ 자료목록 화면을 마우스로 긁어 복사해 아래에 붙여 넣고 「주소 넣기」.</p>
     <div class="thumb"><img id="thumbImg" alt=""><div><b>썸네일</b> (웹진 목록 사진, 1080×744)<br><button class="w" id="thumbPick">바꾸기</button><button class="w" id="thumbDl">내려받기</button></div></div>
     <button id="zip" disabled>사진 내려받기 (zip, 썸네일 포함)</button>
-    <textarea id="assets" placeholder="자료목록 화면 복사한 것 붙여 넣기 (또는 한 줄에 주소 하나)" style="height:60px"></textarea>
+    <textarea id="assets" placeholder="웹진 에디터 코드 보기(&lt;&gt;) 내용 또는 자료목록 화면을 복사해 붙여 넣기" style="height:60px"></textarea>
     <label class="chk"><input type="checkbox" id="rev" checked> 자료목록 순서(최근 것이 위)라서 순서 뒤집기</label>
     <button id="putUrls">주소 넣기</button>
     <div class="msg" id="m5"></div>
@@ -567,9 +567,12 @@ $('#zip').onclick = async () => {
 };
 $('#putUrls').onclick = () => {
   const ord = order(), t = $('#assets').value;
-  let list = [...new Set(t.match(/\/image\/asset\/[0-9a-f]{16,}/g) || [])];
+  // 웹진 에디터 「코드 보기(<>)」에서 복사한 것이면 <img src> 를 위에서부터 순서대로 (뒤집지 않음)
+  const fromCode = /<img\s/i.test(t);
+  let list = fromCode ? [...new Set([...t.matchAll(/<img[^>]*\ssrc=["']([^"']+)["']/gi)].map(m => m[1]).filter(u => !/^data:|^blob:/.test(u)))]
+                      : [...new Set(t.match(/\/image\/asset\/[0-9a-f]{16,}/g) || [])];
   if (!list.length) list = t.split(/\n+/).map(s => s.trim()).filter(Boolean);
-  if ($('#rev').checked) { list.reverse(); if (list.length > ord.length) list = list.slice(-ord.length); }
+  if ($('#rev').checked && !fromCode) { list.reverse(); if (list.length > ord.length) list = list.slice(-ord.length); }
   list.slice(0, ord.length).forEach((u, i) => S.urls[ord[i]] = u);
   save(); showUps();
   msg('#m5', list.length < ord.length ? `주소 ${list.length}개 / 사진 ${ord.length}장: 모자란 주소를 확인하세요.` : `주소 ${ord.length}개를 넣었습니다. 아래 작은 사진과 번호가 맞는지 확인하세요.`, list.length < ord.length);
