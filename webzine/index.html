@@ -632,8 +632,8 @@ function order() { const o = []; imgRefs().forEach(r => { const id = get(r); if 
 // mode: 'edit' (미리보기·편집) | 'out' (붙여 넣을 HTML)
 // 주소를 아직 안 넣은 사진 자리: 번호 붙은 빈 칸 (BEIS 편집기에서 클릭 → 🖼 업로드로 바꿈)
 const PH = 'https://bomgil777-bit.github.io/beis-catalog/webzine/ph/', isPH = u => /\/webzine\/ph\/\d+\.jpg/.test(u);
-// 편집기가 바꿔 놓는 주소(../../image/…, https://www.beis.or.kr/image/…)는 /image/… 로
-const normUrl = u => { u = u.trim().replace(/&amp;/g, '&'); const k = u.indexOf('/image/'); return k >= 0 ? u.slice(k) : u; };
+// 주소는 BEIS 편집기가 써 준 모양 그대로 씀 (저장이 통과된 모양을 바꾸지 않음)
+const normUrl = u => u.trim().replace(/&amp;/g, '&');
 function render(mode) {
   const ed = mode === 'edit', ord = order();
   const T = (path, html) => ed ? `<span class="wz-t" contenteditable="true" data-p="${path}">${html}</span>` : html;
