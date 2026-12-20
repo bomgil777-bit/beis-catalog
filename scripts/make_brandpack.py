@@ -9,15 +9,33 @@ OUT_FULL = ROOT.parent / '03_산출물' / 'BEIS_브랜드팩.zip'
 TEXT = ['00_설정방법.md', '지침_붙여넣기.txt'] + [f'지식/{p.name}' for p in sorted((BP / '지식').glob('*.md'))]
 IMGS = sorted((BP / '참고이미지').rglob('*.*'))
 
+# Claude 스킬은 파일 이름을 영문으로 (업로드 호환)
+REF_EN = {'01_브랜드가이드.md': '01_brand_guide.md', '02_사실자료.md': '02_facts.md', '03_테리캐릭터.md': '03_terry_character.md',
+          '04_콘텐츠레시피.md': '04_content_recipes.md', '05_검수체크리스트.md': '05_review_checklist.md', '06_요청예시.md': '06_request_examples.md'}
+IMG_EN = {'스타일A_베이지손그림': 'styleA_beige_handdrawn', '스타일A_표지': 'styleA_cover', '스타일B_블루3D테리': 'styleB_blue_3d_terry',
+          '스타일C_단계형': 'styleC_steps', '스타일D_웹배너': 'styleD_web_banner', '스타일D_X배너': 'styleD_x_banner', '테리_설정표': 'terry_sheet'}
+POSE_EN = ['phone_laptop', 'letter_approved', 'microscope', 'card_receipt', 'folder_docs', 'coin_cheer', 'goggles_beaker', 'wave_tablet']
+def en_img(im):
+    rel = im.relative_to(BP / '참고이미지')
+    if rel.parts[0] == '테리_포즈':
+        k = int(im.stem.split('_')[1]); return f'terry_poses/terry_{k}_{POSE_EN[k-1]}{im.suffix}'
+    return IMG_EN[im.stem] + im.suffix
 def skill_zip():
     import io
     buf = io.BytesIO()
+    md = (BP / 'claude-skill' / 'SKILL.md').read_text(encoding='utf-8')
+    for a, b in REF_EN.items(): md = md.replace(a, b)
+    md = md.replace('`assets/참고이미지/` — 스타일 시안 모음, `테리_설정표.png`, `테리_포즈/*.png`',
+                    '`assets/refs/` — 스타일 시안 모음(styleA_beige_handdrawn·styleA_cover·styleB_blue_3d_terry·styleC_steps·styleD_web_banner·styleD_x_banner), `terry_sheet.png`(테리 설정표), `terry_poses/terry_N_*.png`(테리 포즈 1~8, 03 문서의 번호와 같음)')
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.write(BP / 'claude-skill' / 'SKILL.md', 'beis-promo/SKILL.md')
+        z.writestr('beis-promo/SKILL.md', md)
         for t in TEXT[2:]:
-            z.write(BP / t, 'beis-promo/references/' + pathlib.Path(t).name)
+            txt = (BP / t).read_text(encoding='utf-8')
+            for a, b in IMG_EN.items(): txt = txt.replace(a + '.png', b + '.png').replace(a + '.jpg', b + '.jpg')
+            txt = txt.replace('참고이미지/테리_포즈/', 'assets/refs/terry_poses/').replace('참고이미지/', 'assets/refs/')
+            z.writestr('beis-promo/references/' + REF_EN[pathlib.Path(t).name], txt)
         for im in IMGS:
-            z.write(im, 'beis-promo/assets/참고이미지/' + im.relative_to(BP / '참고이미지').as_posix())
+            z.write(im, 'beis-promo/assets/refs/' + en_img(im))
         for lg in ['btp-logo.svg', 'btp-logo-white.svg']:
             z.write(ROOT / 'design' / 'assets' / lg, 'beis-promo/assets/' + lg)
     return buf.getvalue()
@@ -31,5 +49,6 @@ with zipfile.ZipFile(BP / 'BEIS_브랜드팩_글.zip', 'w', zipfile.ZIP_DEFLATED
     for t in TEXT: z.write(BP / t, 'BEIS_브랜드팩/' + t)
     z.write(BP / 'claude-skill' / 'SKILL.md', 'BEIS_브랜드팩/claude-skill/SKILL.md')
     z.writestr('BEIS_브랜드팩/참고이미지_안내.txt', '참고 이미지(스타일 시안·테리 설정표·포즈)는 내부 공유용이라 이 압축에 없습니다.\n담당자에게 드라이브로 공유받은 BEIS_브랜드팩.zip(전체 팩)을 쓰세요.\n')
+(ROOT.parent / '03_산출물' / 'beis-promo.zip').write_bytes(skill_zip())
 print(OUT_FULL, OUT_FULL.stat().st_size)
 print(BP / 'BEIS_브랜드팩_글.zip', (BP / 'BEIS_브랜드팩_글.zip').stat().st_size)
