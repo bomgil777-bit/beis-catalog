@@ -308,20 +308,19 @@ function specLines(t) {
   return String(t || '').split(/\n/).map(s => s.replace(/^\s*[-–•·*ㆍ○●▪■□◦▶>]+\s*/, '').replace(/\s+/g, ' ').trim())
     .filter(s => s && !/^[-–=_.]+$/.test(s));
 }
-function firstSent(t, max) {
-  t = String(t || '').replace(/[●•◦▪■□○]/g, ' ').replace(/\s+/g, ' ').replace(/^[-–·*\s]+/, '').trim(); if (!t) return '';
-  const m = t.match(/^(.+?(?:임|함|음|됨|다|요)\.)\s/) || t.match(/^(.+?\.)\s/);
-  let s = m ? m[1] : t;
-  if (s.length > max) s = s.slice(0, max).replace(/\s\S*$/, '') + '…';
-  return s;
+// 장비설명을 문장 단위로 (중간에 자르지 않음)
+function sentences(t) {
+  return String(t || '').split(/\n+/).map(l => l.replace(/[●•◦▪■□○]/g, ' ').replace(/^[\s\-–·*ㆍ▶>]+/, '').replace(/\s+/g, ' ').trim()).filter(Boolean)
+    .flatMap(l => l.split(/(?<=[.!?。])\s+(?=\S)/)).map(x => x.trim()).filter(Boolean);
 }
+const SUM_MAX = {1: 4, 2: 2, 4: 0, 6: 0};
 function view(it) {
   const x = BY.get(it.id) || {}, o = it.o || {};
   const v = k => (o[k] ?? '') !== '' ? o[k] : null;
   return {
     id: it.id, x,
     name: v('name') ?? x.name ?? '', nameEn: v('nameEn') ?? x.nameEn ?? '',
-    sum: v('sum') ?? firstSent(x.desc, 150), usage: v('usage') ?? x.usage ?? '',
+    sumOwn: v('sum'), sents: sentences(x.desc), usage: v('usage') ?? x.usage ?? '',
     model: v('model') ?? x.model ?? '', maker: v('maker') ?? x.maker ?? '',
     specs: specLines(v('specs') ?? x.specs ?? ''), photo: o.photo || (hasPhoto(x) ? x.image : ''),
     org: x.org || '', phone: v('phone') ?? x.phone ?? '', regNo: x.regNo || '', category: x.category || '',
@@ -343,17 +342,19 @@ function specs(v, lim) {
   const L = v.specs.slice(0, lim), more = v.specs.length - L.length;
   return `<div><p class="sp-h">장비 사양</p><ul class="sp">${L.map(s => `<li>${esc(s)}</li>`).join('')}${more > 0 ? `<li class="more">외 ${more}개 항목 — BEIS에서 확인</li>` : ''}</ul></div>`;
 }
+const sumText = (v, ss) => v.sumOwn != null ? v.sumOwn : v.sents.slice(0, Math.max(1, ss)).join(' ');
 const tel = v => v.phone ? `<div class="tel"><em>문의</em>${esc(v.org)} · ${esc(v.phone)}</div>` : '';
-function block(v, k, n, lim) {
+function block(v, k, n, L) {
+  const lim = L.sp, sm = sumText(v, L.ss);
   const mm = [v.maker, v.model].filter(Boolean).join(' / ');
   if (n === 1) return `<div class="blk">
     <div class="hd">${badge(k)}<div><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div><span class="org">${esc(v.org)}</span></div></div>
     ${ph(v)}
     <div class="two"><div>${kv([['용도', v.usage], ['모델명', v.model], ['제작사', v.maker], ['표준분류', v.category], ['이용방법', v.method], ['설치위치', v.location], ['등록번호', v.regNo]])}${tel(v)}</div>
-      <div style="min-height:0;overflow:hidden">${v.sum ? `<p class="sum">${esc(v.sum)}</p>` : ''}${specs(v, lim)}</div></div></div>`;
+      <div style="min-height:0;overflow:hidden">${sm ? `<p class="sum">${esc(sm)}</p>` : ''}${specs(v, lim)}</div></div></div>`;
   if (n === 2) return `<div class="blk"><div class="tx">
       <div class="hd">${badge(k)}<div><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div><span class="org">${esc(v.org)}</span></div></div>
-      ${v.sum ? `<p class="sum clamp3">${esc(v.sum)}</p>` : ''}
+      ${sm ? `<p class="sum">${esc(sm)}</p>` : ''}
       ${kv([['용도', v.usage], ['모델명', v.model], ['제작사', v.maker], ['등록번호', v.regNo]])}
       ${specs(v, lim)}${tel(v)}</div>${ph(v)}</div>`;
   if (n === 4) return `<div class="blk">${ph(v)}<div class="tx">
@@ -391,14 +392,17 @@ function renderPages() {
   box.innerHTML = pages.map((pg, pi) => `<div class="pw-label">${pi + 1}쪽 · 레이아웃 <select data-pl="${pi}">${LAYS.map(l => `<option value="${l.n}" ${l.n === pg.n ? 'selected' : ''}>${l.t}</option>`).join('')}</select></div><div class="pgslot" data-pi="${pi}"></div>`).join('');
   pages.forEach((pg, pi) => {
     const slot = box.querySelector(`.pgslot[data-pi="${pi}"]`);
-    const lims = pg.items.map(() => SPEC_MAX[pg.n]);
+    const lims = pg.items.map(() => ({sp: SPEC_MAX[pg.n], ss: SUM_MAX[pg.n]}));
+    const floor = pg.n === 1 ? 4 : 2;   // 요약 문장을 줄이기 전에 남길 사양 줄 수
     slot.innerHTML = pageHtml(pg, pi, pages.length, lims);
-    // 넘치는 칸은 사양 줄 수를 줄여 맞춤
-    for (let guard = 0; guard < 40; guard++) {
+    // 넘치는 칸: 사양 줄 → 요약 문장(최소 1문장, 문장 중간은 안 자름) → 나머지 사양 순으로 줄임
+    for (let guard = 0; guard < 60; guard++) {
       const blks = [...slot.querySelectorAll('.blk')];
-      const j = blks.findIndex((b, j) => overflows(b) && lims[j] > 0);
+      const j = blks.findIndex(b => overflows(b));
       if (j < 0) break;
-      lims[j]--; slot.innerHTML = pageHtml(pg, pi, pages.length, lims);
+      const L = lims[j];
+      if (L.sp > floor) L.sp--; else if (L.ss > 1) L.ss--; else if (L.sp > 0) L.sp--; else break;
+      slot.innerHTML = pageHtml(pg, pi, pages.length, lims);
     }
     slot.querySelectorAll('.blk').forEach((b, j) => {
             if (overflows(b)) b.classList.add('over');
@@ -424,7 +428,7 @@ $('#lays').onclick = e => {
   else { const pages = paginate(); pages.forEach((p, i) => { if (S.pageLays[i] == null) S.pageLays[i] = p.n; }); }
   save(); renderAll();
 };
-const FIELDS = [['name', '장비명'], ['nameEn', '영문명'], ['sum', '한 줄 설명 (비우면 BEIS 장비설명 첫 문장)'], ['usage', '용도'], ['maker', '제작사'], ['model', '모델명'], ['phone', '문의 전화']];
+const FIELDS = [['name', '장비명'], ['nameEn', '영문명'], ['sum', '요약 설명 (비우면 BEIS 장비설명 앞 문장들)'], ['usage', '용도'], ['maker', '제작사'], ['model', '모델명'], ['phone', '문의 전화']];
 let openId = null;
 function renderCart() {
   const pages = paginate();
@@ -439,7 +443,7 @@ function renderCart() {
         <span class="nm">${esc(v.name)}<small>${esc(v.org)}</small></span>
         <span class="ops"><button class="btn sm" data-mv="-1" title="앞으로">↑</button><button class="btn sm" data-mv="1" title="뒤로">↓</button><button class="btn sm" data-rm title="빼기">✕</button></span></summary>
         <div class="body">
-          ${FIELDS.map(([f, lb]) => `<label>${lb}</label><input type="text" data-f="${f}" value="${esc(o[f] || '')}" placeholder="${esc(f === 'sum' ? firstSent(x.desc, 150) : (x[f] || ''))}">`).join('')}
+          ${FIELDS.map(([f, lb]) => `<label>${lb}</label><input type="text" data-f="${f}" value="${esc(o[f] || '')}" placeholder="${esc(f === 'sum' ? sentences(x.desc).slice(0, 2).join(' ') : (x[f] || ''))}">`).join('')}
           <label>장비 사양 (한 줄에 하나, 비우면 BEIS 「구성 및 성능」)</label>
           <textarea rows="5" data-f="specs" placeholder="${esc(specLines(x.specs).slice(0, 8).join('\n'))}">${esc(o.specs || '')}</textarea>
           <div class="row" style="margin-top:6px">
