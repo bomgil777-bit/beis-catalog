@@ -15,6 +15,7 @@ header{grid-column:1/3;background:#0b1f44;color:#fff;display:flex;align-items:ce
 header h1{font-size:16px;margin:0;font-weight:700}
 header .sp{flex:1}
 header small{opacity:.75}
+.toolnav{display:flex;gap:4px}.toolnav a{color:#cfe0ff;text-decoration:none;font-size:12.5px;padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.2)}.toolnav a:hover{background:rgba(255,255,255,.1)}
 #side{overflow:auto;padding:14px;border-right:1px solid #d6dbe3;background:#fff}
 #main{position:relative;overflow:hidden}
 #pv{width:100%;height:100%;border:0;background:#fff}
@@ -94,6 +95,7 @@ label.chk{display:block;font-size:12px;margin:4px 0}
 </head>
 <body>
 <header><h1>BEIS 웹진 편집기</h1><small>팜플렛·문서·사진 → 웹진 본문 HTML · v11 웹진 모음 · 글자가 그림인 PDF 읽기</small><span class="sp"></span>
+  <span class="toolnav"><a href="../">📘 카탈로그</a><a href="../equipment/">🔧 장비소개</a></span>
   <button id="worksOpen">📚 웹진 모음</button><button class="g" id="libOpen">보관함</button><button class="g" id="load">작업 파일 열기</button><input type="file" id="loadFile" accept=".json,application/json" hidden>
   <button class="g" id="new">새로 시작</button></header>
 

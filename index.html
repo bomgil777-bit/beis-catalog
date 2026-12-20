@@ -16,7 +16,8 @@ body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;col
 /* ---------- editor ---------- */
 #editor{background:#fff;border-right:1px solid var(--ui-line);overflow-y:auto;display:flex;flex-direction:column}
 .ed-top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ui-line);padding:14px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ed-top h1{font-size:15px;margin:0 auto 0 0}
+.ed-top h1{font-size:15px;margin:0}
+.toolnav{display:flex;gap:4px;margin-right:auto}.toolnav a{font-size:11.5px;color:var(--ui-sub);text-decoration:none;border:1px solid var(--ui-line);border-radius:6px;padding:3px 7px}.toolnav a:hover{color:var(--ui-brand);border-color:var(--ui-brand)}
 .status{font-size:11px;color:var(--ui-sub)}
 .btn{border:1px solid var(--ui-line);background:#fff;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ui-text);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .btn:hover{border-color:#b9c1ce;background:#fafbfc}
@@ -392,6 +393,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
   <aside id="editor">
     <div class="ed-top">
       <h1>카탈로그 편집기</h1>
+      <span class="toolnav"><a href="./webzine/">📰 웹진</a><a href="./equipment/">🔧 장비소개</a></span>
       <span class="status" id="status"></span>
       <button class="btn sm primary" id="imp-open">beis에서 가져오기</button>
       <button class="btn sm" data-act="export">JSON 백업</button>

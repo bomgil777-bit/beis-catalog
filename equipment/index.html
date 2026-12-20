@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEIS 장비소개 편집기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ui-bg:#eef1f5;--ui-line:#dfe3ea;--ui-text:#1f2733;--ui-sub:#6b7484;--ui-brand:#1f5eff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:var(--ui-text);background:var(--ui-bg);font-size:13px}
+#app{display:grid;grid-template-columns:470px 1fr;grid-template-rows:52px 1fr;height:100vh}
+header{grid-column:1/3;background:#0b1f44;color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px}
+header h1{font-size:16px;margin:0}
+header small{opacity:.7}
+header .sp{flex:1}
+.nav a{color:#cfe0ff;text-decoration:none;font-size:12.5px;padding:5px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:#fff;color:#0b1f44;font-weight:700}
+#side{background:#fff;border-right:1px solid var(--ui-line);overflow-y:auto}
+.sec{padding:12px 16px;border-bottom:1px solid var(--ui-line)}
+.sec h2{font-size:12.5px;margin:0 0 8px;color:#0b1f44;display:flex;align-items:center;gap:6px}
+.sec h2 .n{background:#0b1f44;color:#fff;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=search],textarea,select{border:1px solid var(--ui-line);border-radius:7px;padding:6px 8px;font:inherit;color:var(--ui-text);background:#fff}
+textarea{width:100%;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #c9d7ff;border-color:var(--ui-brand)}
+.btn{border:1px solid var(--ui-line);background:#fff;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ui-text);white-space:nowrap}
+.btn:hover{background:#f6f8fb}
+.btn.p{background:var(--ui-brand);border-color:var(--ui-brand);color:#fff}
+.btn.sm{padding:3px 7px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:11.5px;color:var(--ui-sub);margin:6px 0 0;line-height:1.5}
+#results{max-height:340px;overflow-y:auto;border:1px solid var(--ui-line);border-radius:8px;margin-top:8px}
+.res{display:grid;grid-template-columns:46px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #f0f2f5}
+.res:last-child{border-bottom:0}
+.res img,.res .noimg{width:46px;height:36px;object-fit:cover;border-radius:4px;background:#eef0f3}
+.res b{display:block;font-size:12.5px;line-height:1.3}
+.res small{color:var(--ui-sub);font-size:11px;line-height:1.3;display:block}
+.res.in{background:#f2f6ff}
+/* layout picker */
+.lays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lay{border:1.5px solid var(--ui-line);border-radius:8px;padding:6px;cursor:pointer;text-align:center;font-size:11.5px;background:#fff}
+.lay.on{border-color:var(--ui-brand);background:#f2f6ff;font-weight:700}
+.lay svg{width:100%;height:auto;display:block;margin-bottom:4px}
+/* cart */
+.cart{display:flex;flex-direction:column;gap:6px}
+.ci{border:1px solid var(--ui-line);border-radius:8px}
+.ci>summary{list-style:none;display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center;padding:6px 8px;cursor:pointer}
+.ci>summary::-webkit-details-marker{display:none}
+.ci .no{font:700 11px Montserrat;color:#1C9AD6}
+.ci .nm{font-size:12.5px;line-height:1.3}
+.ci .nm small{display:block;color:var(--ui-sub);font-size:11px}
+.ci .ops{display:flex;gap:2px}
+.ci .body{padding:4px 10px 10px;border-top:1px solid #f0f2f5}
+.ci label{display:block;font-size:11px;color:#465062;font-weight:600;margin:6px 0 3px}
+.ci input[type=text]{width:100%}
+.pgsep{font-size:11px;color:var(--ui-sub);display:flex;align-items:center;gap:6px;margin:4px 0 0}
+.pgsep::after{content:"";flex:1;border-top:1px dashed #cfd5de}
+.orgs .og{border:1px solid var(--ui-line);border-radius:8px;padding:8px;margin-bottom:6px}
+.orgs .og b{font-size:12.5px}
+.orgs .og .g{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+.orgs .og input{width:100%}
+/* preview */
+#pv{overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pvbar{position:sticky;top:0;z-index:5;background:rgba(238,241,245,.95);padding:6px 10px;border-radius:8px;display:flex;gap:8px;align-items:center;align-self:stretch;justify-content:center}
+#pages{display:flex;flex-direction:column;gap:18px;align-items:center}
+.pw-label{font-size:11.5px;color:var(--ui-sub);display:flex;gap:8px;align-items:center;align-self:flex-start}
+.empty{color:var(--ui-sub);text-align:center;padding:80px 20px;line-height:1.8}
+.over{outline:2px dashed #e04848;outline-offset:-2px}
+
+/* ================= A4 page ================= */
+.page{--primary:#233E8B;--accent:#1C9AD6;--tint:#eef7fc;width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;color:#4a515b;
+  font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:8.6pt;line-height:1.6;box-shadow:0 2px 14px rgba(0,0,0,.12);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all}
+.page *{box-sizing:border-box}
+.rh{position:absolute;top:9mm;left:15mm;right:15mm;display:flex;justify-content:space-between;align-items:center;font-size:6.8pt;color:#9aa1aa;letter-spacing:.04em}
+.rh b{font:700 7pt Montserrat,Pretendard;letter-spacing:.22em;color:var(--accent)}
+.ttl{position:absolute;top:16mm;left:15mm;right:15mm;border-bottom:.5mm solid var(--primary);padding-bottom:2.2mm;display:flex;align-items:baseline;gap:4mm}
+.ttl h1{margin:0;font-size:17pt;color:var(--primary);font-weight:800;letter-spacing:-.02em}
+.ttl span{font:600 7.4pt Montserrat,Pretendard;color:var(--accent);letter-spacing:.12em}
+.bd{position:absolute;top:33mm;left:15mm;right:15mm;bottom:12mm;display:flex;flex-direction:column;gap:5mm}
+.bd.nottl{top:17mm}
+.ft{position:absolute;bottom:6mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font:500 6.4pt Montserrat,Pretendard;color:#a3a9b2;letter-spacing:.12em}
+.items{flex:1;min-height:0;display:grid;gap:5mm}
+.blk{min-height:0;overflow:hidden;position:relative}
+.ph{width:100%;height:100%;background:#f3f5f8 center/contain no-repeat;border-radius:1.5mm}
+.ph.cover{background-size:cover}
+.ph.none{background:repeating-linear-gradient(135deg,#f1f3f6 0 10px,#e9ecf0 10px 20px);display:flex;align-items:center;justify-content:center;color:#a2a8b2;font:600 7pt Montserrat;letter-spacing:.2em}
+.badge{display:inline-grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:var(--primary);color:#fff;font:700 10pt Montserrat;flex:none}
+.nmk{font-size:15pt;font-weight:800;color:#1e2a44;letter-spacing:-.02em;line-height:1.25;margin:0}
+.nme{font:500 7.6pt Montserrat,Pretendard;color:#7a828d;margin-top:.6mm}
+.org{display:inline-block;margin-top:1.6mm;background:var(--tint);color:var(--primary);font-size:7pt;font-weight:700;border-radius:99px;padding:.3mm 2.6mm}
+.sum{color:#3d4550;margin:0}
+.kv{border-top:.35mm solid var(--primary)}
+.kv>div{display:grid;grid-template-columns:19mm 1fr;border-bottom:.2mm solid #dfe4ea;padding:1.1mm 0}
+.kv dt{font-weight:700;color:var(--primary);margin:0}
+.kv dd{margin:0;color:#3d4550;overflow:hidden;text-overflow:ellipsis}
+.sp-h{font-weight:800;color:var(--primary);font-size:8.4pt;margin:0 0 1mm;display:flex;align-items:center;gap:1.5mm}
+.sp-h::before{content:"";width:1.2mm;height:3.2mm;background:var(--accent);border-radius:.4mm}
+ul.sp{margin:0;padding:0;list-style:none}
+ul.sp li{position:relative;padding-left:3mm;color:#3d4550}
+ul.sp li::before{content:"";position:absolute;left:.4mm;top:2.3mm;width:1.1mm;height:1.1mm;border-radius:50%;background:var(--accent)}
+ul.sp li.more{color:#98a0aa;font-size:7pt}
+ul.sp li.more::before{display:none}
+.tel{font-size:7.4pt;color:#3d4550;margin-top:1.5mm}
+.tel em{font-style:normal;font-weight:700;color:var(--accent);margin-right:1.2mm}
+.tx>*,.two>div>*{flex:none}
+.clamp2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.clamp3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.clamp5{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+/* contact band */
+.ct{flex:none;background:var(--primary);color:#fff;border-radius:2mm;padding:3mm 5mm;display:grid;grid-template-columns:auto 1fr;gap:1mm 5mm;align-items:start}
+.ct .lb{font:700 7pt Montserrat,Pretendard;letter-spacing:.2em;color:#9fd8f5;padding-top:.6mm}
+.ct .orgl{display:flex;flex-direction:column;gap:1.4mm}
+.ct .o{font-size:7.6pt;line-height:1.5}
+.ct .o b{font-size:8.6pt;margin-right:2mm}
+.ct .o span{opacity:.88;margin-right:3mm;white-space:nowrap}
+.ct .o .note{display:block;opacity:.8;white-space:normal}
+
+/* L1 — 1 per page */
+.L1 .blk{display:grid;grid-template-rows:auto minmax(85mm,1fr) auto;gap:4mm}
+.L1 .hd{display:flex;gap:3.5mm;align-items:flex-start}
+.L1 .nmk{font-size:19pt}
+.L1 .two{display:grid;grid-template-columns:72mm 1fr;gap:7mm;min-height:0}
+.L1 .sum{font-size:9pt;line-height:1.7;margin-bottom:3mm}
+/* L2 — 2 per page (편람형) */
+.L2 .items{grid-template-rows:1fr 1fr}
+.L2 .blk{display:grid;grid-template-columns:88mm 1fr;gap:6mm}
+.L2 .blk+.blk{border-top:.3mm dashed #c9d0d9;padding-top:5mm}
+.L2 .tx{display:flex;flex-direction:column;gap:2mm;min-height:0;overflow:hidden}
+.L2 .hd{display:flex;gap:3mm;align-items:flex-start}
+.L2 .ph{height:100%}
+/* L4 — 2x2 cards */
+.L4 .items{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.L4 .blk{display:grid;grid-template-rows:44mm 1fr;gap:3mm;border:.3mm solid #dfe4ea;border-radius:2mm;padding:3.5mm}
+.L4 .tx{display:flex;flex-direction:column;gap:1.4mm;min-height:0;overflow:hidden}
+.L4 .hd{display:flex;gap:2.4mm;align-items:center}
+.L4 .badge{width:7mm;height:7mm;font-size:8pt}
+.L4 .nmk{font-size:11.5pt}
+.L4 .nmk,.L6 .nmk{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.L4 .nme,.L6 .nme{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.L4 .kv>div{grid-template-columns:14mm 1fr;padding:.7mm 0;font-size:7.6pt}
+.L4 ul.sp li{font-size:7.6pt}
+/* L6 — 2x3 compact */
+.L6 .items{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:4mm}
+.L6 .blk{display:grid;grid-template-columns:30mm 1fr;gap:3mm;border:.3mm solid #dfe4ea;border-radius:2mm;padding:3mm}
+.L6 .tx{display:flex;flex-direction:column;gap:1mm;min-height:0;overflow:hidden;font-size:7.4pt;line-height:1.5}
+.L6 .nmk{font-size:10pt}
+.L6 .nme{font-size:6.6pt}
+.L6 .badge{width:6mm;height:6mm;font-size:7pt}
+.L6 .hd{display:flex;gap:2mm;align-items:center}
+.L6 ul.sp li{font-size:7.2pt}
+.L6 ul.sp li::before{top:2mm}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{height:auto;background:#fff}
+  header,#side,.pvbar,.pw-label{display:none!important}
+  #app{display:block;height:auto}
+  #pv{padding:0;overflow:visible;display:block}
+  #pages{display:block;gap:0;zoom:1!important}
+  .page{box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .over{outline:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>🔧 BEIS 장비소개 편집기</h1><small>BEIS 등록 장비 → A4 장비소개 페이지</small>
+  <span class="sp"></span>
+  <nav class="nav row"><a href="../">📘 카탈로그</a><a href="../webzine/">📰 웹진</a><a class="on" href="./">🔧 장비소개</a></nav>
+</header>
+
+<aside id="side">
+  <div class="sec">
+    <h2><span class="n">1</span>장비 찾기 <small id="dataInfo" style="font-weight:400;color:var(--ui-sub);margin-left:auto"></small></h2>
+    <div class="row">
+      <select id="fOrg" style="flex:1;min-width:0"><option value="">모든 기관</option></select>
+      <select id="fUse"><option value="">모든 용도</option></select>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <input type="search" id="fKw" placeholder="장비명·영문명·모델·제작사·분류 검색" style="flex:1">
+      <label style="font-size:12px;white-space:nowrap"><input type="checkbox" id="fPhoto" checked> 사진 있는 것만</label>
+    </div>
+    <div id="results"><div class="empty" style="padding:30px">장비 데이터를 불러오는 중…</div></div>
+    <div class="row" style="margin-top:6px"><span class="hint" id="resInfo" style="margin:0;flex:1"></span><button class="btn sm" id="addAll">보이는 것 모두 담기</button></div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">2</span>레이아웃 — 한 쪽에 몇 대?</h2>
+    <div class="lays" id="lays"></div>
+    <p class="hint">새로 담는 장비에 적용됩니다. 쪽마다 다르게 하려면 오른쪽 미리보기의 쪽 이름 옆에서 바꾸세요.</p>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">3</span>담은 장비 <small id="cartInfo" style="font-weight:400;color:var(--ui-sub)"></small><span style="flex:1"></span><button class="btn sm" id="clearCart">모두 빼기</button></h2>
+    <div class="cart" id="cart"></div>
+    <p class="hint">장비를 누르면 쪽에 들어갈 글을 고칠 수 있습니다. 비워 두면 BEIS 데이터 그대로 씁니다. 사양이 길면 칸에 맞게 줄이고 「외 N개 항목」으로 표시합니다. 빨간 점선은 그래도 넘치는 곳이라 글을 줄여야 합니다(인쇄에는 안 나옴).</p>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">4</span>문의처 (쪽 아래 띠)</h2>
+    <label style="font-size:12px"><input type="checkbox" id="showCt" checked> 쪽 아래에 기관 문의처 넣기</label>
+    <div class="orgs" id="orgs" style="margin-top:8px"></div>
+    <p class="hint">전화·주소·이용방법은 BEIS 데이터에서 자동으로 넣습니다. 담당자·이메일·이용요금은 BEIS에 없어서 직접 적어야 합니다.</p>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">5</span>쪽 제목·저장</h2>
+    <div class="row"><input type="text" id="tTitle" placeholder="쪽 제목 (예: 부산 연구장비 소개)" style="flex:1"><input type="text" id="tSub" placeholder="영문 부제" style="width:140px"></div>
+    <div class="row" style="margin-top:6px">
+      <label style="font-size:12px"><input type="checkbox" id="showNo" checked> 장비 번호</label>
+      <label style="font-size:12px"><input type="checkbox" id="showTtl" checked> 쪽 제목</label>
+      <label style="font-size:12px"><input type="checkbox" id="cover"> 사진 꽉 채우기</label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn p" id="print">PDF로 저장</button>
+      <button class="btn" id="saveJson">작업 파일 저장</button>
+      <label class="btn">작업 파일 열기<input type="file" id="loadJson" accept=".json" hidden></label>
+    </div>
+    <p class="hint">PDF로 저장: 인쇄 창에서 대상을 「PDF로 저장」, 용지 A4, 여백 「없음」, 「배경 그래픽」을 켜세요.</p>
+  </div>
+</aside>
+
+<main id="pv">
+  <div class="pvbar"><span id="pvInfo" style="font-size:12px;color:var(--ui-sub)"></span>
+    <label style="font-size:12px">확대 <input type="range" id="zoom" min="0.4" max="1.2" step="0.05" value="0.75"></label></div>
+  <div id="pages"></div>
+</main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'beis-equip-editor';
+const LAYS = [
+  {n:1, t:'1대', svg:'<rect x="4" y="4" width="32" height="7" fill="#c9d3e3"/><rect x="4" y="13" width="32" height="17" fill="#9fb4d8"/><rect x="4" y="32" width="14" height="10" fill="#dde3ec"/><rect x="20" y="32" width="16" height="10" fill="#dde3ec"/>'},
+  {n:2, t:'2대 (편람형)', svg:'<rect x="4" y="4" width="15" height="18" fill="#dde3ec"/><rect x="21" y="4" width="15" height="18" fill="#9fb4d8"/><rect x="4" y="25" width="15" height="18" fill="#dde3ec"/><rect x="21" y="25" width="15" height="18" fill="#9fb4d8"/>'},
+  {n:4, t:'4대 (카드)', svg:'<rect x="4" y="4" width="15" height="9" fill="#9fb4d8"/><rect x="4" y="14" width="15" height="8" fill="#dde3ec"/><rect x="21" y="4" width="15" height="9" fill="#9fb4d8"/><rect x="21" y="14" width="15" height="8" fill="#dde3ec"/><rect x="4" y="25" width="15" height="9" fill="#9fb4d8"/><rect x="4" y="35" width="15" height="8" fill="#dde3ec"/><rect x="21" y="25" width="15" height="9" fill="#9fb4d8"/><rect x="21" y="35" width="15" height="8" fill="#dde3ec"/>'},
+  {n:6, t:'6대 (목록)', svg:[0,1,2].map(r=>[0,1].map(c=>`<rect x="${4+c*17}" y="${4+r*13.3}" width="6" height="11" fill="#9fb4d8"/><rect x="${11+c*17}" y="${4+r*13.3}" width="9" height="11" fill="#dde3ec"/>`).join('')).join('')}
+];
+const SPEC_MAX = {1: 16, 2: 7, 4: 3, 6: 2};
+
+let DATA = [], BY = new Map();
+let S = load();
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) return fix(s); } catch {}
+  return fix({});
+}
+function fix(s) {
+  return {items: [], pageLays: [], defLay: 2, orgInfo: {}, title: '부산 연구장비 소개', sub: 'BEIS RESEARCH EQUIPMENT',
+    showNo: true, showTtl: true, showCt: true, cover: false, zoom: 0.75, ...s};
+}
+let saveT; function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert('저장 공간이 부족합니다. 직접 넣은 사진을 줄이거나 작업 파일로 저장하세요.'); } }, 300); }
+
+/* ---------- data ---------- */
+async function loadData() {
+  try {
+    const r = await fetch('../data/equipment.json', {cache: 'no-cache'});
+    const j = await r.json();
+    DATA = j.items; DATA.forEach(x => { x.id = String(x.id); BY.set(x.id, x); x._s = [x.name, x.nameEn, x.model, x.maker, x.category, x.org].join(' ').toLowerCase(); });
+    $('#dataInfo').textContent = `BEIS ${DATA.length.toLocaleString()}대 · ${String(j.updatedAt || '').slice(0, 10)} 기준`;
+    const orgs = {}; DATA.forEach(x => orgs[x.org] = (orgs[x.org] || 0) + 1);
+    $('#fOrg').insertAdjacentHTML('beforeend', Object.entries(orgs).sort((a, b) => b[1] - a[1]).map(([o, n]) => `<option value="${esc(o)}">${esc(o)} (${n})</option>`).join(''));
+    const uses = {}; DATA.forEach(x => x.usage && (uses[x.usage] = (uses[x.usage] || 0) + 1));
+    $('#fUse').insertAdjacentHTML('beforeend', Object.entries(uses).sort((a, b) => b[1] - a[1]).map(([o, n]) => `<option>${esc(o)}</option>`).join(''));
+    search(); renderAll();
+  } catch (e) {
+    $('#results').innerHTML = `<div class="empty" style="padding:30px">장비 데이터를 불러오지 못했습니다.<br>${esc(e.message)}</div>`;
+  }
+}
+const hasPhoto = x => x.image && !/placeholder\.svg$/.test(x.image);
+let shown = [];
+function search() {
+  const org = $('#fOrg').value, use = $('#fUse').value, ph = $('#fPhoto').checked;
+  const kws = $('#fKw').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const all = DATA.filter(x => (!org || x.org === org) && (!use || x.usage === use) && (!ph || hasPhoto(x)) && kws.every(k => x._s.includes(k)));
+  shown = all.slice(0, 300);
+  const inCart = new Set(S.items.map(i => i.id));
+  $('#results').innerHTML = shown.length ? shown.map(x => `<div class="res ${inCart.has(x.id) ? 'in' : ''}" data-id="${x.id}">
+      ${hasPhoto(x) ? `<img loading="lazy" src="${esc(x.thumb || x.image)}" alt="">` : '<div class="noimg"></div>'}
+      <div><b>${esc(x.name)}</b><small>${esc(x.org)} · ${esc([x.maker, x.model].filter(Boolean).join(' '))}</small></div>
+      <button class="btn sm ${inCart.has(x.id) ? '' : 'p'}" data-add="${x.id}">${inCart.has(x.id) ? '빼기' : '담기'}</button></div>`).join('')
+    : '<div class="empty" style="padding:30px">맞는 장비가 없습니다</div>';
+  $('#resInfo').textContent = `${all.length.toLocaleString()}대 찾음${all.length > 300 ? ' (앞 300대만 표시 — 조건을 좁혀 주세요)' : ''}`;
+}
+['#fOrg', '#fUse', '#fPhoto'].forEach(s => $(s).onchange = search);
+let kwT; $('#fKw').oninput = () => { clearTimeout(kwT); kwT = setTimeout(search, 200); };
+$('#results').onclick = e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const id = b.dataset.add, i = S.items.findIndex(x => x.id === id);
+  if (i >= 0) S.items.splice(i, 1); else S.items.push({id, o: {}});
+  save(); search(); renderAll();
+};
+$('#addAll').onclick = () => {
+  const have = new Set(S.items.map(i => i.id)), add = shown.filter(x => !have.has(x.id));
+  if (add.length > 40 && !confirm(`${add.length}대를 모두 담을까요?`)) return;
+  add.forEach(x => S.items.push({id: x.id, o: {}})); save(); search(); renderAll();
+};
+
+/* ---------- item text ---------- */
+function specLines(t) {
+  return String(t || '').split(/\n/).map(s => s.replace(/^\s*[-–•·*ㆍ○●▪■□◦▶>]+\s*/, '').replace(/\s+/g, ' ').trim())
+    .filter(s => s && !/^[-–=_.]+$/.test(s));
+}
+function firstSent(t, max) {
+  t = String(t || '').replace(/[●•◦▪■□○]/g, ' ').replace(/\s+/g, ' ').replace(/^[-–·*\s]+/, '').trim(); if (!t) return '';
+  const m = t.match(/^(.+?(?:임|함|음|됨|다|요)\.)\s/) || t.match(/^(.+?\.)\s/);
+  let s = m ? m[1] : t;
+  if (s.length > max) s = s.slice(0, max).replace(/\s\S*$/, '') + '…';
+  return s;
+}
+function view(it) {
+  const x = BY.get(it.id) || {}, o = it.o || {};
+  const v = k => (o[k] ?? '') !== '' ? o[k] : null;
+  return {
+    id: it.id, x,
+    name: v('name') ?? x.name ?? '', nameEn: v('nameEn') ?? x.nameEn ?? '',
+    sum: v('sum') ?? firstSent(x.desc, 150), usage: v('usage') ?? x.usage ?? '',
+    model: v('model') ?? x.model ?? '', maker: v('maker') ?? x.maker ?? '',
+    specs: specLines(v('specs') ?? x.specs ?? ''), photo: o.photo || (hasPhoto(x) ? x.image : ''),
+    org: x.org || '', phone: v('phone') ?? x.phone ?? '', regNo: x.regNo || '', category: x.category || '',
+    method: x.method || '', location: x.location || '', address: x.address || ''
+  };
+}
+
+/* ---------- pages ---------- */
+function paginate() {
+  const pages = []; let i = 0, p = 0;
+  while (i < S.items.length) { const n = S.pageLays[p] || S.defLay; pages.push({n, items: S.items.slice(i, i + n), start: i}); i += n; p++; }
+  return pages;
+}
+const ph = v => v.photo ? `<div class="ph ${S.cover ? 'cover' : ''}" style="background-image:url('${esc(v.photo)}')"></div>` : '<div class="ph none">NO IMAGE</div>';
+const badge = k => S.showNo ? `<span class="badge">${String(k + 1).padStart(2, '0')}</span>` : '';
+const kv = rows => `<dl class="kv" style="margin:0">${rows.filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+function specs(v, lim) {
+  if (!v.specs.length || lim <= 0) return '';
+  const L = v.specs.slice(0, lim), more = v.specs.length - L.length;
+  return `<div><p class="sp-h">장비 사양</p><ul class="sp">${L.map(s => `<li>${esc(s)}</li>`).join('')}${more > 0 ? `<li class="more">외 ${more}개 항목 — BEIS에서 확인</li>` : ''}</ul></div>`;
+}
+const tel = v => v.phone ? `<div class="tel"><em>문의</em>${esc(v.org)} · ${esc(v.phone)}</div>` : '';
+function block(v, k, n, lim) {
+  const mm = [v.maker, v.model].filter(Boolean).join(' / ');
+  if (n === 1) return `<div class="blk">
+    <div class="hd">${badge(k)}<div><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div><span class="org">${esc(v.org)}</span></div></div>
+    ${ph(v)}
+    <div class="two"><div>${kv([['용도', v.usage], ['모델명', v.model], ['제작사', v.maker], ['표준분류', v.category], ['이용방법', v.method], ['설치위치', v.location], ['등록번호', v.regNo]])}${tel(v)}</div>
+      <div style="min-height:0;overflow:hidden">${v.sum ? `<p class="sum">${esc(v.sum)}</p>` : ''}${specs(v, lim)}</div></div></div>`;
+  if (n === 2) return `<div class="blk"><div class="tx">
+      <div class="hd">${badge(k)}<div><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div><span class="org">${esc(v.org)}</span></div></div>
+      ${v.sum ? `<p class="sum clamp3">${esc(v.sum)}</p>` : ''}
+      ${kv([['용도', v.usage], ['모델명', v.model], ['제작사', v.maker], ['등록번호', v.regNo]])}
+      ${specs(v, lim)}${tel(v)}</div>${ph(v)}</div>`;
+  if (n === 4) return `<div class="blk">${ph(v)}<div class="tx">
+      <div class="hd">${badge(k)}<div style="min-width:0"><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div></div></div>
+      ${kv([['모델', mm], ['용도', v.usage]])}
+      ${specs(v, lim)}${tel(v)}</div></div>`;
+  return `<div class="blk">${ph(v)}<div class="tx">
+      <div class="hd">${badge(k)}<div style="min-width:0"><p class="nmk">${esc(v.name)}</p><div class="nme">${esc(v.nameEn)}</div></div></div>
+      <div style="color:#6b7380">${esc(mm)}</div>
+      ${specs(v, lim)}${tel(v)}</div></div>`;
+}
+function contact(vs) {
+  if (!S.showCt) return '';
+  const orgs = [...new Map(vs.map(v => [v.org, v])).values()];
+  return `<div class="ct"><div class="lb">CONTACT</div><div class="orgl">${orgs.map(v => {
+    const oi = S.orgInfo[v.org] || {};
+    const phones = [...new Set(vs.filter(w => w.org === v.org).map(w => w.phone).filter(Boolean))].slice(0, 2).join(', ');
+    return `<div class="o"><b>${esc(v.org)}</b>${phones ? `<span>☎ ${esc(phones)}</span>` : ''}${oi.person ? `<span>담당 ${esc(oi.person)}</span>` : ''}${oi.email ? `<span>✉ ${esc(oi.email)}</span>` : ''}
+      ${v.address ? `<span>${esc(v.address)}</span>` : ''}${oi.note ? `<span class="note">${esc(oi.note)}</span>` : ''}</div>`;
+  }).join('')}</div></div>`;
+}
+function pageHtml(pg, pi, total, lims) {
+  const vs = pg.items.map(view);
+  return `<div class="page L${pg.n}" data-pi="${pi}">
+    <div class="rh"><b>BEIS</b><span>부산연구장비정보시스템 · 장비소개</span></div>
+    ${S.showTtl ? `<div class="ttl"><h1>${esc(S.title)}</h1><span>${esc(S.sub)}</span></div>` : ''}
+    <div class="bd ${S.showTtl ? '' : 'nottl'}"><div class="items">${vs.map((v, j) => block(v, pg.start + j, pg.n, lims[j])).join('')}</div>${contact(vs)}</div>
+    <div class="ft"><span>BEIS.OR.KR</span><span>${String(pi + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span></div></div>`;
+}
+const overflows = b => [b, ...b.querySelectorAll('.tx, .two>div')].some(e => e.scrollHeight > e.clientHeight + 1);
+function renderPages() {
+  const pages = paginate(), box = $('#pages');
+  $('#pvInfo').textContent = S.items.length ? `${S.items.length}대 · ${pages.length}쪽` : '';
+  if (!pages.length) { box.innerHTML = '<div class="empty">왼쪽 「1 장비 찾기」에서 장비를 담으면<br>여기에 A4 장비소개 페이지가 만들어집니다.</div>'; return; }
+  box.innerHTML = pages.map((pg, pi) => `<div class="pw-label">${pi + 1}쪽 · 레이아웃 <select data-pl="${pi}">${LAYS.map(l => `<option value="${l.n}" ${l.n === pg.n ? 'selected' : ''}>${l.t}</option>`).join('')}</select></div><div class="pgslot" data-pi="${pi}"></div>`).join('');
+  pages.forEach((pg, pi) => {
+    const slot = box.querySelector(`.pgslot[data-pi="${pi}"]`);
+    const lims = pg.items.map(() => SPEC_MAX[pg.n]);
+    slot.innerHTML = pageHtml(pg, pi, pages.length, lims);
+    // 넘치는 칸은 사양 줄 수를 줄여 맞춤
+    for (let guard = 0; guard < 40; guard++) {
+      const blks = [...slot.querySelectorAll('.blk')];
+      const j = blks.findIndex((b, j) => overflows(b) && lims[j] > 0);
+      if (j < 0) break;
+      lims[j]--; slot.innerHTML = pageHtml(pg, pi, pages.length, lims);
+    }
+    slot.querySelectorAll('.blk').forEach((b, j) => {
+            if (overflows(b)) b.classList.add('over');
+    });
+  });
+  box.style.zoom = S.zoom;
+}
+$('#pages').onchange = e => {
+  const s = e.target.closest('[data-pl]'); if (!s) return;
+  const pi = +s.dataset.pl, pages = paginate();
+  pages.forEach((p, i) => { if (S.pageLays[i] == null) S.pageLays[i] = p.n; });
+  S.pageLays[pi] = +s.value; save(); renderAll();
+};
+
+/* ---------- side panels ---------- */
+function renderLays() {
+  $('#lays').innerHTML = LAYS.map(l => `<div class="lay ${S.defLay === l.n ? 'on' : ''}" data-n="${l.n}"><svg viewBox="0 0 40 47"><rect x=".5" y=".5" width="39" height="46" fill="#fff" stroke="#cfd5de"/>${l.svg}</svg>${l.t}</div>`).join('');
+}
+$('#lays').onclick = e => {
+  const l = e.target.closest('.lay'); if (!l) return;
+  S.defLay = +l.dataset.n;
+  if (S.items.length && confirm('지금 담긴 장비의 모든 쪽도 이 레이아웃으로 바꿀까요?\n(취소하면 새로 생기는 쪽에만 적용)')) S.pageLays = [];
+  else { const pages = paginate(); pages.forEach((p, i) => { if (S.pageLays[i] == null) S.pageLays[i] = p.n; }); }
+  save(); renderAll();
+};
+const FIELDS = [['name', '장비명'], ['nameEn', '영문명'], ['sum', '한 줄 설명 (비우면 BEIS 장비설명 첫 문장)'], ['usage', '용도'], ['maker', '제작사'], ['model', '모델명'], ['phone', '문의 전화']];
+let openId = null;
+function renderCart() {
+  const pages = paginate();
+  $('#cartInfo').textContent = S.items.length ? `${S.items.length}대 · ${pages.length}쪽` : '';
+  if (!S.items.length) { $('#cart').innerHTML = '<p class="hint">아직 담은 장비가 없습니다.</p>'; return; }
+  let html = '';
+  pages.forEach((pg, pi) => {
+    html += `<div class="pgsep">${pi + 1}쪽 · ${pg.n}대 레이아웃</div>`;
+    pg.items.forEach((it, j) => {
+      const k = pg.start + j, v = view(it), x = v.x, o = it.o || {};
+      html += `<details class="ci" data-k="${k}" ${openId === it.id ? 'open' : ''}><summary><span class="no">${String(k + 1).padStart(2, '0')}</span>
+        <span class="nm">${esc(v.name)}<small>${esc(v.org)}</small></span>
+        <span class="ops"><button class="btn sm" data-mv="-1" title="앞으로">↑</button><button class="btn sm" data-mv="1" title="뒤로">↓</button><button class="btn sm" data-rm title="빼기">✕</button></span></summary>
+        <div class="body">
+          ${FIELDS.map(([f, lb]) => `<label>${lb}</label><input type="text" data-f="${f}" value="${esc(o[f] || '')}" placeholder="${esc(f === 'sum' ? firstSent(x.desc, 150) : (x[f] || ''))}">`).join('')}
+          <label>장비 사양 (한 줄에 하나, 비우면 BEIS 「구성 및 성능」)</label>
+          <textarea rows="5" data-f="specs" placeholder="${esc(specLines(x.specs).slice(0, 8).join('\n'))}">${esc(o.specs || '')}</textarea>
+          <div class="row" style="margin-top:6px">
+            <label class="btn sm" style="margin:0;font-weight:400">사진 바꾸기<input type="file" accept="image/*" data-photo hidden></label>
+            ${o.photo ? '<button class="btn sm" data-unphoto>원래 사진으로</button>' : ''}
+            <a class="btn sm" style="text-decoration:none" target="_blank" href="https://www.beis.or.kr/equipments?command=view&id=${esc(it.id)}">BEIS에서 보기</a>
+          </div>
+        </div></details>`;
+    });
+  });
+  $('#cart').innerHTML = html;
+}
+$('#cart').addEventListener('toggle', e => { const d = e.target.closest('.ci'); if (d) { const id = S.items[+d.dataset.k].id; if (d.open) openId = id; else if (openId === id) openId = null; } }, true);
+$('#cart').onclick = e => {
+  const d = e.target.closest('.ci'); if (!d) return; const k = +d.dataset.k;
+  if (e.target.closest('[data-mv]')) {
+    e.preventDefault(); const t = k + +e.target.closest('[data-mv]').dataset.mv;
+    if (t < 0 || t >= S.items.length) return; [S.items[k], S.items[t]] = [S.items[t], S.items[k]]; save(); renderAll();
+  } else if (e.target.closest('[data-rm]')) { e.preventDefault(); S.items.splice(k, 1); save(); search(); renderAll(); }
+  else if (e.target.closest('[data-unphoto]')) { delete S.items[k].o.photo; save(); renderAll(); }
+};
+let edT;
+$('#cart').oninput = e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const k = +e.target.closest('.ci').dataset.k; S.items[k].o[f] = e.target.value;
+  save(); clearTimeout(edT); edT = setTimeout(() => { renderPages(); renderOrgs(); }, 250);
+};
+$('#cart').onchange = async e => {
+  if (!e.target.matches('[data-photo]')) return;
+  const f = e.target.files[0]; if (!f) return; const k = +e.target.closest('.ci').dataset.k;
+  S.items[k].o.photo = await shrink(f, 1400); save(); renderAll();
+};
+function shrink(file, max) {
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
+    const r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    res(c.toDataURL('image/jpeg', .85)); URL.revokeObjectURL(img.src); }; img.onerror = rej; img.src = URL.createObjectURL(file); });
+}
+$('#clearCart').onclick = () => { if (S.items.length && confirm('담은 장비를 모두 뺄까요?')) { S.items = []; S.pageLays = []; save(); search(); renderAll(); } };
+function renderOrgs() {
+  const orgs = [...new Set(S.items.map(i => (BY.get(i.id) || {}).org).filter(Boolean))];
+  $('#orgs').innerHTML = orgs.length ? orgs.map(o => { const oi = S.orgInfo[o] || {}; const x = DATA.find(d => d.org === o) || {};
+    return `<div class="og" data-org="${esc(o)}"><b>${esc(o)}</b> <small style="color:var(--ui-sub)">${esc(x.address || '')}</small>
+      <div class="g"><input type="text" data-k="person" placeholder="담당자" value="${esc(oi.person || '')}"><input type="text" data-k="email" placeholder="이메일" value="${esc(oi.email || '')}"></div>
+      <input type="text" data-k="note" style="margin-top:5px" placeholder="이용요금·비고 (예: 시간당 5만원, 중소기업 할인)" value="${esc(oi.note || '')}"></div>`; }).join('')
+    : '<p class="hint" style="margin:0">장비를 담으면 기관별 칸이 생깁니다.</p>';
+}
+$('#orgs').oninput = e => {
+  const k = e.target.dataset.k; if (!k) return; const o = e.target.closest('.og').dataset.org;
+  (S.orgInfo[o] = S.orgInfo[o] || {})[k] = e.target.value; save(); clearTimeout(edT); edT = setTimeout(renderPages, 250);
+};
+
+/* ---------- settings ---------- */
+function syncSettings() {
+  $('#tTitle').value = S.title; $('#tSub').value = S.sub; $('#showNo').checked = S.showNo; $('#showTtl').checked = S.showTtl;
+  $('#showCt').checked = S.showCt; $('#cover').checked = S.cover; $('#zoom').value = S.zoom;
+}
+$('#tTitle').oninput = e => { S.title = e.target.value; save(); renderPages(); };
+$('#tSub').oninput = e => { S.sub = e.target.value; save(); renderPages(); };
+[['#showNo', 'showNo'], ['#showTtl', 'showTtl'], ['#showCt', 'showCt'], ['#cover', 'cover']].forEach(([s, k]) => $(s).onchange = e => { S[k] = e.target.checked; save(); renderPages(); });
+$('#zoom').oninput = e => { S.zoom = +e.target.value; $('#pages').style.zoom = S.zoom; save(); };
+$('#print').onclick = () => {
+  if (!S.items.length) return alert('담은 장비가 없습니다.');
+  const z = $('#pages').style.zoom; $('#pages').style.zoom = 1; renderPages();
+  const old = document.title; document.title = `${S.title || '장비소개'}_${new Date().toISOString().slice(0, 10)}`;
+  setTimeout(() => { window.print(); document.title = old; $('#pages').style.zoom = z; }, 400);
+};
+$('#saveJson').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({type: 'beis-equip', v: 1, ...S}, null, 1)], {type: 'application/json'}));
+  a.download = `장비소개_${(S.title || '작업').replace(/[\\/:*?"<>|]/g, '')}.json`; a.click();
+};
+$('#loadJson').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!Array.isArray(j.items)) throw new Error('장비소개 작업 파일이 아닙니다');
+    if (S.items.length && !confirm('지금 작업을 불러온 파일로 바꿀까요?')) return;
+    S = fix(j); delete S.type; delete S.v; save(); syncSettings(); search(); renderAll();
+  } catch (err) { alert('열기 실패: ' + err.message); }
+  e.target.value = '';
+};
+function renderAll() { renderLays(); renderCart(); renderOrgs(); renderPages(); }
+syncSettings(); renderLays();
+document.fonts?.ready.then(() => DATA.length && renderPages());
+loadData();
+</script>
+</body>
+</html>
