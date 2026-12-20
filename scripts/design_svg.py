@@ -56,6 +56,7 @@ def process(src, name, rule):
                 el.getparent().remove(el)
     # 2) 큰 사진은 파일로
     k = 0
+    PW, PH = 595.28, 841.89
     for im in root.iter(f'{NS}image'):
         href = im.get(XL) or im.get('href') or ''
         m = re.match(r'data:image/(png|jpe?g);base64,(.*)', href, re.S)
@@ -65,6 +66,12 @@ def process(src, name, rule):
         img = Image.open(io.BytesIO(raw))
         k += 1
         fn = f'{name}-{k}.jpg'
+        # 쪽 전체 배경 사진(시안에서 쪽보다 조금 작게 놓인 것)은 쪽을 꽉 채우게 키움 → 오른쪽·아래 흰 틈 방지
+        w, h = float(im.get('width', 0)), float(im.get('height', 0))
+        tr = re.match(r'translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*scale\(([\d.]+)\)$', im.get('transform') or '')
+        if tr and w and h and float(tr.group(3)) * w > 560:
+            sc = max(PW / w, PH / h) * 1.002
+            im.set('transform', f'translate({(PW - w * sc) / 2:.2f} {(PH - h * sc) / 2:.2f}) scale({sc:.5f})')
         if img.mode in ('RGBA', 'LA', 'P'):
             img = img.convert('RGBA')
             al = img.getchannel('A'); hist = al.histogram()
