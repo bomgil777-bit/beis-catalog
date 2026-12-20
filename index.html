@@ -401,12 +401,12 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .dz-stat+.dz-stat{border-top:0;height:56.32pt}
 .dz-stats2{display:grid;grid-template-columns:1fr 1fr;column-gap:8pt;width:139.36pt}.dz-stats2 .dz-stat{width:auto}.dz-stats2 .dz-stat:nth-child(2){border-top:1pt solid #1c9aff;height:57.32pt}.dz-stats2 .dz-stat:nth-child(n+3){border-top:none}.dz-stats2 .t.fL{font-size:17pt!important}
 .dz-chips{display:flex;flex-wrap:wrap;gap:3.87pt 5.73pt}
-.dz-chips span{display:inline-block;height:16.06pt;border:.93pt solid #1c9ad6;border-radius:8.03pt;padding:0 7.6pt;font:700 8pt/14.2pt Pretendard,sans-serif;color:#1c9ad6;white-space:nowrap}
+.dz-chips span{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;height:16.06pt;border:.93pt solid #1c9ad6;border-radius:8.03pt;padding:0 7.6pt;font:700 8pt/14.2pt Pretendard,sans-serif;color:#1c9ad6;white-space:nowrap}
 .dz-svc{border-bottom:.5pt solid #1c9aff}
 .dz-svc span.p{margin-right:-9pt}
 .dz-svc>div{display:grid;grid-template-columns:23.29pt 1fr;align-items:center;border-top:.5pt solid #1c9aff;padding:3.9pt 0 5.68pt;min-height:26.28pt}
 .dz-svc i{width:16.12pt;height:16.12pt;border-radius:50%;background:#1856d9;color:#fff;font:700 8pt/16.12pt Paperlogy,sans-serif;font-style:normal;text-align:center;letter-spacing:-.05em}
-.dz-case{position:absolute;left:41.62pt;top:579.19pt;width:516.4pt;height:58.1pt;display:grid;gap:8pt}
+.dz-case{position:absolute;left:41.62pt;top:579.19pt;width:516.4pt;min-height:58.1pt;display:grid;gap:8pt;align-items:stretch}
 .dz-case>div{background:#edf7fc;border-top:1pt solid #1c9aff;padding:0 15.89pt;overflow:hidden}
 .dz-proc{position:absolute;left:0;top:663.23pt;width:595.28pt;height:97.14pt;background:#233e8b}
 .dz-proc .bar{position:absolute;left:45.1pt;top:714.41pt;width:504.65pt;height:1.18pt;background:#cad8ed}
@@ -792,6 +792,9 @@ function T(x, y, fs, o = {}) {
   if (o.ls) s += `letter-spacing:${o.ls};`;
   return s;
 }
+// 넘칠 때 문장 단위로 줄여 보여 줄 글 (원문은 data-src에 두고 편집기 내용은 그대로)
+const ft = t => `<span class="ft" data-src="${esc(t)}">${esc(t)}</span>`;
+const chipList = s => String(s || '').split(/\s*[,\/;]\s*|\n+/).map(x => x.trim()).filter(Boolean);
 const tx = (cls, style, html) => `<div class="t ${cls}" style="${style}">${html}</div>`;
 const hline = (x1, x2, y, w = 1, c = '#1c9aff') => `<div class="ln" style="left:${x1}pt;width:${(x2 - x1).toFixed(2)}pt;top:${(y - w / 2).toFixed(2)}pt;border-top:${w}pt solid ${c}"></div>`;
 // 세로로 이어지는 글: d = 앞 글 마지막 기준선(앞이 상자면 상자 아래)에서 이 글 첫 기준선(상자면 상자 위)까지(pt)
@@ -872,24 +875,24 @@ function pIntro(c, pn) {
   const left = flow([
     stats.length && {box: 1, d: 0, html: stats.length > 1 ? `<div class="dz-stats2">${stats.map(statBox).join('')}</div>` : statBox(stats[0])},
     c.distribution && {d: stats.length ? 23.1 : 9, fs: 9, wt: 700, c: '#1f2530', html: '분야별 주요 장비'},
-    c.distribution && {d: 17.03, fs: 8.5, lh: 12.5, sc: .95, c: '#50565f', html: esc(c.distribution)},
-    tags(c.tags).length && {d: c.distribution ? 25.55 : stats.length ? 23.1 : 9, fs: 9, wt: 700, c: '#1f2530', html: '특화 연구분야'},
-    tags(c.tags).length && {box: 1, d: 6.7, html: `<div class="dz-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>`}
+    c.distribution && {d: 17.03, fs: 8.5, lh: 12.5, sc: .95, c: '#50565f', html: ft(c.distribution)},
+    chipList(c.tags).length && {d: c.distribution ? 25.55 : stats.length ? 23.1 : 9, fs: 9, wt: 700, c: '#1f2530', html: '특화 연구분야'},
+    chipList(c.tags).length && {box: 1, d: 6.7, html: `<div class="dz-chips">${chipList(c.tags).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`}
   ]);
   // 오른쪽: 기관 소개 · 장비 인프라 · 대표 서비스
   const H = (d, t) => ({d, fs: 11, lh: 14, sc: .95, wt: 700, c: '#1f2530', html: t});
   const right = flow([
-    H(17.6, '기관 소개'), {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(c.intro)},
-    c.infra && H(30.15, '장비 인프라'), c.infra && {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(c.infra)},
+    H(17.6, '기관 소개'), {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: ft(c.intro)},
+    c.infra && H(30.15, '장비 인프라'), c.infra && {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: ft(c.infra)},
     svc.length && H(29.5, '대표 분석·활용 서비스'),
-    svc.length && {box: 1, d: 9.9, html: `<div class="dz-svc">${svc.map((s, i) => `<div><i>${pad(i + 1)}</i>${sx(9.29, 13.01, esc(s), 'color:#2a303a')}</div>`).join('')}</div>`}
+    svc.length && {box: 1, d: 9.9, html: `<div class="dz-svc">${svc.map((s, i) => `<div class="svc"><i>${pad(i + 1)}</i>${sx(9.29, 13.01, ft(s), 'color:#2a303a')}</div>`).join('')}</div>`}
   ]);
   // 장비 이용 절차 (최대 5단계)
   const n = pr.length, span = n >= 5 ? 457.55 : n === 4 ? 419.01 : 140 * (n - 1), gap = n > 1 ? span / (n - 1) : 0;
   const steps = pr.map((s, i) => {
     const cx = n > 1 ? 297.02 - span / 2 + i * gap : 297.64, w = n > 1 ? Math.min(gap - 6, 130) : 200;
     return `<div class="dz-dot" style="left:${(cx - 14.73).toFixed(2)}pt;top:700.27pt"><b>${pad(i + 1)}</b></div>`
-      + `<div class="t fP" style="${T(null, 742.69, 9.55, {wt: 600, c: '#fff'})}left:${(cx - w / 2).toFixed(2)}pt;width:${w.toFixed(2)}pt;text-align:center;overflow:hidden;text-overflow:ellipsis;transform:scaleX(.95);transform-origin:50% 0">${esc(s)}</div>`;
+      + `<div class="t fP" style="${T(null, 742.69, 9.55, {wt: 600, c: '#fff'})}left:${(cx - w / 2).toFixed(2)}pt;width:${w.toFixed(2)}pt;text-align:center;white-space:normal;line-height:11.6pt;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;transform:scaleX(.95);transform-origin:50% 0">${esc(s)}</div>`;
   }).join('');
   const ct = (x, y, w, k, v) => `<div class="dz-ct" style="left:${x}pt;${T(null, y, 9.29, {lh: 12})}width:${w}pt;transform:scaleX(.95);transform-origin:0 0"><em>${k}</em><span>${esc(v || '')}</span></div>`;
   return `<div class="page dz ${state.theme.mono ? 'mono' : ''}">
@@ -899,11 +902,11 @@ function pIntro(c, pn) {
     ${tx('fL', T(37.89, 164.86, nfs, {f: 'L', sc: .98, wt: 800, c: '#fff'}), esc(nm))}
     ${c.nameEn ? tx('fP', T(38.89, 187.79, 9, {c: '#fff'}), esc(c.nameEn)) : ''}
     ${c.tagline ? tx('fP p', T(38.89, 217.19, 11, {sc: .96, wt: 600, c: '#fff', ls: '-.03em', lh: 15, w: 432}) + 'white-space:normal;max-height:30pt;overflow:hidden', esc(c.tagline)) : ''}
-    <div class="box fit" style="left:41.62pt;top:271.31pt;width:162pt;height:298pt;display:flow-root">${left}</div>
+    <div class="box fit dz-il" style="left:41.62pt;top:271.31pt;width:162pt;height:298pt;display:flow-root">${left}</div>
     <div class="box fit dz-ir" style="left:206.29pt;top:266pt;width:351.72pt;height:385pt;display:flow-root">${right}</div>
-    ${cases.length ? `<div class="dz-case" style="grid-template-columns:repeat(${cases.length},1fr)">${cases.map((s, i) => `<div class="fit" style="display:flow-root">${flow([
+    ${cases.length ? `<div class="dz-case" style="grid-template-columns:repeat(${cases.length},1fr)">${cases.map((s, i) => `<div class="fit" style="display:flow-root;padding-bottom:9pt">${flow([
       {d: 24.11, fs: 11, lh: 14, sc: .95, wt: 700, c: '#1c9ad6', html: `우수 활용사례 ${pad(i + 1)}`},
-      {d: 14.88, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(s)}])}</div>`).join('')}</div>` : ''}
+      {d: 14.88, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: ft(s)}])}</div>`).join('')}</div>` : ''}
     ${n ? `<div class="dz-proc"></div>
       ${tx('fP', T(43.27, 686.18, 9.55, {sc: .95, wt: 600, c: '#fff'}), '장비 이용 절차 · <span style="letter-spacing:.34em">PROCESS</span>')}
       <div class="ln" style="left:45.1pt;width:504.65pt;top:714.41pt;border-top:1.18pt solid #cad8ed"></div>${steps}` : ''}
@@ -924,13 +927,13 @@ function pEquip(c, e, i, pn) {
   const B = (d, html) => ({d, fs: 9.5, lh: 14, sc: .95, c: '#50565f', ls: '-.01em', html});
   const Hh = (d, t) => ({d, fs: 10.5, lh: 13, sc: .95, wt: 700, c: '#1f2530', ls: '-.01em', html: t});
   const right = flow([
-    e.fields && Hh(9.42, '활용 분야'), e.fields && B(18.42, esc(e.fields)),
-    e.items && Hh(e.fields ? 27.05 : 9.42, '분석 가능 항목'), e.items && B(18.41, esc(e.items))
+    e.fields && Hh(9.42, '활용 분야'), e.fields && B(18.42, ft(e.fields)),
+    e.items && Hh(e.fields ? 27.05 : 9.42, '분석 가능 항목'), e.items && B(18.41, ft(e.items))
   ]);
   // 설명 → 표·활용 분야 (설명이 길면 그만큼 내려감) · 주요 사양은 시안 위치에 고정
-  const mid = `<div style="display:grid;grid-template-columns:259.17pt 1fr"><div>${meta.length ? `<dl class="dz-meta" style="margin:0;width:231.52pt">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div><div style="display:flow-root">${right}</div></div>`;
+  const mid = `<div style="display:grid;grid-template-columns:259.17pt 1fr"><div>${meta.length ? `<dl class="dz-meta" style="margin:0;width:231.52pt">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${ft(v)}</dd></div>`).join('')}</dl>` : ''}</div><div style="display:flow-root">${right}</div></div>`;
   const body = flow([
-    e.desc && {d: 12.18, fs: 10.5, lh: 17, sc: .95, wt: 600, c: '#1c9ad6', ls: '-.01em', html: esc(e.desc)},
+    e.desc && {d: 12.18, fs: 10.5, lh: 17, sc: .95, wt: 600, c: '#1c9ad6', ls: '-.01em', html: ft(e.desc)},
     {box: 1, d: e.desc ? 25.94 : 6, html: mid}
   ]);
   return `<div class="page dz ${state.theme.mono ? 'mono' : ''}">${dHead(pn, '#9c9c9c')}
@@ -942,7 +945,7 @@ function pEquip(c, e, i, pn) {
     ${tx('fP', T(46.22, 443.46, nfs, {sc: .95, wt: 800, c: '#1f2530', w: 504}) + 'overflow:hidden;text-overflow:ellipsis', esc(e.name))}
     ${e.nameEn ? tx('fP', T(46.22, 462.52, 10.44, {c: '#9aa0a8', w: 504}) + 'overflow:hidden;text-overflow:ellipsis', esc(e.nameEn)) : ''}
     <div class="box fit dz-eb" style="left:46.22pt;top:476.1pt;width:505pt;height:262pt;display:flow-root">${body}</div>
-    ${e.specs ? `<div class="box fit dz-es" style="left:46.22pt;top:736pt;width:505pt;height:56pt;display:flow-root">${flow([Hh(13.34, '주요 사양'), B(18.42, esc(e.specs))])}</div>` : ''}
+    ${e.specs ? `<div class="box fit dz-es" style="left:46.22pt;top:736pt;width:505pt;height:56pt;display:flow-root">${flow([Hh(13.34, '주요 사양'), B(18.42, ft(e.specs))])}</div>` : ''}
     ${hline(43.22, 550.69, 797.7, .99)}
     ${tx('fP', T(44.16, 813.64, 8, {sc: .95, c: '#50565f', ls: '-.01em'}), esc([c.name, c.phone, c.email, web].filter(Boolean).join(' · ')))}
   </div>`;
@@ -972,26 +975,83 @@ function renderPreview() {
   pv.style.zoom = ui.zoom;
   const th = state.theme;
   pv.querySelectorAll('.page').forEach(p => { p.style.setProperty('--primary', th.primary); p.style.setProperty('--accent', th.accent); p.style.setProperty('--accent2', th.accent2); });
-  dzFix();
+  dzFit();
   requestAnimationFrame(checkOverflow);
 }
-// 기관 소개: 오른쪽 글이 길면 우수 활용사례 상자를 아래로 (시안처럼)
-function dzFix() {
+// 쪽 맞춤: ① 상자 위치를 글 양에 맞게 옮기고 ② 그래도 넘치면 긴 글부터 끝 문장을 빼서 보여 줌 (편집기 원문은 그대로)
+const FIT_PROC = 663.23 - 6;          // 기관 소개: 절차 띠 위 한계
+const unitsOf = t => {                // 줄 → 문장 단위로 나눔 (줄바꿈은 살림)
+  const out = [];
+  String(t).split(/\n/).forEach((ln, li) => {
+    const parts = ln.trim() ? ln.split(/(?<=[.!?。])\s+(?=\S)/) : [''];
+    parts.forEach((x, k) => out.push({t: x, nl: li > 0 && k === 0}));
+  });
+  return out.filter(u => u.t.trim());
+};
+const joinUnits = (us) => us.map((u, i) => (i && u.nl ? '\n' : i ? ' ' : '') + u.t.trim()).join('');
+function ftInit(pg) {
+  pg.querySelectorAll('.ft').forEach(el => { el.textContent = el.dataset.src; el._u = unitsOf(el.dataset.src); el._n = el._u.length; el._cut = 0; el.classList.remove('cut'); });
+  pg.querySelectorAll('.svc,.chip').forEach(el => { el.style.display = ''; });
+}
+// 한 번 줄이기: 넘치는 상자 안에서 가장 많이 차지하는 글을 한 문장(또는 한 항목) 줄임
+function ftShrink(box, pt) {
+  const cand = [...box.querySelectorAll('.ft')].filter(el => el.offsetParent && el.textContent.trim());
+  const hOf = el => (el.closest('.p') || el).offsetHeight;
+  // 문장이 둘 이상 남은 글 중 가장 높은 것
+  let best = null;
+  for (const el of cand) if (el._n > 1 && (!best || hOf(el) > hOf(best))) best = el;
+  if (best) { best._n--; best.textContent = joinUnits(best._u.slice(0, best._n)); best.classList.add('cut'); return true; }
+  // 서비스 목록·특화분야 칩: 마지막 항목을 뺌 (서비스는 2개, 칩은 2개까지 남김)
+  for (const sel of ['.svc', '.chip']) {
+    const vis = [...box.querySelectorAll(sel)].filter(x => x.style.display !== 'none');
+    if (vis.length > 2) { vis[vis.length - 1].style.display = 'none'; return true; }
+  }
+  // 한 문장만 남았는데도 길면: 쉼표·가운뎃점 같은 끊을 곳에서 줄이고 "…"
+  for (const el of cand.sort((a, b) => hOf(b) - hOf(a))) {
+    const t = el.textContent, cut = Math.max(t.lastIndexOf(', ', t.length - 2), t.lastIndexOf(' ', t.length - 2));
+    if (t.length > 12 && cut > 6) { el.textContent = t.slice(0, cut).replace(/[,·\s]+$/, '') + '…'; el.classList.add('cut'); return true; }
+  }
+  return false;
+}
+const overBox = el => el && el.scrollHeight > el.clientHeight + 1;
+function dzLayout(pg, pt) {
+  const contentH = el => { const l = el.lastElementChild; return l ? (l.offsetTop + l.offsetHeight) * pt : 0; };
+  const ir = pg.querySelector('.dz-ir'), il = pg.querySelector('.dz-il'), cs = pg.querySelector('.dz-case');
+  if (ir) {
+    // 기관 소개: 사례 상자 높이는 글만큼, 위치는 오른쪽 글 바로 아래 (시안 위치 579pt보다 위로는 안 올림)
+    let caseH = 0;
+    if (cs) { cs.style.height = 'auto'; caseH = Math.min(cs.offsetHeight * pt, 150); cs.style.height = caseH.toFixed(2) + 'pt'; }
+    const limit = cs ? FIT_PROC - caseH - 10 : FIT_PROC;          // 오른쪽·왼쪽 글이 쓸 수 있는 아래 한계
+    const need = Math.max(266 + contentH(ir), 271.31 + (il ? contentH(il) : 0));
+    const caseTop = Math.min(Math.max(579.19, need + 12), FIT_PROC - caseH);
+    if (cs) cs.style.top = caseTop.toFixed(2) + 'pt';
+    const bottom = cs ? caseTop - 10 : FIT_PROC;
+    ir.style.height = (Math.max(bottom, 300) - 266).toFixed(2) + 'pt';
+    if (il) il.style.height = (Math.max(bottom, 300) - 271.31).toFixed(2) + 'pt';
+    return [ir, il, ...(cs ? cs.querySelectorAll('.fit') : [])].filter(Boolean);
+  }
+  const eb = pg.querySelector('.dz-eb'), es = pg.querySelector('.dz-es');
+  if (eb) {
+    // 대표 장비: 설명·표는 위에서부터, 주요 사양은 기본 736pt — 길면 위 빈 곳으로 올림
+    const hb = contentH(eb), hs = es ? contentH(es) : 0;
+    const top = es ? Math.max(476.1 + hb + 6, Math.min(736, 792 - hs - 2)) : 792;
+    if (es) { es.style.top = top.toFixed(2) + 'pt'; es.style.height = (792 - top).toFixed(2) + 'pt'; }
+    eb.style.height = ((es ? top - 6 : 792) - 476.1).toFixed(2) + 'pt';
+    return [eb, es].filter(Boolean);
+  }
+  return [];
+}
+function dzFit() {
   document.querySelectorAll('.page.dz').forEach(pg => {
-    const pt = 595.28 / pg.offsetWidth, ir = pg.querySelector('.dz-ir'), cs = pg.querySelector('.dz-case');
-    if (ir && cs) {
-      const last = ir.lastElementChild, bottom = 266 + (last ? (last.offsetTop + last.offsetHeight) * pt : 0);
-      const top = Math.min(Math.max(579.19, bottom + 12), 663.23 - 6 - 58.1);
-      cs.style.top = top.toFixed(2) + 'pt';
-      ir.style.height = (top - 8 - 266).toFixed(2) + 'pt';
-    }
-    // 대표 장비: 주요 사양이 길면 위 빈 곳으로 올림 (기본은 시안 위치 736pt)
-    const eb = pg.querySelector('.dz-eb'), es = pg.querySelector('.dz-es');
-    if (eb && es) {
-      const h = el => { const l = el.lastElementChild; return l ? (l.offsetTop + l.offsetHeight) * pt : 0; };
-      const top = Math.max(476.1 + h(eb) + 6, Math.min(736, 792 - h(es) - 2));
-      es.style.top = top.toFixed(2) + 'pt'; es.style.height = (792 - top).toFixed(2) + 'pt';
-      eb.style.height = (Math.max(top, 476.1 + h(eb)) - 476.1).toFixed(2) + 'pt';
+    if (!pg.querySelector('.dz-ir,.dz-eb')) return;
+    const pt = 595.28 / pg.offsetWidth;
+    ftInit(pg);
+    for (let k = 0; k < 300; k++) {
+      const boxes = dzLayout(pg, pt), bad = boxes.find(overBox);
+      if (!bad) break;
+      // 사례 상자가 넘치면 사례 글을, 장비 쪽은 넘치는 상자와 상관없이 두 상자 전체에서 줄임
+      const scope = pg.querySelector('.dz-eb') ? pg : (bad.closest('.dz-case') ? bad : (overBox(pg.querySelector('.dz-ir')) ? pg.querySelector('.dz-ir') : bad));
+      if (!ftShrink(scope, pt)) break;
     }
   });
 }
@@ -1003,7 +1063,8 @@ function checkOverflow() {
     w.querySelectorAll('.fit').forEach(el => { const o = el.scrollHeight > el.clientHeight + 2; el.classList.toggle('over', o); bad ||= o; });
     w.classList.toggle('overflow', bad); if (bad) n++;
   });
-  $('#warn').textContent = n ? `⚠ ${n}개 페이지에서 글이 잘립니다. 내용을 줄여 주세요.` : '';
+  const cut = [...document.querySelectorAll('.pw')].filter(w => w.querySelector('.ft.cut,.svc[style*="none"],.chip[style*="none"]')).length;
+  $('#warn').textContent = (n ? `⚠ ${n}개 페이지에서 글이 잘립니다. 내용을 줄여 주세요. ` : '') + (cut ? `ℹ ${cut}개 페이지는 쪽에 맞게 끝 문장을 빼고 보여 줍니다 (편집기 원문은 그대로).` : '');
 }
 
 /* ===================== events ===================== */
@@ -1434,7 +1495,7 @@ let state;
   await loadDesign();
   renderEditor(); syncBar(); renderPreview();
   $('#status').textContent = saved ? '저장된 내용을 불러왔습니다' : '샘플 데이터로 시작합니다';
-  if (document.fonts) document.fonts.ready.then(checkOverflow);
+  if (document.fonts) document.fonts.ready.then(() => { dzFit(); checkOverflow(); });
 })();
 </script>
 </body>
