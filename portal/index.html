@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEIS 홍보 콘텐츠 통합 작업실 — 부산테크노파크</title>
+<link rel="icon" href="data:,">
+<script>localStorage.setItem('beis-home', 'portal');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--navy:#16326E;--blue:#2C7BE5;--sky:#DDEEFF;--line:#dbe3ee;--sub:#5b6575;--yellow:#FFD84A;--orange:#FF7A3D}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:#1f2a44;background:#f4f7fb}
+header{background:var(--navy);color:#fff;padding:22px 28px 26px}
+header .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;font-weight:800}
+header h1 span{color:var(--yellow)}
+header p{margin:6px 0 0;opacity:.8;font-size:14px}
+.stat{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.stat div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;font-size:12px;opacity:.95}
+.stat b{display:block;font-size:20px;color:var(--yellow)}
+main{max-width:1240px;margin:0 auto;padding:24px 22px 60px}
+h2{font-size:17px;color:var(--navy);margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2 small{font-weight:500;color:var(--sub);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.flow a,.flow div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:inherit}
+.flow a:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(44,123,229,.15)}
+.flow .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:800;font-size:12px}
+.flow b{display:block;margin:6px 0 2px;font-size:14px;color:var(--navy)}
+.flow span{font-size:12px;color:var(--sub);line-height:1.45}
+.flow > *:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;font-size:18px;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .ic{font-size:24px}
+.card h3{margin:0;font-size:16px;color:var(--navy)}
+.card p{margin:0;font-size:13px;color:var(--sub);line-height:1.55;flex:1}
+.card .tag{align-self:flex-start;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;background:var(--sky);color:var(--blue)}
+.card .tag.lc{background:#fff3e8;color:#c45a1a}
+.card .tag.in{background:#eef0f4;color:#4b5563}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;cursor:pointer}
+.btn.w{background:#fff;color:var(--navy)}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.path{font:12px/1.5 Consolas,monospace;background:#f3f5f9;border-radius:6px;padding:6px 8px;color:#374151;word-break:break-all;cursor:pointer}
+.path:hover{background:#e8eef8}
+.wz{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.wz a{color:var(--navy);text-decoration:none;border-bottom:1px dashed var(--line);padding:3px 0}
+.wz a:hover{color:var(--blue)}
+.note{background:#fffbea;border:1px solid #f2e2a0;border-radius:10px;padding:10px 14px;font-size:13px;color:#5b4b12;line-height:1.6}
+.facts{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;font-size:13px}
+.facts table{border-collapse:collapse;width:100%}
+.facts td,.facts th{border-bottom:1px solid #eef1f5;padding:6px 8px;text-align:left;vertical-align:top}
+.facts th{color:var(--sub);font-weight:600;width:150px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}.flow > *::after{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>BEIS <span>통합 작업실</span></h1>
+      <p>부산연구장비정보시스템(BEIS) 홍보 콘텐츠 제작 도구 — 카탈로그 · 장비 소개 · 웹진 · 홍보물(카드뉴스·배너)을 한곳에서</p>
+    </div>
+    <div class="stat">
+      <div>BEIS 등록 장비<b id="sTotal">…</b></div>
+      <div>장비 데이터 기준<b id="sDate" style="font-size:15px">…</b></div>
+      <div>웹진<b id="sWz">…</b></div>
+    </div>
+  </div>
+</header>
+<main>
+
+<h2>작업 흐름 <small>순서대로 누르면 해당 도구가 열립니다</small></h2>
+<div class="flow">
+  <div><span class="n">1</span><b>자료 받기</b><span>기관 접수·현황조사 웹 앱 (별도 안내)</span></div>
+  <a href="../"><span class="n">2</span><b>카탈로그</b><span>접수 → 기관별 4쪽 → 전체 PDF</span></a>
+  <a href="../equipment/"><span class="n">3</span><b>장비 소개</b><span>BEIS 장비 → A4 소개 페이지</span></a>
+  <a href="../webzine/"><span class="n">4</span><b>웹진</b><span>팜플렛 → AI 원고 → BEIS 본문</span></a>
+  <a href="../design/"><span class="n">5</span><b>홍보물</b><span>카드뉴스·배너, AI 브랜드 팩</span></a>
+  <a href="https://www.beis.or.kr" target="_blank" rel="noopener"><span class="n">6</span><b>BEIS 게시</b><span>누리집에 올리기 (관리자 로그인은 직접)</span></a>
+</div>
+
+<h2>검토 부탁드립니다</h2>
+<div class="note">
+<b>설치 없이 브라우저(크롬·엣지)에서 바로 열립니다.</b> 각 도구에서 만든 내용은 그 PC의 브라우저에만 저장되고(서버로 보내지 않음), 작업 파일(.json)로 저장·공유합니다.<br>
+① 아래 도구를 열어 보시고 쓰기 어려운 점·필요한 기능을 알려 주세요. ② 맨 아래 <b>공통 사실 자료</b>(지원율·한도·대상·절차·문의처)가 최신 공고와 맞는지 확인 부탁드립니다 — 모든 홍보물과 AI 요청이 이 값을 씁니다. ③ 웹진 모음 3편의 내용·표현 검토도 함께 부탁드립니다.<br>
+납품 시 도구와 산출물 저장소(깃허브)를 부산테크노파크 계정으로 이전해 드립니다.
+</div>
+
+<h2>웹 도구 <small>브라우저에서 바로 — 작업은 각 도구의 브라우저 저장소와 작업 파일(.json)에 보관</small></h2>
+<div class="grid">
+  <div class="card"><div class="ic">📘</div><span class="tag">웹</span><h3>카탈로그 편집기</h3>
+    <p>접수 시트(xlsx)·첨부 사진을 불러와 콘텐츠팀 시안대로 기관 소개 1쪽 + 대표 장비 3쪽을 만들고, 표지·목차·BEIS 소개를 붙여 전체 카탈로그 PDF로 냅니다.</p>
+    <div class="btns"><a class="btn" href="../">열기</a></div></div>
+  <div class="card"><div class="ic">🔧</div><span class="tag">웹</span><h3>장비소개 편집기</h3>
+    <p>BEIS 등록 장비(매일 자동 동기화)를 검색해 A4 1·2·4·6대 장비 소개 페이지를 만들고 PDF로 인쇄합니다.</p>
+    <div class="btns"><a class="btn" href="../equipment/">열기</a></div></div>
+  <div class="card"><div class="ic">📰</div><span class="tag">웹</span><h3>웹진 편집기</h3>
+    <p>기관 팜플렛·문서에서 사진을 뽑고, AI(Claude·ChatGPT·Gemini)로 원고를 받아 BEIS 웹진 본문 HTML과 올릴 사진을 만듭니다.</p>
+    <div class="btns"><a class="btn" href="../webzine/">열기</a></div></div>
+  <div class="card"><div class="ic">🗂</div><span class="tag">웹</span><h3>웹진 모음</h3>
+    <div class="wz" id="wzList"><span class="hint">불러오는 중…</span></div>
+    <p style="flex:0">제목을 누르면 완성본 보기가 열립니다(편집기 작업은 바뀌지 않음).</p></div>
+  <div class="card"><div class="ic">🎨</div><span class="tag">웹</span><h3>홍보물 생성기</h3>
+    <p>콘텐츠팀 시안 스타일의 카드뉴스·웹배너·X배너를 데이터로 만들고 SVG·PPTX·PDF·PNG·JPG로 냅니다. 「AI로 바로 만들기」로 ChatGPT·Claude 대화창에 요청문을 채워 엽니다.</p>
+    <div class="btns"><a class="btn" href="../design/">열기</a></div></div>
+  <div class="card"><div class="ic">🤖</div><span class="tag">AI</span><h3>AI 브랜드 팩</h3>
+    <p>ChatGPT(나만의 GPT)·Gemini(Gem)·Claude(프로젝트/스킬)에 한 번 올려 두면 기획 → 이미지 → 검수 → 수정을 콘텐츠팀 시안 톤앤매너대로 진행합니다. 테리 캐릭터 설정 포함(캐릭터·참고 이미지는 납품 시 함께 전달).</p>
+    <div class="btns"><a class="btn" href="../design/brandpack/BEIS_브랜드팩_글.zip" download>글 팩 내려받기</a><a class="btn w" href="../design/brandpack/00_설정방법.md" target="_blank">설정 방법</a><button class="btn w" id="cpInst">AI 지침 복사</button></div></div>
+</div>
+
+<h2>공통 사실 자료 <small>모든 홍보물·AI 요청이 이 값을 씁니다 — 브랜드 팩 지식/02_사실자료.md</small></h2>
+<div class="facts" id="facts">불러오는 중…</div>
+
+<p style="margin-top:30px;font-size:12px;color:#8a93a3">제작: ㈜써머트리 · BEIS 홈페이지 활성화 홍보 용역 · 문의는 담당 PM에게</p>
+</main>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+// 장비 데이터 상태 (9MB 전체 대신 앞부분만)
+fetch('../data/equipment.json', {headers: {Range: 'bytes=0-300'}, cache: 'no-cache'}).then(r => r.text()).then(t => {
+  const tot = t.match(/"total":(\d+)/), up = t.match(/"updatedAt":"([^"]+)"/);
+  $('#sTotal').textContent = tot ? Number(tot[1]).toLocaleString() + '대' : '-';
+  if (up) { const d = new Date(up[1]); $('#sDate').textContent = d.toLocaleDateString('ko-KR') + ' ' + d.toLocaleTimeString('ko-KR', {hour: '2-digit', minute: '2-digit'}); }
+}).catch(() => { $('#sTotal').textContent = '-'; $('#sDate').textContent = '-'; });
+
+// 웹진 모음
+fetch('../webzine/works/index.json', {cache: 'no-cache'}).then(r => r.json()).then(a => {
+  $('#sWz').textContent = a.length + '편';
+  $('#wzList').innerHTML = a.map(w => `<a href="../webzine/works/${encodeURIComponent(w.slug)}/" target="_blank"><b>${esc(w.org)}</b> — ${esc(w.title)}</a>`).join('') || '없음';
+}).catch(() => { $('#sWz').textContent = '-'; $('#wzList').textContent = '불러오지 못했습니다'; });
+
+// 사실 자료 (md 표 → 간단 표)
+fetch('../design/brandpack/지식/02_사실자료.md', {cache: 'no-cache'}).then(r => r.text()).then(md => {
+  const rows = [];
+  md.split('\n').forEach(l => { const m = l.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|(?:\s*([^|]+?)\s*\|)?\s*$/); if (m && !/^[-\s]+$/.test(m[1]) && !['항목', '단계'].includes(m[1])) rows.push(m[3] ? [m[1] + ' ' + m[2], m[3]] : [m[1], m[2]]); });
+  const tel = md.match(/부산테크노파크 인프라지원팀[^\n]*/);
+  if (tel) rows.push(['문의', tel[0]]);
+  $('#facts').innerHTML = '<table>' + rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('') + '</table>';
+}).catch(() => $('#facts').textContent = '불러오지 못했습니다');
+
+$('#cpInst').onclick = async () => { const t = await (await fetch('../design/brandpack/지침_붙여넣기.txt')).text(); await navigator.clipboard.writeText(t); toast('AI 지침을 복사했습니다'); };
+document.querySelectorAll('[data-copy]').forEach(el => el.onclick = async () => { await navigator.clipboard.writeText(el.textContent.trim()); toast('경로를 복사했습니다 → 탐색기 주소창에 붙여 넣으세요'); });
+
+</script>
+</body>
+</html>

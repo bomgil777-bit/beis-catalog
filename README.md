@@ -159,3 +159,7 @@ https://bomgil777-bit.github.io/beis-catalog/hub/ — 작업 흐름(자료 받�
 ## 산출물 저장소 (beis-outputs, 비공개)
 
 산출물·원재료(작업 JSON, 사진, 테리·시안, 내부 링크, 지난 시안)는 Google Drive 대신 비공개 저장소 bomgil777-bit/beis-outputs에 둔다. `작업/카탈로그/*.json`을 올리면 Actions가 이 저장소(도구)를 받아 카탈로그 PDF·브랜드 팩을 만들어 릴리스에 붙인다. 테크노파크 이전 절차는 그 저장소 README.
+
+## 테크노파크용 화면 (`portal/`)
+
+https://bomgil777-bit.github.io/beis-catalog/portal/ — 통합 작업실에서 팀 내부 도구·비공개 산출물·PC 도구를 뺀 화면 + 「검토 부탁드립니다」. TP에는 이 주소만 준다. portal을 연 브라우저는 각 도구의 「🏠 통합 작업실」을 눌러도 portal로 간다(내부 링크를 불러온 팀 브라우저나 `hub/?team`은 제외).
