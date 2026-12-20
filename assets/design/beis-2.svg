@@ -1,0 +1,670 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 595.28 841.89" class="dsvg" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .beis2-cls-1 {
+        stroke: #cad5e5;
+      }
+
+      .beis2-cls-1, .beis2-cls-2, .beis2-cls-3, .beis2-cls-4, .beis2-cls-5, .beis2-cls-6, .beis2-cls-7, .beis2-cls-8, .beis2-cls-9, .beis2-cls-10 {
+        fill: none;
+      }
+
+      .beis2-cls-1, .beis2-cls-6, .beis2-cls-9, .beis2-cls-10 {
+        stroke-miterlimit: 10;
+      }
+
+      .beis2-cls-1, .beis2-cls-9, .beis2-cls-10 {
+        stroke-width: .5px;
+      }
+
+      .beis2-cls-11, .beis2-cls-12, .beis2-cls-13, .beis2-cls-14, .beis2-cls-15, .beis2-cls-16, .beis2-cls-17, .beis2-cls-18, .beis2-cls-19, .beis2-cls-20, .beis2-cls-21, .beis2-cls-22, .beis2-cls-23 {
+        font-weight: 700;
+      }
+
+      .beis2-cls-11, .beis2-cls-16, .beis2-cls-21, .beis2-cls-22 {
+        font-family: Paperlogy-7Bold, Paperlogy;
+      }
+
+      .beis2-cls-11, .beis2-cls-24, .beis2-cls-25 {
+        fill: #2a303a;
+        font-size: 10px;
+      }
+
+      .beis2-cls-12 {
+        fill: #1c9ad6;
+      }
+
+      .beis2-cls-12, .beis2-cls-13, .beis2-cls-14, .beis2-cls-17, .beis2-cls-18, .beis2-cls-19, .beis2-cls-20, .beis2-cls-23 {
+        font-family: Pretendard-Bold, Pretendard;
+      }
+
+      .beis2-cls-12, .beis2-cls-13, .beis2-cls-14, .beis2-cls-18, .beis2-cls-26, .beis2-cls-27, .beis2-cls-19, .beis2-cls-28, .beis2-cls-20 {
+        font-size: 9px;
+      }
+
+      .beis2-cls-29 {
+        clip-path: url(#beis2-clippath-21);
+      }
+
+      .beis2-cls-30 {
+        clip-path: url(#beis2-clippath-6);
+      }
+
+      .beis2-cls-31 {
+        clip-path: url(#beis2-clippath-7);
+      }
+
+      .beis2-cls-32 {
+        clip-path: url(#beis2-clippath-17);
+      }
+
+      .beis2-cls-2 {
+        stroke: #a59bfc;
+        stroke-dasharray: 32.04 284.48;
+        stroke-miterlimit: 2.38;
+      }
+
+      .beis2-cls-2, .beis2-cls-3, .beis2-cls-5, .beis2-cls-8 {
+        stroke-width: 36.99px;
+      }
+
+      .beis2-cls-33 {
+        font-size: 7.82px;
+        letter-spacing: -.02em;
+      }
+
+      .beis2-cls-33, .beis2-cls-34, .beis2-cls-26, .beis2-cls-27, .beis2-cls-28, .beis2-cls-35, .beis2-cls-36 {
+        font-weight: 600;
+      }
+
+      .beis2-cls-33, .beis2-cls-13, .beis2-cls-21, .beis2-cls-22, .beis2-cls-23, .beis2-cls-36 {
+        fill: #fff;
+      }
+
+      .beis2-cls-33, .beis2-cls-26, .beis2-cls-27, .beis2-cls-28 {
+        font-family: Pretendard-SemiBold-KSCpc-EUC-H, Pretendard;
+      }
+
+      .beis2-cls-37 {
+        clip-path: url(#beis2-clippath-15);
+      }
+
+      .beis2-cls-38 {
+        font-size: 25.12px;
+      }
+
+      .beis2-cls-39 {
+        clip-path: url(#beis2-clippath-18);
+      }
+
+      .beis2-cls-40 {
+        clip-path: url(#beis2-clippath-4);
+      }
+
+      .beis2-cls-3 {
+        stroke: #8fb9ff;
+        stroke-dasharray: 13.78 284.48;
+        stroke-miterlimit: 2.38;
+      }
+
+      .beis2-cls-34 {
+        fill: #0b1c3d;
+      }
+
+      .beis2-cls-34, .beis2-cls-35, .beis2-cls-36 {
+        font-family: Paperlogy-6SemiBold, Paperlogy;
+      }
+
+      .beis2-cls-41 {
+        clip-path: url(#beis2-clippath-22);
+      }
+
+      .beis2-cls-42 {
+        clip-path: url(#beis2-clippath-23);
+      }
+
+      .beis2-cls-14, .beis2-cls-18, .beis2-cls-26, .beis2-cls-27 {
+        letter-spacing: -.05em;
+      }
+
+      .beis2-cls-43 {
+        fill: #2c7ed4;
+      }
+
+      .beis2-cls-15 {
+        font-family: Paperlogy-8ExtraBold, Paperlogy;
+        font-size: 15.05px;
+      }
+
+      .beis2-cls-15, .beis2-cls-17 {
+        fill: #091d43;
+      }
+
+      .beis2-cls-44 {
+        clip-path: url(#beis2-clippath-9);
+      }
+
+      .beis2-cls-16 {
+        font-size: 9.88px;
+      }
+
+      .beis2-cls-16, .beis2-cls-45, .beis2-cls-46 {
+        fill: #08193e;
+      }
+
+      .beis2-cls-24 {
+        letter-spacing: -.03em;
+      }
+
+      .beis2-cls-24, .beis2-cls-47, .beis2-cls-25 {
+        font-family: Pretendard-Regular-KSCpc-EUC-H, Pretendard;
+      }
+
+      .beis2-cls-48 {
+        clip-path: url(#beis2-clippath-10);
+      }
+
+      .beis2-cls-17 {
+        font-size: 12.14px;
+      }
+
+      .beis2-cls-49 {
+        font-family: Paperlogy-9Black, Paperlogy;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -.05em;
+      }
+
+      .beis2-cls-49, .beis2-cls-50 {
+        fill: #1856d9;
+      }
+
+      .beis2-cls-51 {
+        clip-path: url(#beis2-clippath-11);
+      }
+
+      .beis2-cls-52 {
+        font-size: 8px;
+        letter-spacing: -.02em;
+      }
+
+      .beis2-cls-52, .beis2-cls-46, .beis2-cls-53 {
+        font-weight: 500;
+      }
+
+      .beis2-cls-52, .beis2-cls-53 {
+        fill: #7a7e85;
+        font-family: Pretendard-Medium, Pretendard;
+      }
+
+      .beis2-cls-47 {
+        fill: #696969;
+        font-size: 7.11px;
+      }
+
+      .beis2-cls-18, .beis2-cls-27 {
+        fill: #1544d0;
+      }
+
+      .beis2-cls-54 {
+        fill: #e6e9ee;
+      }
+
+      .beis2-cls-26, .beis2-cls-28 {
+        fill: #50565f;
+      }
+
+      .beis2-cls-55 {
+        clip-path: url(#beis2-clippath-1);
+      }
+
+      .beis2-cls-19 {
+        letter-spacing: -.03em;
+      }
+
+      .beis2-cls-56 {
+        clip-path: url(#beis2-clippath-5);
+      }
+
+      .beis2-cls-57 {
+        clip-path: url(#beis2-clippath-20);
+      }
+
+      .beis2-cls-58 {
+        clip-path: url(#beis2-clippath-8);
+      }
+
+      .beis2-cls-5 {
+        stroke: #0c2d97;
+        stroke-dasharray: 140.62 284.48;
+        stroke-miterlimit: 2.38;
+      }
+
+      .beis2-cls-59 {
+        clip-path: url(#beis2-clippath-3);
+      }
+
+      .beis2-cls-28 {
+        letter-spacing: -.02em;
+      }
+
+      .beis2-cls-6 {
+        stroke-width: .75px;
+      }
+
+      .beis2-cls-6, .beis2-cls-10 {
+        stroke: #233e8b;
+      }
+
+      .beis2-cls-60 {
+        clip-path: url(#beis2-clippath-12);
+      }
+
+      .beis2-cls-61 {
+        clip-path: url(#beis2-clippath-14);
+      }
+
+      .beis2-cls-62 {
+        clip-path: url(#beis2-clippath-19);
+      }
+
+      .beis2-cls-46 {
+        font-family: Paperlogy-5Medium, Paperlogy;
+        font-size: 6.08px;
+      }
+
+      .beis2-cls-63 {
+        fill: #f1f5ff;
+      }
+
+      .beis2-cls-35 {
+        fill: #1556d5;
+        font-size: 7.98px;
+      }
+
+      .beis2-cls-21 {
+        font-size: 17.93px;
+      }
+
+      .beis2-cls-7 {
+        stroke: #1856d9;
+        stroke-miterlimit: 1.64;
+        stroke-width: .72px;
+      }
+
+      .beis2-cls-53 {
+        font-size: 8.61px;
+        letter-spacing: -.02em;
+      }
+
+      .beis2-cls-64 {
+        clip-path: url(#beis2-clippath-16);
+      }
+
+      .beis2-cls-65 {
+        clip-path: url(#beis2-clippath-2);
+      }
+
+      .beis2-cls-8 {
+        stroke: #21b6cf;
+        stroke-dasharray: 91.13 284.48;
+        stroke-miterlimit: 2.38;
+      }
+
+      .beis2-cls-66 {
+        clip-path: url(#beis2-clippath-13);
+      }
+
+      .beis2-cls-22 {
+        font-size: 7.27px;
+        letter-spacing: -.05em;
+      }
+
+      .beis2-cls-23 {
+        font-size: 8.99px;
+        letter-spacing: -.03em;
+      }
+
+      .beis2-cls-9 {
+        stroke: #878787;
+      }
+
+      .beis2-cls-67 {
+        clip-path: url(#beis2-clippath);
+      }
+
+      .beis2-cls-68 {
+        font-size: 12.16px;
+      }
+
+      .beis2-cls-36 {
+        font-size: 8.08px;
+      }
+    </style>
+    <clipPath id="beis2-clippath">
+      <rect class="beis2-cls-4" x="130.95" y="560.77" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-1">
+      <rect class="beis2-cls-4" x="130.95" y="560.77" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-2">
+      <rect class="beis2-cls-4" x="130.95" y="582.27" width="36.75" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-3">
+      <rect class="beis2-cls-4" x="130.95" y="582.27" width="36.75" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-4">
+      <rect class="beis2-cls-4" x="395.13" y="560.77" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-5">
+      <rect class="beis2-cls-4" x="395.13" y="560.77" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-6">
+      <rect class="beis2-cls-4" x="395.13" y="582.27" width="36.75" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-7">
+      <rect class="beis2-cls-4" x="395.13" y="582.27" width="36.75" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-8">
+      <rect class="beis2-cls-4" x="130.95" y="694.18" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-9">
+      <rect class="beis2-cls-4" x="130.95" y="694.18" width="84" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-10">
+      <rect class="beis2-cls-4" x="130.95" y="714.93" width="83.25" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-11">
+      <rect class="beis2-cls-4" x="130.95" y="714.93" width="83.25" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-12">
+      <rect class="beis2-cls-4" x="130.95" y="736.43" width="45" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-13">
+      <rect class="beis2-cls-4" x="130.95" y="736.43" width="45" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-14">
+      <rect class="beis2-cls-4" x="395.13" y="694.18" width="83.25" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-15">
+      <rect class="beis2-cls-4" x="395.13" y="694.18" width="83.25" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-16">
+      <rect class="beis2-cls-4" x="395.13" y="712.93" width="66.75" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-17">
+      <rect class="beis2-cls-4" x="395.13" y="712.93" width="66.75" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-18">
+      <rect class="beis2-cls-4" x="395.13" y="732.43" width="54.75" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-19">
+      <rect class="beis2-cls-4" x="395.13" y="732.43" width="54.75" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-20">
+      <rect class="beis2-cls-4" x="395.13" y="751.93" width="47.25" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-21">
+      <rect class="beis2-cls-4" x="395.13" y="751.93" width="47.25" height="10.5"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-22">
+      <rect class="beis2-cls-4" x="395.13" y="771.43" width="45.75" height="9.75"/>
+    </clipPath>
+    <clipPath id="beis2-clippath-23">
+      <rect class="beis2-cls-4" x="395.13" y="771.43" width="45.75" height="9.75"/>
+    </clipPath>
+  </defs>
+  <rect id="beis2-rect1" class="beis2-cls-63" x="0" y="-.21" width="595.28" height="842.31"/>
+  <g>
+    <text class="beis2-cls-34" transform="translate(63.86 165.44) scale(.95 1)"><tspan class="beis2-cls-38" x="0" y="0">237</tspan><tspan class="beis2-cls-68" x="50.25" y="0">개 기관</tspan></text>
+    <text class="beis2-cls-34" transform="translate(178.84 165.44) scale(.95 1)"><tspan class="beis2-cls-38" x="0" y="0">4,837</tspan><tspan class="beis2-cls-68" x="73.64" y="0">점</tspan></text>
+    <line class="beis2-cls-7" x1="149.44" y1="136.96" x2="63.85" y2="136.96"/>
+    <line class="beis2-cls-7" x1="263.9" y1="136.96" x2="178.31" y2="136.96"/>
+  </g>
+  <g>
+    <path id="beis2-path5" class="beis2-cls-45" d="M0-3.17h595.28v50.12H0V-3.17Z"/>
+    <text class="beis2-cls-21" transform="translate(37.66 35.64) scale(.98 1)"><tspan x="0" y="0">BEIS</tspan></text>
+    <text class="beis2-cls-36" transform="translate(87.54 33.89) scale(.98 1)"><tspan x="0" y="0">부산연구장비정보시스템</tspan></text>
+    </g>
+  <g>
+    <text class="beis2-cls-15" transform="translate(71.9 93.84) scale(.98 1)"><tspan x="0" y="0">기관유형별 등록 현황</tspan></text>
+    <text class="beis2-cls-49" transform="translate(39.45 93.4) scale(.93 1)"><tspan x="0" y="0">03</tspan></text>
+  </g>
+  <text class="beis2-cls-15" transform="translate(71.9 496.65) scale(.98 1)"><tspan x="0" y="0">활용범위 · 용도 · 분류 · 지역</tspan></text>
+  <text class="beis2-cls-49" transform="translate(39.45 496.2) scale(.93 1)"><tspan x="0" y="0">04</tspan></text>
+  <text class="beis2-cls-47" transform="translate(65.86 193.8) scale(.95 1)"><tspan x="0" y="0">'26. 12. 14. 기준, 단위: 개, 점</tspan></text>
+  <text class="beis2-cls-47" transform="translate(481.84 503.74) scale(.95 1)"><tspan x="0" y="0">'26. 12. 14. 기준, 단위: 점</tspan></text>
+  <g>
+    <g>
+      <circle id="beis2-circle13" class="beis2-cls-3" cx="452.2" cy="139.01" r="44.77"/>
+      <circle id="beis2-circle18" class="beis2-cls-8" cx="452.2" cy="139.01" r="44.77"/>
+      <circle id="beis2-circle23" class="beis2-cls-5" cx="452.2" cy="139.01" r="44.77"/>
+      <circle id="beis2-circle28" class="beis2-cls-2" cx="452.2" cy="139.01" r="44.77"/>
+    </g>
+    <g>
+      <text class="beis2-cls-16" transform="translate(528.27 186.27) scale(.95 1)"><tspan x="0" y="0">50.3%</tspan></text>
+      <text class="beis2-cls-46" transform="translate(538.56 174.78) scale(.95 1)"><tspan x="0" y="0">대학</tspan></text>
+    </g>
+    <text class="beis2-cls-16" transform="translate(370.94 90.16) scale(.95 1)"><tspan x="0" y="0">32.7%</tspan></text>
+    <text class="beis2-cls-46" transform="translate(376.15 78.67) scale(.95 1)"><tspan x="0" y="0">연구기관</tspan></text>
+    <g>
+      <text class="beis2-cls-16" transform="translate(342.19 189.53) scale(.95 1)"><tspan x="0" y="0">11.7%</tspan></text>
+      <text class="beis2-cls-46" transform="translate(352.49 178.03) scale(.95 1)"><tspan x="0" y="0">기업</tspan></text>
+    </g>
+    <g>
+      <text class="beis2-cls-16" transform="translate(349.52 133.41) scale(.95 1)"><tspan x="0" y="0">5.2%</tspan></text>
+      <text class="beis2-cls-46" transform="translate(351.61 121.92) scale(.95 1)"><tspan x="0" y="0">공공기관</tspan></text>
+    </g>
+    <polyline class="beis2-cls-9" points="431.44 99.34 413.9 78.67 399.45 78.67"/>
+    <line class="beis2-cls-9" x1="399.45" y1="129.5" x2="378.29" y2="129.5"/>
+    <polyline class="beis2-cls-9" points="402.03 163.56 381.9 178.03 367.45 178.03"/>
+    <polyline class="beis2-cls-9" points="490.81 166.44 514.03 183.79 526.42 183.79"/>
+  </g>
+  <rect class="beis2-cls-43" x="42.59" y="226.73" width="510.1" height="26.72"/>
+  <line class="beis2-cls-6" x1="42.59" y1="419.75" x2="552.69" y2="419.75"/>
+  <line class="beis2-cls-1" x1="42.59" y1="287.76" x2="552.69" y2="287.76"/>
+  <line class="beis2-cls-1" x1="42.59" y1="322.95" x2="552.69" y2="322.95"/>
+  <line class="beis2-cls-1" x1="42.59" y1="358.14" x2="552.69" y2="358.14"/>
+  <line class="beis2-cls-10" x1="42.59" y1="393.34" x2="552.69" y2="393.34"/>
+  <text class="beis2-cls-13" transform="translate(51.53 244.39) scale(.95 1)"><tspan x="0" y="0">기관유형</tspan></text>
+  <g>
+    <text class="beis2-cls-12" transform="translate(51.53 274.84)"><tspan x="0" y="0">기관유형</tspan></text>
+    <text class="beis2-cls-26" transform="translate(140.76 274.84)"><tspan x="0" y="0">10</tspan></text>
+    <text class="beis2-cls-28" transform="translate(292.57 274.84) scale(.95 1)"><tspan x="0" y="0">한국해양과학기술원(169), 동남권원자력의학원(64), 부산대학교병원(8)</tspan></text>
+    <text class="beis2-cls-26" transform="translate(190.68 274.84)"><tspan x="0" y="0">253</tspan></text>
+    <text class="beis2-cls-27" transform="translate(237.7 274.84)"><tspan x="0" y="0">5.2%</tspan></text>
+  </g>
+  <g>
+    <text class="beis2-cls-12" transform="translate(51.53 309.65)"><tspan x="0" y="0">연구기관</tspan></text>
+    <text class="beis2-cls-26" transform="translate(139.39 309.65)"><tspan x="0" y="0">35</tspan></text>
+    <text class="beis2-cls-28" transform="translate(292.57 309.65) scale(.95 1)"><tspan x="0" y="0">(재)부산테크노파크(481), 국립수산과학원(212), 한국소재융합연구원(157)</tspan></text>
+    <text class="beis2-cls-26" transform="translate(184.7 309.65)"><tspan x="0" y="0">1,583</tspan></text>
+    <text class="beis2-cls-27" transform="translate(232.91 309.65)"><tspan x="0" y="0">32.7%</tspan></text>
+  </g>
+  <g>
+    <text class="beis2-cls-12" transform="translate(51.53 344.46)"><tspan x="0" y="0">대학</tspan></text>
+    <text class="beis2-cls-26" transform="translate(139.02 344.46)"><tspan x="0" y="0">44</tspan></text>
+    <text class="beis2-cls-28" transform="translate(292.57 344.46) scale(.95 1)"><tspan x="0" y="0">부산대학교(544), 국립부경대학교(445), 국립한국해양대학교(160)</tspan></text>
+    <text class="beis2-cls-26" transform="translate(183.02 344.46)"><tspan x="0" y="0">2,434</tspan></text>
+    <text class="beis2-cls-27" transform="translate(232.13 344.46)"><tspan x="0" y="0">50.3%</tspan></text>
+  </g>
+  <g>
+    <text class="beis2-cls-12" transform="translate(51.53 379.27)"><tspan x="0" y="0">기업</tspan></text>
+    <text class="beis2-cls-26" transform="translate(135.47 379.27)"><tspan x="0" y="0">148</tspan></text>
+    <text class="beis2-cls-28" transform="translate(292.57 379.27) scale(.95 1)"><tspan x="0" y="0">부산 소재 민간기업 148개사</tspan></text>
+    <text class="beis2-cls-26" transform="translate(190.99 379.27)"><tspan x="0" y="0">567</tspan></text>
+    <text class="beis2-cls-27" transform="translate(235.76 379.27)"><tspan x="0" y="0">11.7%</tspan></text>
+  </g>
+  <g>
+    <text class="beis2-cls-20" transform="translate(51.53 409.85)"><tspan x="0" y="0">합계</tspan></text>
+    <text class="beis2-cls-14" transform="translate(134.67 409.85)"><tspan x="0" y="0">237</tspan></text>
+    <text class="beis2-cls-19" transform="translate(292.57 409.85) scale(.95 1)"><tspan x="0" y="0">ZEUS 연동 장비 96.7%, BEIS 직접 등록 장비 3.3%</tspan></text>
+    <text class="beis2-cls-14" transform="translate(183.03 409.85)"><tspan x="0" y="0">4,837</tspan></text>
+    <text class="beis2-cls-18" transform="translate(234.73 409.85)"><tspan x="0" y="0">100%</tspan></text>
+  </g>
+  <text class="beis2-cls-13" transform="translate(126.89 244.39) scale(.95 1)"><tspan x="0" y="0">기관수</tspan></text>
+  <text class="beis2-cls-13" transform="translate(183.15 244.39) scale(.95 1)"><tspan x="0" y="0">장비 수</tspan></text>
+  <text class="beis2-cls-13" transform="translate(243.34 244.39) scale(.95 1)"><tspan x="0" y="0">비중</tspan></text>
+  <text class="beis2-cls-13" transform="translate(292.57 244.39) scale(.95 1)"><tspan x="0" y="0">장비가 많은 기관(장비 수)</tspan></text>
+  <text class="beis2-cls-53" transform="translate(44.81 434.39) scale(.95 1)"><tspan x="0" y="0">※ 기관명은 BEIS 등록 단위 기준(같은 대학도 본교·산학협력단 등으로 나뉘어 등록)</tspan></text>
+  <g>
+    <line class="beis2-cls-6" x1="42.59" y1="516.43" x2="286.51" y2="516.43"/>
+    <g>
+      <text class="beis2-cls-25" transform="translate(43.12 569.13) scale(.95 1)"><tspan x="0" y="0">공동활용 허용 가능</tspan></text>
+      <text class="beis2-cls-11" transform="translate(230.18 569.13) scale(.95 1)"><tspan x="0" y="0">3,256</tspan></text>
+      <text class="beis2-cls-35" transform="translate(263.94 568.64) scale(.95 1)"><tspan x="0" y="0">67.3%</tspan></text>
+    </g>
+    <g>
+      <circle class="beis2-cls-50" cx="48.07" cy="536.18" r="6.32"/>
+      <text class="beis2-cls-22" transform="translate(43.5 539.17) scale(.98 1)"><tspan x="0" y="0">01</tspan></text>
+    </g>
+    <text class="beis2-cls-17" transform="translate(61.32 539.85) scale(.95 1)"><tspan x="0" y="0">활용범위</tspan></text>
+    <g class="beis2-cls-67">
+      <g class="beis2-cls-55">
+        <image width="351" height="42" transform="translate(130.8 560.59) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV8AAAAoCAYAAABZ5flMAAAACXBIWXMAAC4jAAAuIwF4pT92AAABFklEQVR4nO3UwW3CQBRFUT51pJOUyY66UNqZrKIgMT/xyLbegnNWCOOHGYlbH/evcfnx++rJ65vVfXZ6/5m73YWdu7MLk7f63W3PderuH/uznfY7j9jden+z0Z7R1t3u3JZ2tz1Xp3b+3n/Nzn7p/3jW7sLZ73yu9d2Fsz9w93H7vFRVXbvbATiP+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIEiC9AgPgCBIgvQID4AgSIL0CA+AIE1BhjpB8C4J1UVX0D50dIT3YhUWUAAAAASUVORK5CYII="/>
+      </g>
+    </g>
+    <g>
+      <g>
+        <text class="beis2-cls-25" transform="translate(43.12 589.71) scale(.95 1)"><tspan x="0" y="0">공동활용 서비스 가능</tspan></text>
+        <text class="beis2-cls-11" transform="translate(230.18 589.71) scale(.95 1)"><tspan x="0" y="0">1,431</tspan></text>
+        <text class="beis2-cls-35" transform="translate(263.94 589.22) scale(.95 1)"><tspan x="0" y="0">29.6%</tspan></text>
+      </g>
+      <rect class="beis2-cls-54" x="130.95" y="582.27" width="84" height="9.75"/>
+      <g class="beis2-cls-65">
+        <g class="beis2-cls-59">
+          <image width="154" height="41" transform="translate(130.8 582.19) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJoAAAAmCAYAAAA894IZAAAACXBIWXMAAC4jAAAuIwF4pT92AAAA5klEQVR4nO3SwU3DQBRAQZs6UApKKdARhdGOORBwNlknF/QOaOZiy7v6a8tvff343JZtufi+Wffb/TrcX/bN1rbrh8u4b1jahst45v2M333Dmcf7ftaGuc/2HazdveftzG3yLQdr16bfMn3XJ//ldt+Dfza854MZ0/8ymTGftc94O5+W9/NpfZkcBX9OaCSERkJoJIRGQmgkhEZCaCSERkJoJIRGQmgkhEZCaCSERkJoJIRGQmgkhEZCaCSERkJoJIRGQmgkhEZCaCSERkJoJIRGQmgkhEZCaCSERkJoJIRGQmjA//EF3NJESh0kTpAAAAAASUVORK5CYII="/>
+        </g>
+      </g>
+    </g>
+    <text class="beis2-cls-52" transform="translate(43.12 613.08) scale(.95 1)"><tspan x="0" y="0">서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 </tspan><tspan x="0" y="14">허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비</tspan></text>
+  </g>
+  <g>
+    <line class="beis2-cls-6" x1="306.76" y1="516.43" x2="550.69" y2="516.43"/>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 569.13) scale(.95 1)"><tspan x="0" y="0">공동활용 허용 가능</tspan></text>
+      <text class="beis2-cls-11" transform="translate(494.36 569.13) scale(.95 1)"><tspan x="0" y="0">3,256</tspan></text>
+      <text class="beis2-cls-35" transform="translate(528.11 568.64) scale(.95 1)"><tspan x="0" y="0">67.3%</tspan></text>
+    </g>
+    <g>
+      <circle class="beis2-cls-50" cx="312.25" cy="536.18" r="6.32"/>
+      <text class="beis2-cls-22" transform="translate(307.68 539.17) scale(.98 1)"><tspan x="0" y="0">02</tspan></text>
+    </g>
+    <text class="beis2-cls-17" transform="translate(325.49 539.85) scale(.95 1)"><tspan x="0" y="0">활용용도</tspan></text>
+    <g class="beis2-cls-40">
+      <g class="beis2-cls-56">
+        <image width="351" height="42" transform="translate(395.04 560.59) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVsAAAAoCAYAAABQDlk2AAAACXBIWXMAAC4jAAAuIwF4pT92AAABDElEQVR4nO3U0U3DMABF0YY52IQx+WIvxDruALUhUdJbCZ3z6SqvqaXe7f3rZ9wePB5t8+P52fL8it3VByd3Zx9Mjta7+97rqbu/7M92lt95xe7e5xcbyzvau7u6t0O7+95rZTv5e/80u/tD/8dn7R64+5PvdXz3wN1fuPv9+XF7Wz0KwHXEFiAgtgABsQUIiC1AQGwBAmILEBBbgIDYAgTEFiAgtgABsQUIiC1AQGwBAmILEBBbgIDYAgTEFiAgtgABsQUIiC1AQGwBAmILEBBbgIDYAgTEFiAgtgABsQUIiC1AQGwBAmILEBBbgIDYAgTEFiAgtgABsQUIiC1AQGwBAtsYY7z6JQD+uzvnZ0dHJwgEvgAAAABJRU5ErkJggg=="/>
+      </g>
+    </g>
+    <g>
+      <g>
+        <text class="beis2-cls-25" transform="translate(307.3 589.71) scale(.95 1)"><tspan x="0" y="0">공동활용 서비스 가능</tspan></text>
+        <text class="beis2-cls-11" transform="translate(494.36 589.71) scale(.95 1)"><tspan x="0" y="0">1,431</tspan></text>
+        <text class="beis2-cls-35" transform="translate(528.11 589.22) scale(.95 1)"><tspan x="0" y="0">29.6%</tspan></text>
+      </g>
+      <rect class="beis2-cls-54" x="395.13" y="582.27" width="84" height="9.75"/>
+      <g class="beis2-cls-30">
+        <g class="beis2-cls-31">
+          <image width="154" height="41" transform="translate(395.04 582.19) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAAmCAYAAAAmy2KXAAAACXBIWXMAAC4jAAAuIwF4pT92AAAA4klEQVR4nO3Syw3CMBBF0Ql1IAqiFDqiMOoxC8THMAkL9BZI52wSxdY4Ue6yP19GVdVSVTXq5n6d7m83S7c2Xh/WvG9aGtNlPvNzxmPfdOb6vvvaNPfbvpW1j/d8nzmab1lZe9V+S/uuzbds7dv4Z9N7bsxo/0szo5/1nHE6HmrXHAM/ExYRwiJCWEQIiwhhESEsIoRFhLCIEBYRwiJCWEQIiwhhESEsIoRFhLCIEBYRwiJCWEQIiwhhESEsIoRFhLCIEBYRwiJCWEQIiwhhESEsIoRFhLCIEBYRwiJCWMD/uAKcZEF2sdcCwQAAAABJRU5ErkJggg=="/>
+        </g>
+      </g>
+    </g>
+    <text class="beis2-cls-52" transform="translate(307.3 613.08) scale(.95 1)"><tspan x="0" y="0">서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 </tspan><tspan x="0" y="14">허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비</tspan></text>
+  </g>
+  <g>
+    <line class="beis2-cls-6" x1="42.59" y1="649.83" x2="286.51" y2="649.83"/>
+    <g>
+      <text class="beis2-cls-25" transform="translate(43.12 702.53) scale(.95 1)"><tspan x="0" y="0">기계가공·시험장비</tspan></text>
+      <text class="beis2-cls-11" transform="translate(255.73 702.53) scale(.95 1)"><tspan x="0" y="0">1,219</tspan></text>
+    </g>
+    <g>
+      <circle class="beis2-cls-50" cx="48.07" cy="669.58" r="6.32"/>
+      <text class="beis2-cls-22" transform="translate(43.5 672.57) scale(.98 1)"><tspan x="0" y="0">03</tspan></text>
+    </g>
+    <text class="beis2-cls-17" transform="translate(61.32 673.25) scale(.95 1)"><tspan x="0" y="0">표준분류 (상위 3)</tspan></text>
+    <g>
+      <text class="beis2-cls-24" transform="translate(43.12 723.47) scale(.95 1)"><tspan x="0" y="0">화합물전처리·분석장비</tspan></text>
+      <text class="beis2-cls-11" transform="translate(255.73 723.47) scale(.95 1)"><tspan x="0" y="0">1,210</tspan></text>
+    </g>
+    <g>
+      <text class="beis2-cls-25" transform="translate(43.12 744.4) scale(.95 1)"><tspan x="0" y="0">광학·전자영상장비</tspan></text>
+      <text class="beis2-cls-11" transform="translate(264.7 744.4) scale(.95 1)"><tspan x="0" y="0">647</tspan></text>
+    </g>
+    <g class="beis2-cls-58">
+      <g class="beis2-cls-44">
+        <image width="351" height="42" transform="translate(130.8 694.03) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV8AAAAqCAYAAAAULVhHAAAACXBIWXMAAC4jAAAuIwF4pT92AAABHElEQVR4nO3UwU3DUBRFQR510AllsqMuRDtmhUDCH2wl1lkws4ri+Mb5Us48vb5vD5++Xn3z881ZfXb3/it3Vxdu3N27sPPWevfYc126+8v+3s7yO++xe/T+xcbyjI7urs7t1O6x51qZG3/vn/bO/tT/8ardE2d/43Od3z1x9nfcfXt5fpiZeVzdDsB1xBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4CA+AIExBcgIL4AAfEFCIgvQEB8AQLiCxAQX4DAbNu21Q8B8J/MzHwAClZIU2IwpmQAAAAASUVORK5CYII="/>
+      </g>
+    </g>
+    <rect class="beis2-cls-54" x="130.95" y="714.93" width="84" height="10.5"/>
+    <g class="beis2-cls-48">
+      <g class="beis2-cls-51">
+        <image width="348" height="44" transform="translate(130.8 714.91) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVwAAAAsCAYAAAApQwBZAAAACXBIWXMAAC4jAAAuIwF4pT92AAABJElEQVR4nO3UQU4CMRiAUeo5vInHdOe5iNfBldGE1nRk/BbmvRUZmJ+WKd94fnu/XT59vfrm/uJYfXZ6/x/Nva2+7N54cF2ry+u5m2ubzVwt4cB+f5o/m7Pcx+7M1dwjM2b7W/0+uzNPmbt/HmYOnZFfPOLt53noGZ/wn5+9ceS8b65rOffBdZ099/r6chljjKfV7QCcS3ABIoILEBFcgIjgAkQEFyAiuAARwQWICC5ARHABIoILEBFcgIjgAkQEFyAiuAARwQWICC5ARHABIoILEBFcgIjgAkQEFyAiuAARwQWICC5ARHABIoILEBFcgIjgAkQEFyAiuAARwQWICC5ARHABIoILEBFcgIjgAkQEFyAiuAARwQWICC5ARHABAPhfPgCACkRWM0VJxAAAAABJRU5ErkJggg=="/>
+      </g>
+    </g>
+    <rect class="beis2-cls-54" x="130.95" y="736.43" width="84" height="10.5"/>
+    <g class="beis2-cls-60">
+      <g class="beis2-cls-66">
+        <image width="189" height="45" transform="translate(130.8 736.27) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL0AAAAqCAYAAADmtFrLAAAACXBIWXMAAC4jAAAuIwF4pT92AAAA+ElEQVR4nO3dwZHCMBREQX3iYMkHQiGkDWzT0R6xjSxTxc3TfTOMQZTfnbr+/vXW28Lrovrw5Tba12zTVzcc75cXfbAffN72tjr4/tk53872yX7y/tvZvtqPN6vtB5+5stjsPvPB/qtnODnDeL/zO/ae+Wb/fNza8/7TqqouO0eA0xI9cURPHNETR/TEET1xRE8c0RNH9MQRPXFETxzRE0f0xBE9cURPHNETR/TEET1xRE8c0RNH9MQRPXFETxzRE0f0xBE9cURPHNETR/TEET1xRE8c0RNH9MQRPXFETxzRE0f0xBE9cURPnOp99iercC5VVccrOJl/NE1IUXjXXK0AAAAASUVORK5CYII="/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <line class="beis2-cls-6" x1="306.76" y1="649.83" x2="550.69" y2="649.83"/>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 702.53) scale(.95 1)"><tspan x="0" y="0">남구</tspan></text>
+      <text class="beis2-cls-11" transform="translate(528.1 702.53) scale(.95 1)"><tspan x="0" y="0">901</tspan></text>
+    </g>
+    <g>
+      <circle class="beis2-cls-50" cx="312.25" cy="669.58" r="6.32"/>
+      <text class="beis2-cls-22" transform="translate(307.68 672.57) scale(.98 1)"><tspan x="0" y="0">04</tspan></text>
+    </g>
+    <text class="beis2-cls-17" transform="translate(325.49 673.25) scale(.95 1)"><tspan x="0" y="0">지역 · 설치 주소 (상위 5)</tspan></text>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 721.81) scale(.95 1)"><tspan x="0" y="0">금정구</tspan></text>
+      <text class="beis2-cls-11" transform="translate(528.1 721.81) scale(.95 1)"><tspan x="0" y="0">720</tspan></text>
+    </g>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 741.08) scale(.95 1)"><tspan x="0" y="0">강서구</tspan></text>
+      <text class="beis2-cls-11" transform="translate(528.1 741.08) scale(.95 1)"><tspan x="0" y="0">590</tspan></text>
+    </g>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 760.35) scale(.95 1)"><tspan x="0" y="0">기장군</tspan></text>
+      <text class="beis2-cls-11" transform="translate(528.1 760.35) scale(.95 1)"><tspan x="0" y="0">513</tspan></text>
+    </g>
+    <g>
+      <text class="beis2-cls-25" transform="translate(307.3 779.63) scale(.95 1)"><tspan x="0" y="0">영도구</tspan></text>
+      <text class="beis2-cls-11" transform="translate(528.1 779.63) scale(.95 1)"><tspan x="0" y="0">496</tspan></text>
+    </g>
+    <g>
+      <g class="beis2-cls-61">
+        <g class="beis2-cls-37">
+          <image width="348" height="42" transform="translate(395.04 694.03) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVgAAAAqCAYAAAD28UM+AAAACXBIWXMAAC4jAAAuIwF4pT92AAABHElEQVR4nO3U0U3DMBRA0YY52IQx+WIvxDpmgNrIIblCQud8uuqrHaf3eP34Go8nz0vHfHm+tly/OHesfuzZcXFfq+X13M29zWautnDivD/Nn81ZnmN35mrumRmz862ez+7MW+buvw8zp96RX1zx9n2euuMb/vOzD86875v7Ws69uK+7536+vz1eVl8F4BqBBYgILEBEYAEiAgsQEViAiMACRAQWICKwABGBBYgILEBEYAEiAgsQEViAiMACRAQWICKwABGBBYgILEBEYAEiAgsQEViAiMACRAQWICKwABGBBYgILEBEYAEiAgsQEViAiMACRAQWICKwABGBBYgILEBEYAEiAgsQEViAiMACRAQWIHKMMcZfbwLgP/oGs6lHS3OaXoAAAAAASUVORK5CYII="/>
+        </g>
+      </g>
+      <rect class="beis2-cls-54" x="395.13" y="712.93" width="83.25" height="10.5"/>
+      <g class="beis2-cls-64">
+        <g class="beis2-cls-32">
+          <image width="279" height="45" transform="translate(395.04 712.75) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARMAAAAsCAYAAABG8lx0AAAACXBIWXMAAC4jAAAuIwF4pT92AAABHklEQVR4nO3U0U3DMBRAUYc5EAMxChuxGOuET2jq1ka6Ej/n/CWNX5wmusfr59c5bvwcHreH15+fnLs9ceysOWcX/Zqxu5frycvhfC/P7303Y7qXxYwHs67rprNXMx7N+eOa6XOu5syeezVnY83V1nvbfAV3/9XWN72YMVtTfZ+Le299n4v77u9lPufj/W28zC4H+CsxARJiAiTEBEiICZAQEyAhJkBCTICEmAAJMQESYgIkxARIiAmQEBMgISZAQkyAhJgACTEBEmICJMQESIgJkBATICEmQEJMgISYAAkxARJiAiTEBEiICZAQEyAhJkBCTICEmAAJMQESYgIkxARIiAmQEBMgISZAQkyAhJgAieM8z/O/NwEAMMYY4xsGJkZ9+KGUZQAAAABJRU5ErkJggg=="/>
+        </g>
+      </g>
+      <rect class="beis2-cls-54" x="395.13" y="732.43" width="83.25" height="10.5"/>
+      <g class="beis2-cls-39">
+        <g class="beis2-cls-62">
+          <image width="229" height="45" transform="translate(395.04 732.19) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAAAqCAYAAABFnDwNAAAACXBIWXMAAC4jAAAuIwF4pT92AAABA0lEQVR4nO3TwVHDMBRAQYU6GAqiFDqiMdoRFw6O7cg+8S67l9iJf+TR6D3ev3/mGGOM8fcxxng83z5fn91vZ1fPzsPg/TW3X2wuj3Ov1zjMHt71/uz22cM7rObOZm+ssf9tObefXc69XmNvuV8XW3e5X8v9u3m+9n+yOieLNdZzF/u1Ol8nZ/jr82O8LV4L+AcihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghJkKIiRBiIoSYCCEmQoiJEGIihJgIIfaYc876JQAg8wve80Z5FvX+8AAAAABJRU5ErkJggg=="/>
+        </g>
+      </g>
+      <rect class="beis2-cls-54" x="395.13" y="751.93" width="83.25" height="10.5"/>
+      <g class="beis2-cls-57">
+        <g class="beis2-cls-29">
+          <image width="198" height="44" transform="translate(395.04 751.87) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMIAAAArCAYAAAAqqld7AAAACXBIWXMAAC4jAAAuIwF4pT92AAAA8ElEQVR4nO3Ty3HCMBRA0aPUkU4oM6v0xdBOsmBCDEaOWOeeDYZ5Ev7d8f55+QKuH+P3cPvz/nhp/m7Bzfhjz8ev+/94vu92ZqzMH+w7Zktm84tzd9f0wvxuzWRm6/C+HdySn7nDZzs5l6Vn+3hNC/tO34XJvtN34cn8+ePkbXIKyb9SCIlCSFAICQohQSEkKIQEhZCgEBIUQoJCSFAICQohQSEkKIQEhZCgEBIUQoJCSFAICQohQSEkKIQEhZCgEBIUQoJCSFAICQohQSEkKIQEhZCgEBIUQoJCSFAICQohQSEkKIQEhZCgEBIUQgK+AXuQQ1Kn3zQRAAAAAElFTkSuQmCC"/>
+        </g>
+      </g>
+      <rect class="beis2-cls-54" x="395.13" y="771.43" width="83.25" height="9.75"/>
+      <g class="beis2-cls-41">
+        <g class="beis2-cls-42">
+          <image width="191" height="42" transform="translate(395.04 771.31) scale(.24)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALsAAAAnCAYAAABXNDlSAAAACXBIWXMAAC4jAAAuIwF4pT92AAAA20lEQVR4nO3dS3KCUABFQV7WkY1nY9kOTkIFPy9AZebpHiF1FZQzd3x+fa/Lsi6b8Xu4P31/fGp/94bj/f7F7nCc+MzL+8dr/+zG0z2d2B9s9uf/v3/9G22e7v9g/7iZP5ur+xPPcvKZ8/3ku1zYf0wuD29H7GSInQyxkyF2MsROhtjJEDsZYidD7GSInQyxkyF2MsROhtjJEDsZYidD7GSInQyxkyF2MsROhtjJEDsZYidD7GSInQyxkyF2MsROhtjJEDsZYidD7GSInQyxkyF2Msa6/vWXcvA+bhR8RaPqbSdVAAAAAElFTkSuQmCC"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

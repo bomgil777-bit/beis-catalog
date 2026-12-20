@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연구장비 카탈로그 편집기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap">
 <style>
 :root{--ui-bg:#f4f6f9;--ui-line:#dfe3ea;--ui-text:#1f2733;--ui-sub:#6b7484;--ui-brand:#1f5eff}
@@ -373,6 +374,58 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .nv-list.dense b{font-size:8.4pt}
 .nv-list.dense small{display:none}
 
+/* ================= 디자인팀 시안(은정수정) 레이아웃 — 단위 pt = SVG 좌표 ================= */
+@font-face{font-family:Paperlogy;font-weight:400;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:500;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:600;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:700;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:800;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:900;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2) format('woff2')}
+.page.dz{color:#2a303a;line-height:1.3;font-size:9pt}
+.dsvg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.dz .t{position:absolute;white-space:nowrap;transform-origin:0 0;margin:0}
+.dz .t.r{transform-origin:100% 0;text-align:right}
+.dz .t.c{left:0;width:100%;text-align:center;transform-origin:50% 0}
+.dz .p{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.fP{font-family:Pretendard,"Malgun Gothic",sans-serif}
+.fL{font-family:Paperlogy,Pretendard,sans-serif}
+.fN{font-family:NanumSquareNeo,Pretendard,sans-serif}
+.dz .ln{position:absolute;height:0;border-top:1pt solid #1c9aff}
+.dz .box{position:absolute;overflow:hidden}
+/* 기관 소개 */
+.dz-hero{position:absolute;left:0;top:0;width:595.28pt;height:249.75pt;--duo:#233e8b}
+.dz-hero .ph.empty{background:#233e8b}
+.dz-logo{position:absolute;left:428.33pt;top:64.24pt;width:128.03pt;height:36.39pt;border-radius:7.16pt;background:#fff;display:flex;align-items:center;justify-content:center;padding:4pt 10pt}
+.dz-logo img{max-width:108pt;max-height:26pt;object-fit:contain}
+.dz-stat{border-top:1pt solid #1c9aff;border-bottom:1pt solid #1c9aff;height:57.32pt;width:139.36pt}
+.dz-stat+.dz-stat{border-top:0;height:56.32pt}
+.dz-stats2{display:grid;grid-template-columns:1fr 1fr;column-gap:8pt;width:139.36pt}.dz-stats2 .dz-stat{width:auto}.dz-stats2 .dz-stat:nth-child(2){border-top:1pt solid #1c9aff;height:57.32pt}.dz-stats2 .dz-stat:nth-child(n+3){border-top:none}.dz-stats2 .t.fL{font-size:17pt!important}
+.dz-chips{display:flex;flex-wrap:wrap;gap:3.87pt 5.73pt}
+.dz-chips span{display:inline-block;height:16.06pt;border:.93pt solid #1c9ad6;border-radius:8.03pt;padding:0 7.6pt;font:700 8pt/14.2pt Pretendard,sans-serif;color:#1c9ad6;white-space:nowrap}
+.dz-svc{border-bottom:.5pt solid #1c9aff}
+.dz-svc span.p{margin-right:-9pt}
+.dz-svc>div{display:grid;grid-template-columns:23.29pt 1fr;align-items:center;border-top:.5pt solid #1c9aff;padding:3.9pt 0 5.68pt;min-height:26.28pt}
+.dz-svc i{width:16.12pt;height:16.12pt;border-radius:50%;background:#1856d9;color:#fff;font:700 8pt/16.12pt Paperlogy,sans-serif;font-style:normal;text-align:center;letter-spacing:-.05em}
+.dz-case{position:absolute;left:41.62pt;top:579.19pt;width:516.4pt;height:58.1pt;display:grid;gap:8pt}
+.dz-case>div{background:#edf7fc;border-top:1pt solid #1c9aff;padding:0 15.89pt;overflow:hidden}
+.dz-proc{position:absolute;left:0;top:663.23pt;width:595.28pt;height:97.14pt;background:#233e8b}
+.dz-proc .bar{position:absolute;left:45.1pt;top:714.41pt;width:504.65pt;height:1.18pt;background:#cad8ed}
+.dz-dot{position:absolute;width:29.46pt;height:29.46pt;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.dz-dot b{width:25.52pt;height:25.52pt;border-radius:50%;background:#1556d5;color:#fff;font:700 9.52pt/25.52pt Paperlogy,sans-serif;text-align:center}
+.dz-ct{position:absolute;display:flex;gap:6.4pt;align-items:baseline}
+.dz-ct em{font:700 9pt Pretendard,sans-serif;font-style:normal;color:#1c9aff;flex:none}
+.dz-ct span{font:400 9.29pt Pretendard,sans-serif;color:#2a303a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 대표 장비 */
+.dz-eqimg{position:absolute;left:44.8pt;top:97.18pt;width:506.16pt;height:284.88pt}
+.dz-no{position:absolute;left:45.16pt;top:351.73pt;width:34.5pt;height:30pt;background:#1c9ad6;color:#fff;font:900 12.19pt/30pt Paperlogy,sans-serif;text-align:center;letter-spacing:-.05em}
+.dz-meta>div{display:grid;grid-template-columns:56.42pt 1fr;border-top:.49pt solid #a0b3d4;padding:5.25pt 0 5pt;font-size:9.5pt;line-height:14pt}
+.dz-meta dt{font-weight:700;color:#1c9ad6;letter-spacing:-.01em}
+.dz-meta dd{margin:0 -42pt 0 0;color:#50565f;white-space:pre-line;overflow-wrap:anywhere}
+
+/* 목차 */
+.dz-toc{position:absolute;left:192.03pt;width:357.76pt}
+.dz-toc>div{position:relative;border-bottom:.6pt solid #adc2e3}
+
 /* ---------- print ---------- */
 @page{size:A4;margin:0}
 @media print{
@@ -496,7 +549,7 @@ function fixCompany(c) {
 }
 
 const SAMPLE = {
-  catalog: {title: '부산 연구장비 카탈로그', subtitle: '지역 연구기관이 보유한 공동활용 연구장비를 한 권에 담았습니다.', year: '2026', publisher: '발행기관명', coverImage: ''},
+  catalog: {title: '부산 연구장비 카탈로그', subtitle: '지역 연구기관이 보유한 공동활용 연구장비를 한 권에 담았습니다.', year: '2026', publisher: '발행기관명', coverImage: '', coverStyle: 'A'},
   theme: {primary: '#233E8B', accent: '#1C9AD6', accent2: '#2B6CC4', mono: true},
   companies: [
     {
@@ -616,20 +669,13 @@ const IMG = (label, path, logo) => {
 const openEq = new Set();
 
 function renderCatalogForm() {
-  const presets = [['#233E8B', '#1C9AD6', '#2B6CC4'], ['#0E3B43', '#14A38B', '#1C7C9C'], ['#2B2D42', '#EF6F3C', '#D64045'], ['#1B1F3B', '#7B61FF', '#3D5AFE'], ['#123524', '#3FA34D', '#1F7A5C']];
   $('#cat-form').innerHTML = `
     ${F('카탈로그 제목', 'catalog.title')}
     ${F('부제 (표지 문구)', 'catalog.subtitle', {rows: 2})}
     <div class="grid2">${F('발행 연도', 'catalog.year')}${F('발행처', 'catalog.publisher')}</div>
-    ${IMG('전체 표지 사진 (전체 카탈로그 1p)', 'catalog.coverImage')}
-    <label class="row" style="margin-bottom:9px"><input type="checkbox" data-path="theme.mono" ${state.theme.mono ? 'checked' : ''}> 사진 흑백 처리 (템플릿 스타일)</label>
-    <div class="fld"><span>색상 테마 (네이비 / 메인색 / 그라데이션 끝색)</span>
-      <div class="row">
-        <input type="color" data-path="theme.primary" value="${state.theme.primary}">
-        <input type="color" data-path="theme.accent" value="${state.theme.accent}">
-        <input type="color" data-path="theme.accent2" value="${state.theme.accent2}">
-        <div class="presets">${presets.map(p => `<button data-act="preset" data-p="${p.join(',')}" style="background:linear-gradient(90deg,${p[0]} 0 50%,${p[1]} 50% 80%,${p[2]} 80%)" title="프리셋"></button>`).join('')}</div>
-      </div></div>`;
+    <label class="fld"><span>표지 디자인</span><select data-path="catalog.coverStyle"><option value="A" ${state.catalog.coverStyle !== 'B' ? 'selected' : ''}>A · 사진 표지 (제목 두 줄)</option><option value="B" ${state.catalog.coverStyle === 'B' ? 'selected' : ''}>B · BEIS 로고 표지</option></select><small>A 표지는 제목을 마지막 낱말 앞에서 두 줄로 나눕니다</small></label>
+    <label class="row" style="margin-bottom:9px"><input type="checkbox" data-path="theme.mono" ${state.theme.mono ? 'checked' : ''}> 장비 사진 흑백 처리 (시안 스타일)</label>
+`;
 }
 
 function renderList() {
@@ -723,233 +769,183 @@ function contactRows(c) {
   return [['담당', c.manager], ['전화', c.phone], ['이메일', c.email], ['주소', c.address], ['홈페이지', c.website]].filter(x => x[1]);
 }
 
-function pIntro(c, pn) {
-  const n = (c.name || '').length, fs = n > 18 ? 20 : n > 12 ? 23 : 27;
-  const svc = lines(c.strengths).slice(0, 5), pr = procSteps(c), cases = [c.case1, c.case2].filter(s => String(s || '').trim());
-  const stats = (c.stats || []).filter(s => String(s.value || '').trim());
-  return `<div class="page ${state.theme.mono ? 'mono' : ''}">
-    <div class="in-hero duo">${img(c.coverImage)}</div>${rh(state.catalog.title, pn, true)}
-    ${c.logo ? `<div class="cv-logo"><img src="${c.logo}" alt=""></div>` : ''}
-    <div class="in-head">
-      ${c.type ? `<span class="in-type">${esc(c.type)}</span>` : ''}
-      <h1 style="font-size:${fs}pt">${esc(c.name)}</h1>
-      ${c.nameEn ? `<div class="in-en">${esc(c.nameEn)}</div>` : ''}
-      ${c.tagline ? `<div class="in-tag">${esc(c.tagline)}</div>` : ''}
-    </div>
-    <div class="in-body">
-      <div class="in-grid">
-        <div class="in-l">
-          ${stats.length ? `<div class="in-stats">${stats.map(s => `<div class="st"><div class="v">${esc(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join('')}</div>` : ''}
-          ${c.distribution ? `<div class="in-lb">분야별 주요 장비</div><div class="in-dist pre fit">${esc(c.distribution)}</div>` : ''}
-          ${tags(c.tags).length ? `<div class="in-lb">특화 연구분야</div><div class="in-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-        </div>
-        <div class="in-r">
-          <p class="sub">기관 소개</p><div class="in-txt in-intro pre fit">${esc(c.intro)}</div>
-          ${c.infra ? `<p class="sub">장비 인프라</p><div class="in-txt in-intro pre fit" style="max-height:32mm">${esc(c.infra)}</div>` : ''}
-          ${svc.length ? `<p class="sub">대표 분석·활용 서비스</p><ul class="svc fit">${svc.map((s, i) => `<li><i>${pad(i + 1)}</i><span>${esc(s)}</span></li>`).join('')}</ul>` : ''}
-        </div>
-      </div>
-      ${cases.length ? `<div class="in-cases" style="grid-template-columns:repeat(${cases.length},1fr)">${cases.map((s, i) => `<div class="in-case"><b>우수 활용사례 ${pad(i + 1)}</b><div class="pre fit">${esc(s)}</div></div>`).join('')}</div>` : ''}
-      ${pr.length ? `<div class="proc"><div class="pt">장비 이용 절차 · PROCESS</div>
-        <ol style="grid-template-columns:repeat(${pr.length},1fr)">${pr.map((s, i) => `<li><i>${pad(i + 1)}</i><b>${esc(s)}</b></li>`).join('')}</ol></div>` : ''}
-      <div class="in-contact">${contactRows(c).map(([k, v]) => `<div><em>${k}</em>${esc(v)}</div>`).join('')}</div>
-    </div></div>`;
+/* ===================== 디자인 시안 레이아웃 (콘텐츠팀 은정수정, 2026. 12.) ===================== */
+// 좌표·글자 크기는 시안 SVG 값(pt) 그대로. 시안 SVG 배경은 assets/design/*.svg (scripts/design_svg.py로 만듦)
+const DESIGN = {};
+async function loadDesign() {
+  await Promise.all(['cover-a', 'cover-b', 'toc', 'beis-1', 'beis-2', 'beis-3', 'beis-4'].map(async n => {
+    try { const r = await fetch(`assets/design/${n}.svg`); if (r.ok) DESIGN[n] = await r.text(); } catch {}
+  }));
+}
+const dsvg = n => DESIGN[n] || '';
+// 글꼴별 기준선 위치(글자 크기 대비): Pretendard · Paperlogy · 나눔스퀘어네오
+const KF = {P: .35, L: .39, N: .29};
+// 시안의 (x, y=첫 줄 기준선)에 글자를 놓는 style
+function T(x, y, fs, o = {}) {
+  const f = o.f || 'P', lh = o.lh || +(fs * 1.25).toFixed(2), sc = o.sc || 1;
+  let s = `top:${(y - lh / 2 - KF[f] * fs).toFixed(2)}pt;font-size:${fs}pt;line-height:${lh}pt;`;
+  if (x != null) s += o.right ? `right:${(595.28 - x).toFixed(2)}pt;` : `left:${x}pt;`;
+  if (sc !== 1) s += `transform:scaleX(${sc});`;
+  if (o.w) s += `width:${(o.w / sc).toFixed(2)}pt;`;
+  if (o.c) s += `color:${o.c};`;
+  if (o.wt) s += `font-weight:${o.wt};`;
+  if (o.ls) s += `letter-spacing:${o.ls};`;
+  return s;
+}
+const tx = (cls, style, html) => `<div class="t ${cls}" style="${style}">${html}</div>`;
+const hline = (x1, x2, y, w = 1, c = '#1c9aff') => `<div class="ln" style="left:${x1}pt;width:${(x2 - x1).toFixed(2)}pt;top:${(y - w / 2).toFixed(2)}pt;border-top:${w}pt solid ${c}"></div>`;
+// 세로로 이어지는 글: d = 앞 글 마지막 기준선(앞이 상자면 상자 아래)에서 이 글 첫 기준선(상자면 상자 위)까지(pt)
+function flow(items) {
+  let tail = 0, out = '';
+  for (const it of items) {
+    if (!it) continue;
+    if (it.box) { out += `<div style="margin-top:${(it.d - tail).toFixed(2)}pt">${it.html}</div>`; tail = 0; continue; }
+    const f = it.f || 'P', lh = it.lh || it.fs * 1.25, k = KF[f] * it.fs, sc = it.sc || 1;
+    out += `<div class="p ${f === 'L' ? 'fL' : 'fP'}" style="margin-top:${(it.d - tail - lh / 2 - k).toFixed(2)}pt;font-size:${it.fs}pt;line-height:${lh}pt;${sc !== 1 ? `transform:scaleX(${sc});transform-origin:0 0;width:${(100 / sc).toFixed(3)}%;` : ''}${it.c ? `color:${it.c};` : ''}${it.wt ? `font-weight:${it.wt};` : ''}${it.ls ? `letter-spacing:${it.ls};` : ''}">${it.html}</div>`;
+    tail = lh / 2 - k;
+  }
+  return out;
+}
+// 머리글: BEIS · 부산연구장비정보시스템 … 카탈로그 제목 · 쪽 번호
+function dHead(pn, c) {
+  return tx('fL', T(37.66, 35.64, 17.93, {f: 'L', sc: .98, wt: 700, c}), 'BEIS')
+    + tx('fL', T(87.54, 33.89, 8.08, {f: 'L', sc: .98, wt: 600, c}), '부산연구장비정보시스템')
+    + (String(state.catalog.title).length <= 12 ? tx('fP', T(461.64, 31.16, 7.82, {sc: .96, wt: 600, ls: '-.02em', c}), esc(state.catalog.title))
+      : tx('fP r', T(537, 31.16, 7.82, {sc: .96, wt: 600, ls: '-.02em', c, right: true}), esc(state.catalog.title)))
+    + tx('fP', T(544.4, 30.79, 8.99, {sc: .96, wt: 700, c}), pad(pn));
 }
 
-function pEquip(c, e, i, pn) {
-  if (!e) return `<div class="page">${rh(state.catalog.title, pn)}<div class="body" style="align-items:center;justify-content:center;color:#a2a8b2">대표 장비 ${i + 1}을(를) 추가하세요</div></div>`;
-  const meta = [['제작사', e.maker], ['모델명', e.model], ['도입연도', e.year], ['설치장소', e.location], ['이용방법', e.method], ['표준분류', e.category]].filter(x => x[1]);
-  const web = (c.website || '').replace(/^https?:\/\//, '');
-  return `<div class="page ${state.theme.mono ? 'mono' : ''}">${rh(state.catalog.title, pn)}
-    <div class="body">
-      <div class="eqp-top"><span>${esc(c.name)}</span><b>KEY EQUIPMENT ${pad(i + 1)}</b></div>
-      <div class="eqp-img">${img(e.image)}<div class="f-no">${pad(i + 1)}</div></div>
-      <div class="f-cat" style="margin-top:6mm">${esc([e.usage, e.fields].filter(Boolean).join('  /  '))}</div>
-      <h3 class="eqp-name">${esc(e.name)}</h3><div class="f-en">${esc(e.nameEn)}</div>
-      ${e.desc ? `<div class="quote eqp-desc pre fit">${esc(e.desc)}</div>` : ''}
-      <div class="eqp-grid">
-        <div>${meta.length ? `<div class="meta">${meta.map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join('')}</div>` : ''}</div>
-        <div class="eqp-r">
-          ${e.fields ? `<div class="specs-t">활용 분야</div><div class="eqp-box pre fit">${esc(e.fields)}</div>` : ''}
-          ${e.items ? `<div class="specs-t">분석 가능 항목</div><div class="eqp-box pre fit" style="max-height:40mm">${esc(e.items)}</div>` : ''}
-        </div>
-      </div>
-      ${e.specs ? `<div class="specs-t" style="margin-top:4mm">주요 사양</div><div class="specs pre fit">${esc(e.specs)}</div>` : '<div style="flex:1"></div>'}
-      <div class="eqp-foot">${esc(c.name)}${c.phone ? ` · ${esc(c.phone)}` : ''}${c.email ? ` · ${esc(c.email)}` : ''}${web ? ` · ${esc(web)}` : ''}</div>
-    </div></div>`;
+// 표지 A(사진) / B(BEIS 로고)
+function pFront() {
+  const k = state.catalog, B = k.coverStyle === 'B', t = k.title || '';
+  const year = tx('fL c', T(null, B ? 235.04 : 55.03, 12, {f: 'L', sc: .98, wt: 600, c: '#fff', ls: '.4em'}) + 'padding-left:.4em', esc(k.year));
+  if (B) return `<div class="page dz">${dsvg('cover-b')}${year}
+    ${tx('fL c', T(null, 279.6, 22, {f: 'L', sc: .98, wt: 600, c: '#fff'}), esc(t))}
+    ${tx('fN c', T(null, 445.22, 9.17, {f: 'N', sc: .98, c: '#849dff'}), esc(k.subtitle))}</div>`;
+  // 제목은 두 줄: 줄바꿈이 없으면 마지막 낱말 앞에서 나눔
+  let two = t.includes('\n') ? t : t.replace(/\s+(\S+)$/, '\n$1');
+  const n = Math.max(...two.split('\n').map(s => s.length)), fs = n > 9 ? Math.max(30, 50.25 * 9 / n) : 50.25;
+  return `<div class="page dz">${dsvg('cover-a')}${year}
+    ${tx('fL c p', T(null, 324.6, fs, {f: 'L', sc: .98, wt: 600, c: '#fff', lh: fs * 1.2}), esc(two))}
+    ${tx('fN c', T(null, 424.86, 9.95, {f: 'N', sc: .98, c: '#fff'}), esc(k.subtitle))}</div>`;
 }
 
-const ARROW = '<svg class="nv-arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>';
-// 원형 라인 장식: 중심(cx, cy)과 반지름(mm)
-const rings = list => `<svg class="nv-rings" viewBox="0 0 210 297" preserveAspectRatio="none">${list.map(([cx, cy, r, c]) => `<circle cx="${cx}" cy="${cy}" r="${r}" class="${c || ''}"/>`).join('')}</svg>`;
-const plusAt = (cx, cy, r, deg) => { const a = deg * Math.PI / 180; return `<span class="nv-plus" style="left:${cx + r * Math.cos(a)}mm;top:${cy + r * Math.sin(a)}mm">+</span>`; };
+// 목차: BEIS 소개(넣을 때) → 기관 순서. 기관이 많으면 줄 간격을 줄임
+function pToc(start, beisFrom) {
+  const {orgs, eq} = frontStats(), rows = [];
+  if (beisFrom) rows.push(['부산연구장비정보시스템(BEIS) 소개', 'BEIS란 · 등록 장비 현황 · 주요 서비스 · 이용 절차 · 지원사업', `${pad(beisFrom)}–${pad(beisFrom + BEIS_PAGES - 1)}`]);
+  state.companies.forEach((c, i) => rows.push([c.name, tags(c.tags).join(' · '), `${pad(start + i * 4)}–${pad(start + i * 4 + 3)}`]));
+  const pitch = Math.min(70.24, (805 - 225.72) / Math.max(1, rows.length)), small = pitch < 46;
+  let h = '';
+  rows.forEach(([a, b, p], i) => {
+    const top = 225.72 + i * pitch, yb = top + (small ? pitch * .64 : 29.76);
+    h += tx('fP', T(192.03, yb, small ? 10 : 11.31, {wt: 600, c: '#10275b', ls: '-.03em', w: 315}) + 'overflow:hidden;text-overflow:ellipsis', esc(a))
+      + (small ? '' : tx('fP', T(192.03, yb + 19.05, 8.33, {c: '#435878', ls: '-.03em', w: 315}) + 'overflow:hidden;text-overflow:ellipsis', esc(b)))
+      + tx('fL', T(516.69, yb, small ? 10.5 : 11.91, {f: 'L', wt: 700, c: '#205eef'}), p)
+      + hline(192.03, 549.79, top + pitch, .6, '#adc2e3');
+  });
+  return `<div class="page dz">${dsvg('toc')}
+    ${tx('fL', T(42.62, 93.04, 8.33, {f: 'L', wt: 700, c: '#205eef', ls: '.2em'}), 'CONTENTS')}
+    ${tx('fL', T(40.83, 132.33, 26.19, {f: 'L', wt: 700, c: '#10275b'}), '목차')}
+    ${tx('fP p', T(192.03, 111.49, 10.12, {c: '#10275b', ls: '-.03em', lh: 17.86, w: 200}) + 'white-space:normal', esc(state.catalog.subtitle))}
+    ${tx('fL', T(42.62, 257.86, 12.5, {f: 'L', wt: 700, c: '#205eef', ls: '-.02em'}), `${orgs}개 기관`)}
+    ${tx('fP', T(42.62, 278.69, 8.93, {c: '#10275b', ls: '-.03em', lh: 14.89}), `기관이 보유한<br>대표 연구장비 ${eq}종`)}
+    ${h}</div>`;
+}
+
 function frontStats() {
   const orgs = state.companies.length, eq = state.companies.reduce((n, c) => n + keyEq(c).length, 0);
   return {orgs, eq};
 }
-function pFront() {
-  const k = state.catalog, {orgs, eq} = frontStats(), t = k.title || '', fs = t.length > 16 ? 26 : t.length > 10 ? 32 : 38;
-  return `<div class="page nv nv-cover"><div class="nv-bg"></div>
-    ${k.coverImage ? `<div class="nv-photo duo">${img(k.coverImage)}</div>` : ''}
-    ${rings([[105, 128, 78, 'solid'], [105, 128, 96, 'd'], [105, 128, 122], [12, 60, 70, 'd']])}
-    ${plusAt(105, 128, 96, 200)}${plusAt(105, 128, 96, -25)}
-    <div class="nv-top"><span>${esc(k.publisher)}</span><span>${esc(k.year)}</span></div>
-    <div class="nv-center">
-      <div class="nv-kicker">Research Equipment Catalog</div>
-      <h1 class="nv-title" style="font-size:${fs}pt">${esc(t)}</h1>
-      ${k.subtitle ? `<div class="nv-sub pre">${esc(k.subtitle)}</div>` : ''}
-      <div class="nv-pill">${esc(BEIS.foot[1])}<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></div>
-    </div>
-    <div class="nv-stats">
-      <div><div class="nv-num">${orgs}<small>개</small></div><div class="nv-lb">수록 기관</div></div>
-      <div><div class="nv-num">${eq}<small>종</small></div><div class="nv-lb">대표 연구장비</div></div>
-      <div><div class="nv-num">${esc(k.year)}</div><div class="nv-lb">발행 연도</div></div>
-    </div>
-    <div class="nv-foot"><span>Busan Research Equipment</span><span>${esc(k.publisher)}</span></div>
-  </div>`;
-}
-// 목차: BEIS 소개(넣을 때) → 기관 순서. 기관이 많으면 줄 간격을 줄임
-function pToc(start, beisFrom) {
-  const rows = [], {orgs, eq} = frontStats();
-  if (beisFrom) rows.push(`<li class="lead">${ARROW}<span><b>부산연구장비정보시스템(BEIS) 소개</b><small>BEIS란 · 등록 장비 현황 · 주요 서비스 · 이용 절차 · 지원사업</small></span><span class="pg">${pad(beisFrom)}–${pad(beisFrom + BEIS_PAGES - 1)}</span></li>`);
-  state.companies.forEach((c, i) => rows.push(`<li>${ARROW}<span><b>${esc(c.name)}</b><small>${esc(tags(c.tags).join(' · '))}</small></span><span class="pg">${pad(start + i * 4)}–${pad(start + i * 4 + 3)}</span></li>`));
-  return `<div class="page nv nv-toc"><div class="nv-bg"></div>
-    ${rings([[-10, 250, 70, 'solid'], [-10, 250, 92, 'd'], [-10, 250, 118]])}
-    ${rh(state.catalog.title, 2, true)}
-    <div class="nv-tl">
-      <div class="nv-kicker">Contents</div><h2>목차</h2>
-      <div class="nv-big"><div class="nv-num">${orgs}<small>개 기관</small></div>
-        <div class="nv-lb">기관이 보유한<br>대표 연구장비 ${eq}종</div></div>
-    </div>
-    <div class="nv-tr">
-      <p class="nv-lead">${esc(state.catalog.subtitle || state.catalog.title)}</p>
-      <ul class="nv-list fit ${rows.length > 12 ? 'dense' : ''}">${rows.join('')}</ul>
-    </div>
+const BEIS_PAGES = 4;
+// BEIS 소개 4쪽: 디자인팀 시안 그대로 (내용을 바꾸려면 시안 SVG를 다시 내보내 scripts/design_svg.py 실행)
+function pBeis(k, pn) { return `<div class="page dz">${dsvg('beis-' + (k + 1))}${dHead(pn, '#fff')}</div>`; }
+
+// 기관 소개 (기관 1쪽)
+function pIntro(c, pn) {
+  const stats = (c.stats || []).filter(s => String(s.value || '').trim());
+  const svc = lines(c.strengths).slice(0, 5), pr = procSteps(c), cases = [c.case1, c.case2].filter(s => String(s || '').trim());
+  const nm = c.name || '', nfs = nm.length > 22 ? 22 : nm.length > 19 ? 26 : 30;
+  const sx = (fs, lh, html, extra = '') => `<span class="p" style="display:block;font-size:${fs}pt;line-height:${lh}pt;transform:scaleX(.95);transform-origin:0 0;width:105.263%;${extra}">${html}</span>`;
+  // 왼쪽: 지표 · 분야별 장비 · 특화분야
+  const statBox = s => `<div class="dz-stat" style="position:relative">${tx('fL', T(0, 29.48, 22.03, {f: 'L', sc: .95, wt: 600, c: '#1c9aff'}), esc(s.value))}${tx('fP', T(0, 47.13, 9, {wt: 700, c: '#1f2530'}), esc(s.label))}</div>`;
+  const left = flow([
+    stats.length && {box: 1, d: 0, html: stats.length > 1 ? `<div class="dz-stats2">${stats.map(statBox).join('')}</div>` : statBox(stats[0])},
+    c.distribution && {d: stats.length ? 23.1 : 9, fs: 9, wt: 700, c: '#1f2530', html: '분야별 주요 장비'},
+    c.distribution && {d: 17.03, fs: 8.5, lh: 12.5, sc: .95, c: '#50565f', html: esc(c.distribution)},
+    tags(c.tags).length && {d: c.distribution ? 25.55 : stats.length ? 23.1 : 9, fs: 9, wt: 700, c: '#1f2530', html: '특화 연구분야'},
+    tags(c.tags).length && {box: 1, d: 6.7, html: `<div class="dz-chips">${tags(c.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>`}
+  ]);
+  // 오른쪽: 기관 소개 · 장비 인프라 · 대표 서비스
+  const H = (d, t) => ({d, fs: 11, lh: 14, sc: .95, wt: 700, c: '#1f2530', html: t});
+  const right = flow([
+    H(17.6, '기관 소개'), {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(c.intro)},
+    c.infra && H(30.15, '장비 인프라'), c.infra && {d: 16.8, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(c.infra)},
+    svc.length && H(29.5, '대표 분석·활용 서비스'),
+    svc.length && {box: 1, d: 9.9, html: `<div class="dz-svc">${svc.map((s, i) => `<div><i>${pad(i + 1)}</i>${sx(9.29, 13.01, esc(s), 'color:#2a303a')}</div>`).join('')}</div>`}
+  ]);
+  // 장비 이용 절차 (최대 5단계)
+  const n = pr.length, span = n >= 5 ? 457.55 : n === 4 ? 419.01 : 140 * (n - 1), gap = n > 1 ? span / (n - 1) : 0;
+  const steps = pr.map((s, i) => {
+    const cx = n > 1 ? 297.02 - span / 2 + i * gap : 297.64, w = n > 1 ? Math.min(gap - 6, 130) : 200;
+    return `<div class="dz-dot" style="left:${(cx - 14.73).toFixed(2)}pt;top:700.27pt"><b>${pad(i + 1)}</b></div>`
+      + `<div class="t fP" style="${T(null, 742.69, 9.55, {wt: 600, c: '#fff'})}left:${(cx - w / 2).toFixed(2)}pt;width:${w.toFixed(2)}pt;text-align:center;overflow:hidden;text-overflow:ellipsis;transform:scaleX(.95);transform-origin:50% 0">${esc(s)}</div>`;
+  }).join('');
+  const ct = (x, y, w, k, v) => `<div class="dz-ct" style="left:${x}pt;${T(null, y, 9.29, {lh: 12})}width:${w}pt;transform:scaleX(.95);transform-origin:0 0"><em>${k}</em><span>${esc(v || '')}</span></div>`;
+  return `<div class="page dz ${state.theme.mono ? 'mono' : ''}">
+    <div class="dz-hero duo">${img(c.coverImage)}</div>${dHead(pn, '#fff')}
+    ${c.logo ? `<div class="dz-logo"><img src="${c.logo}" alt=""></div>` : ''}
+    ${c.type ? tx('fL', T(38.62, 122.47, 9, {f: 'L', sc: .98, wt: 800, c: '#91beff'}), esc(c.type)) : ''}
+    ${tx('fL', T(37.89, 164.86, nfs, {f: 'L', sc: .98, wt: 800, c: '#fff'}), esc(nm))}
+    ${c.nameEn ? tx('fP', T(38.89, 187.79, 9, {c: '#fff'}), esc(c.nameEn)) : ''}
+    ${c.tagline ? tx('fP p', T(38.89, 217.19, 11, {sc: .96, wt: 600, c: '#fff', ls: '-.03em', lh: 15, w: 432}) + 'white-space:normal;max-height:30pt;overflow:hidden', esc(c.tagline)) : ''}
+    <div class="box fit" style="left:41.62pt;top:271.31pt;width:162pt;height:298pt;display:flow-root">${left}</div>
+    <div class="box fit dz-ir" style="left:206.29pt;top:266pt;width:351.72pt;height:385pt;display:flow-root">${right}</div>
+    ${cases.length ? `<div class="dz-case" style="grid-template-columns:repeat(${cases.length},1fr)">${cases.map((s, i) => `<div class="fit" style="display:flow-root">${flow([
+      {d: 24.11, fs: 11, lh: 14, sc: .95, wt: 700, c: '#1c9ad6', html: `우수 활용사례 ${pad(i + 1)}`},
+      {d: 14.88, fs: 9.55, lh: 13.37, sc: .95, c: '#2a303a', html: esc(s)}])}</div>`).join('')}</div>` : ''}
+    ${n ? `<div class="dz-proc"></div>
+      ${tx('fP', T(43.27, 686.18, 9.55, {sc: .95, wt: 600, c: '#fff'}), '장비 이용 절차 · <span style="letter-spacing:.34em">PROCESS</span>')}
+      <div class="ln" style="left:45.1pt;width:504.65pt;top:714.41pt;border-top:1.18pt solid #cad8ed"></div>${steps}` : ''}
+    ${hline(41.62, 199.66, 774.05, .49, '#a0b3d4')}${hline(218.21, 552.85, 774.05, .49, '#a0b3d4')}
+    ${hline(41.62, 199.66, 802.47, .49, '#a0b3d4')}${hline(218.21, 376.26, 802.47, .49, '#a0b3d4')}${hline(394.81, 552.85, 802.47, .49, '#a0b3d4')}
+    ${ct(43.98, 788.09, 172, '담당', c.manager)}${ct(220.42, 788.09, 330, '주소', c.address)}
+    ${ct(43.98, 816.51, 155, '전화', c.phone)}${ct(220.42, 816.51, 155, '이메일', c.email)}${ct(396.81, 816.51, 155, '홈페이지', c.website)}
   </div>`;
 }
 
-/* ===================== BEIS 소개 (앞부분 4쪽) ===================== */
-// 출처: 부산TP 「부산연구장비정보시스템(BEIS) 소개자료」(2026. 12., 등록 현황은 '26. 12. 14. 기준). 내용을 바꾸려면 여기만 고치면 됩니다.
-const BEIS = {
-  asOf: "'26. 12. 14. 기준",
-  tagline: '부산의 모든 연구장비, 하나의 플랫폼에서 찾고 · 묻고 · 이용하세요',
-  what: [
-    '부산 산·학·연·관이 보유한 연구장비 정보를 한곳에 모아 누구나 찾고·문의하고·이용 신청할 수 있게 돕는 온라인 장비 활용 포털',
-    '「부산광역시 연구개발장비 공동활용에 관한 조례」에 따라 운영',
-    '국가연구시설장비 공동활용 서비스(ZEUS)와 연동해 부산 장비를 한 번에 검색',
-    '유사 장비 중복 구입 방지(R&D 예산 절감)와 보유 장비의 효율적 관리·공동활용 촉진'
-  ],
-  kpi: [['237', '개', '참여 기관'], ['4,837', '점', '등록 장비'], ['1,431', '점', '공동활용 서비스 가능'], ['96.7', '%', 'ZEUS 연동 장비']],
-  services: [
-    ['장비 검색', '기관·활용용도·표준분류·지역 필터로 검색, 장비 사양·설치장소·담당자 확인, 즐겨찾기'],
-    ['장비 예약', '부산TP 장비 온라인 예약 신청 → 장비담당자 이메일 자동 알림 → 마이페이지에서 상태 확인·취소'],
-    ['수수료 지원', '장비사용 수수료 지원사업 온라인 신청, 선정·지원금 신청·만족도 조사까지 BEIS에서 처리'],
-    ['통계정보', '기관유형·지역·표준분류·활용용도별 장비 구축 현황 제공(정책 기획·연구 계획 자료)'],
-    ['자료실·커뮤니티', '참여기관 브로슈어, 웹진, 홍보영상, 공지사항, 사업공고(중기부 등 지원사업 정보), Q&A'],
-    ['기관·장비담당자', '소속 기관 장비 정보 수정·직접 등록, 장비목록 엑셀 내려받기, 들어온 예약 신청 처리']
-  ],
-  types: [
-    ['공공기관', '10', '253', 5.2, '한국해양과학기술원(169), 동남권원자력의학원(64), 부산대학교병원(8)'],
-    ['연구기관', '35', '1,583', 32.7, '(재)부산테크노파크(481), 국립수산과학원(212), 한국소재융합연구원(157)'],
-    ['대학', '44', '2,434', 50.3, '부산대학교(544), 국립부경대학교(445), 국립한국해양대학교(160)'],
-    ['기업', '148', '567', 11.7, '부산 소재 민간기업 148개사']
-  ],
-  typesSum: ['합계', '237', '4,837', 100, 'ZEUS 연동 장비 96.7%, BEIS 직접 등록 장비 3.3%'],
-  typesNote: '※ 기관명은 BEIS 등록 단위 기준(같은 대학도 본교·산학협력단 등으로 나뉘어 등록)',
-  facts: [
-    '활용범위: 공동활용 서비스 가능 1,431점(29.6%) · 공동활용 허용 가능 3,256점(67.3%)',
-    '서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 / 허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비',
-    '활용용도: 분석 1,657점(34.3%) · 시험 1,508점(31.2%)이 전체의 65%',
-    '표준분류: 기계가공·시험장비 1,219점, 화합물전처리·분석장비 1,210점, 광학·전자영상장비 647점 순',
-    '지역(설치 주소): 남구 901점, 금정구 720점, 강서구 590점, 기장군 513점, 영도구 496점 순'
-  ],
-  // 막대 그래프: [이름, 수, 비중(%) 또는 빈칸]
-  charts: [
-    ['활용범위', [['공동활용 허용 가능', 3256, 67.3], ['공동활용 서비스 가능', 1431, 29.6]], '서비스 가능: 구축 때부터 개방해 이용 승낙을 받아 쓰는 장비 / 허용 가능: 연구 기간 종료 후 공공 목적으로 공동 사용하는 장비'],
-    ['활용용도', [['분석', 1657, 34.3], ['시험', 1508, 31.2]], '분석·시험이 전체의 65%'],
-    ['표준분류 (상위 3)', [['기계가공·시험장비', 1219], ['화합물전처리·분석장비', 1210], ['광학·전자영상장비', 647]], ''],
-    ['지역 · 설치 주소 (상위 5)', [['남구', 901], ['금정구', 720], ['강서구', 590], ['기장군', 513], ['영도구', 496]], '']
-  ],
-  who: [
-    ['기업·연구자', ['필요한 장비의 보유기관·사양·담당자를 한 번에 확인', '장비를 새로 사지 않고 공동활용으로 연구개발 비용·시간 절감', '부산TP 장비 사용료 60% 지원(연 최대 600만원) 온라인 신청']],
-    ['장비 보유기관', ['보유 장비를 지역 기업·연구자에게 알리는 홍보 창구', '장비 정보 수정·담당자 지정·목록 내려받기로 장비 정보 관리', '예약 신청 이메일 알림, 실무자협의회로 기관 간 협력']],
-    ['부산시·정책', ['지역·분야별 장비 구축 현황 통계 제공', '중복 투자 방지, 신규 장비 도입·인프라 계획의 기초자료', '연구개발장비 공동활용 계획 수립·실적 평가 근거']]
-  ],
-  steps: [['장비 조회·상담', 0], ['온라인·오프라인 신청', 0], ['상담·접수\n(방법·사용료)', 1], ['시험 또는\n장비 이용', 1], ['청구서·계산서 발급', 1], ['사용료 입금', 0], ['시험성적서·\n결과보고서 발행', 1]],
-  stepNotes: [
-    '회원 가입: 기업·개인 회원으로 이용 / 장비담당자는 장비에 등록된 이메일로 가입하면 담당 장비 관리 권한이 자동으로 생김',
-    '온라인 예약은 부산테크노파크 보유 장비 대상만 적용, 다른 기관 장비는 장비 상세 화면의 담당자에게 문의',
-    '장비 이용은 사용 시작 7일 전 신청이 원칙, 일정이 취소되면 해당 기관에 반드시 예약 취소'
-  ],
-  fee: [
-    ['지원 대상', '부산 소재 중소·중견기업(공고일 기준 사업자등록증상 본사·지사·연구소 등 소재지 확인)'],
-    ['지원 내용', '부산테크노파크 연구개발장비 사용료의 60%(부가세 제외), 기업당 연 최대 600만원(최대 3회)'],
-    ['지원 절차', '① 장비사용 신청(BEIS, 장비담당자 사전 협의) → ② 지원대상 선정·통보 → ③ 장비 사용 → ④ 세금계산서 발급 후 사용료 납부 → ⑤ 지원금 신청(BEIS) → ⑥ 사용료 환급'],
-    ['신청 방법', 'BEIS 「수수료지원 > 지원신청」에서 기업회원(대표 아이디)으로 로그인해 온라인 신청']
-  ],
-  org: [
-    ['부산광역시', '공동활용 계획 수립·시행, 전담기관 지정, 사업비 지원, 공동활용 실적 평가'],
-    ['연구개발장비 운영협의회', '공동활용 계획·전담기관 지정·실적 평가 등 심의'],
-    ['(재)부산테크노파크 (전담기관)', 'BEIS 운영, 장비 DB 현행화, 실태조사, 사용료 지원, 교육·홍보'],
-    ['연구개발장비 실무자협의회', '참여기관 장비 실무자 협의체(연 3회): 활성화 방안·시스템 개선, 공동 홍보, 장비투어'],
-    ['참여기관 장비담당자', '보유 장비 정보 등록·현행화, 장비 문의·대응']
-  ],
-  history: [
-    ["'19. 12.", '부산광역시 연구장비 정보시스템 구축'],
-    ["'20. 2.", '「부산광역시 연구개발장비 공동활용에 관한 조례」 제정, 같은 해 11월 전담기관 지정'],
-    ["'20.~'21.", '시스템 고도화·개편(장비 예약 절차, 전문가 상담 서비스 구축)'],
-    ["'25. 6.~12.", '홈페이지 전면 개편(반응형 웹, 장비 예약·회원 관리·통계·방문자 분석)'],
-    ["'26.", '수수료 지원 온라인 접수 운영, 수수료지원·시험성적서 시스템 고도화']
-  ],
-  foot: ['필요한 장비, 부산에서 찾다', 'www.beis.or.kr', '문의 (재)부산테크노파크 기업지원단 051-320-3576']
-};
-const BEIS_PAGES = 4;
-const bzSec = (n, t, small = '') => `<div class="bz-sec"><i>${n}</i><b>${esc(t)}</b>${small ? `<small>${esc(small)}</small>` : ''}</div>`;
-const bzList = (a, cls = '') => `<ul class="bz-list ${cls}">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-function pBeis(k, pn) {
-  const B = BEIS, head = rh(state.catalog.title, pn);
-  if (k === 0) return `<div class="page">
-    <div class="bz-hero">${rh(state.catalog.title, pn, true)}
-      <div class="bz-logo"><img src="assets/beis-logo.png" alt="BEIS 부산연구장비정보시스템"></div>
-      <div class="bz-head"><span class="in-type">BEIS 소개</span><h1>부산연구장비정보시스템(BEIS)</h1>
-        <div class="tg">${esc(B.tagline)}</div><div class="url">WWW.BEIS.OR.KR</div></div></div>
-    <div class="bz-body">
-      <div>${bzSec('01', 'BEIS란?')}${bzList(B.what)}</div>
-      <div class="bz-kpi">${B.kpi.map(([v, u, l]) => `<div class="st"><div class="v">${esc(v)}<small>${esc(u)}</small></div><div class="l">${esc(l)}</div></div>`).join('')}</div>
-      <div class="bz-note" style="margin-top:-4mm">등록 현황 ${esc(B.asOf)}</div>
-      <div>${bzSec('03', '주요 서비스')}<div class="bz-cards">${B.services.map(([t, d], i) => `<div class="bz-card"><b><em>${pad(i + 1)}</em>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')}</div></div>
-    </div></div>`;
-  if (k === 1) return `<div class="page">${head}<div class="body" style="gap:6mm">
-      ${title('등록 장비 현황', 'REGISTERED EQUIPMENT')}
-      <div>${bzSec('02', '기관유형별 등록 현황', B.asOf + ', 단위: 개, 점')}
-        <table class="bz-tbl"><tr><th>기관유형</th><th style="text-align:right">기관 수</th><th style="text-align:right">장비 수</th><th style="width:34mm">비중</th><th>장비가 많은 기관(장비 수)</th></tr>
-        ${B.types.map(r => `<tr><td class="k">${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}%<div class="bz-bar"><span style="width:${r[3]}%"></span></div></td><td>${esc(r[4])}</td></tr>`).join('')}
-        <tr class="sum"><td>${B.typesSum[0]}</td><td class="n">${B.typesSum[1]}</td><td class="n">${B.typesSum[2]}</td><td>${B.typesSum[3]}%</td><td>${esc(B.typesSum[4])}</td></tr></table>
-        <div class="bz-note">${esc(B.typesNote)}</div></div>
-      <div>${bzSec('', '활용범위 · 용도 · 분류 · 지역', B.asOf + ', 단위: 점')}
-        <div class="bz-charts">${B.charts.map(([t, rows, note]) => { const mx = Math.max(...rows.map(r => r[1]));
-          return `<div><h4>${esc(t)}</h4>${rows.map(([l, v, pc]) => `<div class="bz-hb"><span>${esc(l)}</span><div><i style="width:${(v / mx * 100).toFixed(1)}%"></i></div><b>${v.toLocaleString()}${pc != null ? `<small> ${pc}%</small>` : ''}</b></div>`).join('')}${note ? `<div class="bz-note">${esc(note)}</div>` : ''}</div>`; }).join('')}</div></div>
-    </div></div>`;
-  if (k === 2) return `<div class="page">${head}<div class="body" style="gap:8mm">
-      ${title('활용과 이용 절차', 'HOW TO USE')}
-      <div>${bzSec('04', '누가, 어떻게 활용하나요?')}
-        <div class="bz-who">${B.who.map(([t, a]) => `<div><h4>${esc(t)}</h4>${bzList(a, 'sm')}</div>`).join('')}</div></div>
-      <div>${bzSec('05', '장비 이용 절차')}
-        <ol class="bz-steps">${B.steps.map(([t, o], i) => `<li class="${o ? 'org' : ''}"><em>STEP ${i + 1}</em><b class="pre">${esc(t)}</b><small>${o ? '보유기관' : '신청자'}</small></li>`).join('')}</ol>
-        <div class="bz-legend"><span>신청자(기업·연구자)</span><span class="org">장비 보유기관</span></div>
-        <div style="margin-top:4mm">${bzList(B.stepNotes, 'sm')}</div></div>
-    </div></div>`;
-  return `<div class="page">${head}<div class="body" style="gap:7mm">
-      ${title('지원사업과 추진 체계', 'SUPPORT & HISTORY')}
-      <div>${bzSec('06', '연구개발장비 공동활용 지원사업', '장비사용 수수료 지원')}
-        <table class="bz-tbl kv">${B.fee.map(([a, b]) => `<tr><th class="k">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table></div>
-      <div>${bzSec('07', '추진 체계 및 연혁')}
-        <div class="bz-two">
-          <table class="bz-tbl kv">${B.org.map(([a, b]) => `<tr><th class="k" style="width:30mm;white-space:normal">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>
-          <ul class="bz-hist">${B.history.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
-        </div></div>
-      <div class="bz-foot"><b>${esc(B.foot[0])}</b><span>${esc(B.foot[1])}</span><span>${esc(B.foot[2])}</span></div>
-    </div></div>`;
+// 대표 장비 (장비마다 1쪽)
+function pEquip(c, e, i, pn) {
+  if (!e) return `<div class="page dz">${dHead(pn, '#9c9c9c')}<div class="t fP c" style="top:400pt;color:#a2a8b2">대표 장비 ${i + 1}을(를) 추가하세요</div></div>`;
+  const meta = [['제작사', e.maker], ['모델명', e.model], ['도입연도', e.year], ['설치장소', e.location], ['이용방법', e.method], ['표준분류', e.category]].filter(x => x[1]);
+  const web = (c.website || '').replace(/^https?:\/\//, '');
+  const cat = [e.usage, lines(e.fields)[0]].filter(Boolean).join(' / ');
+  const nfs = (e.name || '').length > 22 ? 20 : (e.name || '').length > 16 ? 23 : 27.17;
+  const B = (d, html) => ({d, fs: 9.5, lh: 14, sc: .95, c: '#50565f', ls: '-.01em', html});
+  const Hh = (d, t) => ({d, fs: 10.5, lh: 13, sc: .95, wt: 700, c: '#1f2530', ls: '-.01em', html: t});
+  const right = flow([
+    e.fields && Hh(9.42, '활용 분야'), e.fields && B(18.42, esc(e.fields)),
+    e.items && Hh(e.fields ? 27.05 : 9.42, '분석 가능 항목'), e.items && B(18.41, esc(e.items))
+  ]);
+  // 설명 → 표·활용 분야 (설명이 길면 그만큼 내려감) · 주요 사양은 시안 위치에 고정
+  const mid = `<div style="display:grid;grid-template-columns:259.17pt 1fr"><div>${meta.length ? `<dl class="dz-meta" style="margin:0;width:231.52pt">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}</div><div style="display:flow-root">${right}</div></div>`;
+  const body = flow([
+    e.desc && {d: 12.18, fs: 10.5, lh: 17, sc: .95, wt: 600, c: '#1c9ad6', ls: '-.01em', html: esc(e.desc)},
+    {box: 1, d: e.desc ? 25.94 : 6, html: mid}
+  ]);
+  return `<div class="page dz ${state.theme.mono ? 'mono' : ''}">${dHead(pn, '#9c9c9c')}
+    ${tx('fL', T(44.8, 76.34, 14.16, {f: 'L', sc: .98, wt: 600, c: '#091d43'}), esc(c.name))}
+    ${tx('fL r', T(550.69, 76.45, 7.27, {f: 'L', sc: .95, wt: 600, c: '#1c9aff', ls: '.2em', right: true}) + 'margin-right:-.2em', `KEY EQUIPMENT ${pad(i + 1)}`)}
+    ${hline(43.22, 550.69, 83.96, .99)}
+    <div class="dz-eqimg">${img(e.image)}</div><div class="dz-no">${pad(i + 1)}</div>
+    ${cat ? tx('fP', T(46.22, 411.19, 11.39, {sc: .98, wt: 700, c: '#1c9ae4', w: 504}) + 'overflow:hidden;text-overflow:ellipsis', esc(cat)) : ''}
+    ${tx('fP', T(46.22, 443.46, nfs, {sc: .95, wt: 800, c: '#1f2530', w: 504}) + 'overflow:hidden;text-overflow:ellipsis', esc(e.name))}
+    ${e.nameEn ? tx('fP', T(46.22, 462.52, 10.44, {c: '#9aa0a8', w: 504}) + 'overflow:hidden;text-overflow:ellipsis', esc(e.nameEn)) : ''}
+    <div class="box fit dz-eb" style="left:46.22pt;top:476.1pt;width:505pt;height:262pt;display:flow-root">${body}</div>
+    ${e.specs ? `<div class="box fit dz-es" style="left:46.22pt;top:736pt;width:505pt;height:56pt;display:flow-root">${flow([Hh(13.34, '주요 사양'), B(18.42, esc(e.specs))])}</div>` : ''}
+    ${hline(43.22, 550.69, 797.7, .99)}
+    ${tx('fP', T(44.16, 813.64, 8, {sc: .95, c: '#50565f', ls: '-.01em'}), esc([c.name, c.phone, c.email, web].filter(Boolean).join(' · ')))}
+  </div>`;
 }
 
 /* ===================== preview ===================== */
@@ -976,7 +972,28 @@ function renderPreview() {
   pv.style.zoom = ui.zoom;
   const th = state.theme;
   pv.querySelectorAll('.page').forEach(p => { p.style.setProperty('--primary', th.primary); p.style.setProperty('--accent', th.accent); p.style.setProperty('--accent2', th.accent2); });
+  dzFix();
   requestAnimationFrame(checkOverflow);
+}
+// 기관 소개: 오른쪽 글이 길면 우수 활용사례 상자를 아래로 (시안처럼)
+function dzFix() {
+  document.querySelectorAll('.page.dz').forEach(pg => {
+    const pt = 595.28 / pg.offsetWidth, ir = pg.querySelector('.dz-ir'), cs = pg.querySelector('.dz-case');
+    if (ir && cs) {
+      const last = ir.lastElementChild, bottom = 266 + (last ? (last.offsetTop + last.offsetHeight) * pt : 0);
+      const top = Math.min(Math.max(579.19, bottom + 12), 663.23 - 6 - 58.1);
+      cs.style.top = top.toFixed(2) + 'pt';
+      ir.style.height = (top - 8 - 266).toFixed(2) + 'pt';
+    }
+    // 대표 장비: 주요 사양이 길면 위 빈 곳으로 올림 (기본은 시안 위치 736pt)
+    const eb = pg.querySelector('.dz-eb'), es = pg.querySelector('.dz-es');
+    if (eb && es) {
+      const h = el => { const l = el.lastElementChild; return l ? (l.offsetTop + l.offsetHeight) * pt : 0; };
+      const top = Math.max(476.1 + h(eb) + 6, Math.min(736, 792 - h(es) - 2));
+      es.style.top = top.toFixed(2) + 'pt'; es.style.height = (792 - top).toFixed(2) + 'pt';
+      eb.style.height = (Math.max(top, 476.1 + h(eb)) - 476.1).toFixed(2) + 'pt';
+    }
+  });
 }
 
 function checkOverflow() {
@@ -1414,6 +1431,7 @@ let state;
   state.ui = {...DEFAULT_UI, ...(state.ui || {})};
   state.theme = {...SAMPLE.theme, ...state.theme};
   state.catalog = {...SAMPLE.catalog, ...state.catalog};
+  await loadDesign();
   renderEditor(); syncBar(); renderPreview();
   $('#status').textContent = saved ? '저장된 내용을 불러왔습니다' : '샘플 데이터로 시작합니다';
   if (document.fonts) document.fonts.ready.then(checkOverflow);

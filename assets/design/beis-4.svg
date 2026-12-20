@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 595.28 841.89" class="dsvg" preserveAspectRatio="none">
+  <defs>
+    <style>
+      .beis4-cls-1 {
+        fill: #63686f;
+        font-size: 9px;
+      }
+
+      .beis4-cls-1, .beis4-cls-2 {
+        font-family: Pretendard-Regular-KSCpc-EUC-H, Pretendard;
+      }
+
+      .beis4-cls-3, .beis4-cls-4, .beis4-cls-5, .beis4-cls-6, .beis4-cls-7, .beis4-cls-8, .beis4-cls-9, .beis4-cls-10, .beis4-cls-11 {
+        fill: #fff;
+      }
+
+      .beis4-cls-3, .beis4-cls-12 {
+        font-family: Pretendard-Medium, Pretendard;
+      }
+
+      .beis4-cls-3, .beis4-cls-12, .beis4-cls-13 {
+        font-weight: 500;
+      }
+
+      .beis4-cls-3, .beis4-cls-13, .beis4-cls-14 {
+        font-size: 8.33px;
+      }
+
+      .beis4-cls-3, .beis4-cls-5, .beis4-cls-7, .beis4-cls-14 {
+        isolation: isolate;
+      }
+
+      .beis4-cls-15 {
+        fill: #f0f5ff;
+      }
+
+      .beis4-cls-4 {
+        font-size: 7.82px;
+        letter-spacing: -.02em;
+      }
+
+      .beis4-cls-4, .beis4-cls-16, .beis4-cls-17 {
+        font-family: Pretendard-SemiBold-KSCpc-EUC-H, Pretendard;
+      }
+
+      .beis4-cls-4, .beis4-cls-16, .beis4-cls-17, .beis4-cls-11 {
+        font-weight: 600;
+      }
+
+      .beis4-cls-12, .beis4-cls-16, .beis4-cls-2, .beis4-cls-17 {
+        font-size: 10px;
+      }
+
+      .beis4-cls-12, .beis4-cls-2 {
+        fill: #2a303a;
+      }
+
+      .beis4-cls-18 {
+        fill: #9ab5ed;
+      }
+
+      .beis4-cls-19 {
+        stroke: #223d6b;
+      }
+
+      .beis4-cls-19, .beis4-cls-20, .beis4-cls-21, .beis4-cls-22, .beis4-cls-23, .beis4-cls-24, .beis4-cls-25, .beis4-cls-26, .beis4-cls-27 {
+        fill: none;
+      }
+
+      .beis4-cls-19, .beis4-cls-21, .beis4-cls-23, .beis4-cls-24, .beis4-cls-25, .beis4-cls-26 {
+        stroke-miterlimit: 2.38;
+      }
+
+      .beis4-cls-19, .beis4-cls-24 {
+        stroke-width: 7.74px;
+      }
+
+      .beis4-cls-13 {
+        fill: #0b1c7c;
+        font-family: Paperlogy-5Medium, Paperlogy;
+      }
+
+      .beis4-cls-28 {
+        fill: #091d43;
+        font-family: Paperlogy-8ExtraBold, Paperlogy;
+        font-size: 15.05px;
+      }
+
+      .beis4-cls-28, .beis4-cls-5, .beis4-cls-29, .beis4-cls-7, .beis4-cls-8, .beis4-cls-14, .beis4-cls-30, .beis4-cls-9, .beis4-cls-10 {
+        font-weight: 700;
+      }
+
+      .beis4-cls-5 {
+        font-size: 10.71px;
+      }
+
+      .beis4-cls-5, .beis4-cls-7, .beis4-cls-9 {
+        font-family: Pretendard-Bold, Pretendard;
+      }
+
+      .beis4-cls-31 {
+        letter-spacing: -.03em;
+      }
+
+      .beis4-cls-32 {
+        fill: #1856d9;
+        font-family: Paperlogy-9Black, Paperlogy;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -.05em;
+      }
+
+      .beis4-cls-33 {
+        letter-spacing: -.06em;
+      }
+
+      .beis4-cls-34 {
+        fill: url(#beis4-_무제_그라디언트_8);
+      }
+
+      .beis4-cls-35 {
+        letter-spacing: 0em;
+      }
+
+      .beis4-cls-36 {
+        letter-spacing: -.01em;
+      }
+
+      .beis4-cls-21 {
+        stroke: #55729e;
+        stroke-dasharray: 1.19 3.57;
+        stroke-width: .6px;
+      }
+
+      .beis4-cls-37 {
+        fill: #08193e;
+      }
+
+      .beis4-cls-38 {
+        letter-spacing: -.02em;
+      }
+
+      .beis4-cls-39 {
+        letter-spacing: -.07em;
+      }
+
+      .beis4-cls-29 {
+        fill: #1544d0;
+        font-family: Pretendard-ExtraBold, Pretendard;
+        font-size: 13px;
+      }
+
+      .beis4-cls-16 {
+        letter-spacing: -.01em;
+      }
+
+      .beis4-cls-16, .beis4-cls-17 {
+        fill: #1556bd;
+      }
+
+      .beis4-cls-22 {
+        stroke: #233e8b;
+        stroke-miterlimit: 10;
+        stroke-width: .75px;
+      }
+
+      .beis4-cls-40 {
+        fill: #d7dfed;
+      }
+
+      .beis4-cls-41 {
+        letter-spacing: -.03em;
+      }
+
+      .beis4-cls-23 {
+        stroke: #fff;
+        stroke-width: 15.65px;
+      }
+
+      .beis4-cls-7, .beis4-cls-10 {
+        font-size: 9.52px;
+      }
+
+      .beis4-cls-24 {
+        stroke: #488aff;
+        stroke-dasharray: 206.46 357.17;
+      }
+
+      .beis4-cls-42 {
+        fill: #5de3dc;
+      }
+
+      .beis4-cls-43 {
+        fill: #f1f5ff;
+      }
+
+      .beis4-cls-8 {
+        font-size: 17.93px;
+      }
+
+      .beis4-cls-8, .beis4-cls-14, .beis4-cls-30, .beis4-cls-10 {
+        font-family: Paperlogy-7Bold, Paperlogy;
+      }
+
+      .beis4-cls-44 {
+        letter-spacing: -.06em;
+      }
+
+      .beis4-cls-45 {
+        fill: #cad8ed;
+      }
+
+      .beis4-cls-25 {
+        stroke: #83acff;
+      }
+
+      .beis4-cls-25, .beis4-cls-26 {
+        stroke-width: .67px;
+      }
+
+      .beis4-cls-14, .beis4-cls-46 {
+        fill: #1556d5;
+      }
+
+      .beis4-cls-26 {
+        stroke: #8db6ff;
+      }
+
+      .beis4-cls-30 {
+        fill: #0b1c3d;
+        font-size: 28.57px;
+      }
+
+      .beis4-cls-47 {
+        fill: #08778a;
+      }
+
+      .beis4-cls-48 {
+        letter-spacing: -.01em;
+      }
+
+      .beis4-cls-9 {
+        font-size: 8.99px;
+        letter-spacing: -.03em;
+      }
+
+      .beis4-cls-17 {
+        letter-spacing: 0em;
+      }
+
+      .beis4-cls-49 {
+        clip-path: url(#beis4-clippath);
+      }
+
+      .beis4-cls-27 {
+        stroke: #819abd;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.18px;
+      }
+
+      .beis4-cls-11 {
+        font-family: Paperlogy-6SemiBold, Paperlogy;
+        font-size: 8.08px;
+      }
+    </style>
+    <linearGradient id="beis4-_무제_그라디언트_8" data-name="무제 그라디언트 8" x1="0" y1="814.42" x2="595.28" y2="814.42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1339ae"/>
+      <stop offset="1" stop-color="#1166e8"/>
+    </linearGradient>
+    <clipPath id="beis4-clippath">
+      <rect id="beis4-rect1-2" data-name="rect1" class="beis4-cls-20" x="0" y="-892.1" width="595.28" height="842.31"/>
+    </clipPath>
+  </defs>
+  <g>
+    <rect id="beis4-rect1" class="beis4-cls-43" x="0" y="-.21" width="595.28" height="842.31"/>
+    <text class="beis4-cls-29" transform="translate(41.77 146.17) scale(.95 1)"><tspan x="0" y="0">지원 대상</tspan></text>
+    <text class="beis4-cls-2" transform="translate(131.07 144.17) scale(.95 1)"><tspan x="0" y="0">부산 소재 중소·중견기업 (공고일 기준 사업자등록증상 </tspan><tspan x="0" y="14">본사·지사·연구소 등 소재지 확인)</tspan></text>
+    <g>
+      <rect class="beis4-cls-45" x="40.67" y="326.26" width="512.65" height="1.18"/>
+      <circle class="beis4-cls-6" cx="83.09" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-46" cx="83.09" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(76.82 330.38) scale(.95 1)"><tspan x="0" y="0">01</tspan></text>
+      <path class="beis4-cls-27" d="M123.75,323.9l2.95,2.95-2.95,2.94"/>
+      <text class="beis4-cls-12" transform="translate(56.27 359.26) scale(.95 1)"><tspan x="0" y="0">장비사용 신청</tspan></text>
+      <text class="beis4-cls-1" transform="translate(51.64 372.22) scale(.95 1)"><tspan x="0" y="0">BEIS · 장비담당자</tspan></text>
+      <text class="beis4-cls-1" transform="translate(66.21 384.18) scale(.95 1)"><tspan x="0" y="0">사전 협의</tspan></text>
+      <circle class="beis4-cls-6" cx="168.53" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-46" cx="168.53" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(162.26 330.38) scale(.95 1)"><tspan x="0" y="0">02</tspan></text>
+      <path class="beis4-cls-27" d="M209.19,323.9l2.95,2.95-2.95,2.94"/>
+      <text class="beis4-cls-12" transform="translate(152.29 359.26) scale(.95 1)"><tspan x="0" y="0">지원대상</tspan></text>
+      <text class="beis4-cls-12" transform="translate(151.03 372.22) scale(.95 1)"><tspan x="0" y="0">선정·통보</tspan></text>
+      <circle class="beis4-cls-6" cx="253.98" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-46" cx="253.98" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(247.7 330.38) scale(.95 1)"><tspan x="0" y="0">03</tspan></text>
+      <path class="beis4-cls-27" d="M294.63,323.9l2.95,2.95-2.95,2.94"/>
+      <text class="beis4-cls-12" transform="translate(236.16 359.26) scale(.95 1)"><tspan x="0" y="0">장비 사용</tspan></text>
+      <circle class="beis4-cls-6" cx="339.42" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-46" cx="339.42" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(333.14 330.38) scale(.95 1)"><tspan x="0" y="0">04</tspan></text>
+      <path class="beis4-cls-27" d="M380.07,323.9l2.95,2.95-2.95,2.94"/>
+      <text class="beis4-cls-12" transform="translate(304.74 359.26) scale(.95 1)"><tspan x="0" y="0">세금계산서 발급 후</tspan></text>
+      <text class="beis4-cls-12" transform="translate(318.21 372.22) scale(.95 1)"><tspan x="0" y="0">사용료 납부</tspan></text>
+      <circle class="beis4-cls-6" cx="424.86" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-46" cx="424.86" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(418.58 330.38) scale(.95 1)"><tspan x="0" y="0">05</tspan></text>
+      <path class="beis4-cls-27" d="M465.52,323.9l2.94,2.95-2.94,2.94"/>
+      <text class="beis4-cls-12" transform="translate(404.18 359.26) scale(.95 1)"><tspan x="0" y="0">지원금 신청</tspan></text>
+      <text class="beis4-cls-2" transform="translate(412.94 372.22) scale(.95 1)"><tspan x="0" y="0">(BEIS)</tspan></text>
+      <circle class="beis4-cls-6" cx="510.3" cy="326.85" r="14.73"/>
+      <circle class="beis4-cls-47" cx="510.3" cy="326.85" r="11.79"/>
+      <text class="beis4-cls-10" transform="translate(504.02 330.38) scale(.95 1)"><tspan x="0" y="0">06</tspan></text>
+      <text class="beis4-cls-12" transform="translate(489.05 359.26) scale(.95 1)"><tspan x="0" y="0">사용료 환급</tspan></text>
+    </g>
+    <g>
+      <path id="beis4-path5" class="beis4-cls-37" d="M0-3.17h595.28v50.12H0V-3.17Z"/>
+      <text class="beis4-cls-8" transform="translate(37.66 35.64) scale(.98 1)"><tspan x="0" y="0">BEIS</tspan></text>
+      <text class="beis4-cls-11" transform="translate(87.54 33.89) scale(.98 1)"><tspan x="0" y="0">부산연구장비정보시스템</tspan></text>
+      </g>
+    <g>
+      <text class="beis4-cls-28" transform="translate(71.9 93.84) scale(.98 1)"><tspan x="0" y="0">연구개발장비 공동활용 지원사업</tspan></text>
+      <text class="beis4-cls-32" transform="translate(39.45 93.4) scale(.93 1)"><tspan x="0" y="0">07</tspan></text>
+    </g>
+    <g>
+      <text class="beis4-cls-28" transform="translate(71.9 441.78) scale(.98 1)"><tspan x="0" y="0">추진 체계 및 연혁</tspan></text>
+      <text class="beis4-cls-32" transform="translate(39.45 441.34) scale(.93 1)"><tspan x="0" y="0">08</tspan></text>
+    </g>
+    <g>
+      <circle class="beis4-cls-21" cx="484.87" cy="183.43" r="66.67"/>
+      <circle class="beis4-cls-19" cx="484.87" cy="183.43" r="54.77"/>
+      <circle class="beis4-cls-24" cx="484.87" cy="183.43" r="54.77"/>
+      <circle class="beis4-cls-42" cx="452.73" cy="227.72" r="4.17"/>
+      <text class="beis4-cls-30" transform="translate(453.22 188.79) scale(.95 1)"><tspan x="0" y="0">60%</tspan></text>
+      <text class="beis4-cls-13" transform="translate(467.62 207.24)"><tspan x="0" y="0">사용료 지원</tspan></text>
+    </g>
+    <line class="beis4-cls-22" x1="40.59" y1="128.25" x2="105.65" y2="128.25"/>
+    <line class="beis4-cls-22" x1="131.07" y1="128.25" x2="372.36" y2="128.25"/>
+    <text class="beis4-cls-29" transform="translate(41.77 195.23) scale(.95 1)"><tspan x="0" y="0">지원 내용</tspan></text>
+    <text class="beis4-cls-2" transform="translate(131.07 193.23) scale(.95 1)"><tspan x="0" y="0">부산테크노파크 연구개발장비 사용료의 60% (부가세 제외), </tspan><tspan x="0" y="14">기업당 연 최대 600만 원 (최대 3회)</tspan></text>
+    <line class="beis4-cls-22" x1="40.59" y1="177.31" x2="105.65" y2="177.31"/>
+    <line class="beis4-cls-22" x1="40.59" y1="455.75" x2="553.31" y2="455.75"/>
+    <line class="beis4-cls-22" x1="131.07" y1="177.31" x2="372.36" y2="177.31"/>
+    <text class="beis4-cls-29" transform="translate(41.77 244.3) scale(.95 1)"><tspan x="0" y="0">신청 방법</tspan></text>
+    <text class="beis4-cls-2" transform="translate(131.07 242.3) scale(.95 1)"><tspan x="0" y="0">BEIS 「수수료지원 &gt; 지원신청」에서 기업회원(대표 아이디)으로 </tspan><tspan x="0" y="14">로그인해 온라인 신청</tspan></text>
+    <line class="beis4-cls-22" x1="40.59" y1="226.38" x2="105.65" y2="226.38"/>
+    <line class="beis4-cls-22" x1="40.59" y1="636.84" x2="105.65" y2="636.84"/>
+    <text class="beis4-cls-29" transform="translate(41.77 296.23) scale(.95 1)"><tspan x="0" y="0">지원 절차</tspan></text>
+    <line class="beis4-cls-22" x1="40.59" y1="278.32" x2="105.65" y2="278.32"/>
+    <line class="beis4-cls-22" x1="131.07" y1="226.38" x2="372.36" y2="226.38"/>
+    <rect class="beis4-cls-15" x="41.77" y="470.66" width="156.61" height="149.49"/>
+    <text class="beis4-cls-16" transform="translate(54.31 489.98) scale(.97 1)"><tspan x="0" y="0">부산광역시</tspan></text>
+    <text class="beis4-cls-2" transform="translate(207.16 489.98) scale(.95 1)"><tspan x="0" y="0">공동활용 계획 수립·시행, 전담기관 지정, 사업비 지원, 공동활용 실적 평가</tspan></text>
+    <text class="beis4-cls-16" transform="translate(54.31 518.81) scale(.97 1)"><tspan x="0" y="0">연구개발장비 운영협의회</tspan></text>
+    <text class="beis4-cls-2" transform="translate(207.16 518.81) scale(.95 1)"><tspan x="0" y="0">공동활용 계획·전담기관 지정·실적 평가 등 심의</tspan></text>
+    <text class="beis4-cls-17" transform="translate(54.31 548.41) scale(.97 1)"><tspan x="0" y="0">(재)부산테크노파크(전담기관)</tspan></text>
+    <text class="beis4-cls-2" transform="translate(207.16 548.41) scale(.95 1)"><tspan x="0" y="0">BEIS 운영, 장비 DB 현행화, 실태조사, 사용료 지원, 교육·홍보</tspan></text>
+    <text class="beis4-cls-16" transform="translate(54.31 577.87) scale(.97 1)"><tspan x="0" y="0">연구개발장비 실무자협의회</tspan></text>
+    <text class="beis4-cls-2" transform="translate(207.16 577.87) scale(.95 1)"><tspan x="0" y="0">참여기관 장비 실무자 협의체(연 3회)로 활성화 방안·시스템 개선, 공동 홍보, 장비투어</tspan></text>
+    <text class="beis4-cls-16" transform="translate(54.31 607.48) scale(.97 1)"><tspan x="0" y="0">참여기관 장비담당자</tspan></text>
+    <text class="beis4-cls-2" transform="translate(207.16 607.48) scale(.95 1)"><tspan x="0" y="0">보유 장비 정보 등록·현행화, 장비 문의·대응</tspan></text>
+    <rect class="beis4-cls-40" x="207.16" y="500.3" width="346.16" height=".6"/>
+    <rect class="beis4-cls-40" x="54.31" y="500.3" width="132.72" height=".6"/>
+    <rect class="beis4-cls-40" x="54.31" y="530.1" width="132.72" height=".6"/>
+    <rect class="beis4-cls-40" x="207.16" y="529.8" width="346.16" height=".6"/>
+    <rect class="beis4-cls-40" x="54.31" y="559.49" width="132.72" height=".6"/>
+    <rect class="beis4-cls-40" x="207.16" y="559.19" width="346.16" height=".6"/>
+    <rect class="beis4-cls-40" x="54.31" y="589.18" width="132.72" height=".6"/>
+    <rect class="beis4-cls-40" x="207.16" y="588.88" width="346.16" height=".6"/>
+    <rect class="beis4-cls-40" x="207.16" y="619.1" width="346.16" height=".6"/>
+    <rect class="beis4-cls-40" x="207.16" y="470.49" width="346.16" height=".6"/>
+    <g>
+      <rect class="beis4-cls-18" x="135.53" y="649.95" width=".6" height="103.34"/>
+      <circle class="beis4-cls-6" cx="135.83" cy="649.95" r="4.76"/>
+      <circle class="beis4-cls-46" cx="135.83" cy="649.95" r="2.98"/>
+      <text class="beis4-cls-14" transform="translate(145.06 653.52) scale(.94 1)"><tspan x="0" y="0">2019. 12.</tspan></text>
+      <text class="beis4-cls-2" transform="translate(220.35 653.52) scale(.95 1)"><tspan x="0" y="0">부산광역시 연구장비 정보시스템 구축</tspan></text>
+      <circle class="beis4-cls-6" cx="135.83" cy="675.78" r="4.76"/>
+      <circle class="beis4-cls-46" cx="135.83" cy="675.78" r="2.98"/>
+      <text class="beis4-cls-14" transform="translate(145.06 679.35) scale(.94 1)"><tspan x="0" y="0">2020. 2.</tspan></text>
+      <text class="beis4-cls-2" transform="translate(220.35 679.35) scale(.95 1)"><tspan x="0" y="0">「부산광역시 연구개발장비 공동활용에 관한 조례」 제정, 같은 해 11월 전담기관 지정</tspan></text>
+      <circle class="beis4-cls-6" cx="135.83" cy="701.62" r="4.76"/>
+      <circle class="beis4-cls-46" cx="135.83" cy="701.62" r="2.98"/>
+      <text class="beis4-cls-14" transform="translate(145.06 705.19) scale(.94 1)"><tspan x="0" y="0">2020.–2021.</tspan></text>
+      <text class="beis4-cls-2" transform="translate(220.35 705.19) scale(.95 1)"><tspan x="0" y="0">시스템 고도화·개편(장비 예약 절차, 전문가 상담 서비스 구축)</tspan></text>
+      <circle class="beis4-cls-6" cx="135.83" cy="727.45" r="4.76"/>
+      <circle class="beis4-cls-46" cx="135.83" cy="727.45" r="2.98"/>
+      <text class="beis4-cls-14" transform="translate(145.06 731.02) scale(.94 1)"><tspan x="0" y="0">2025. 6.–12.</tspan></text>
+      <text class="beis4-cls-2" transform="translate(220.35 731.02) scale(.95 1)"><tspan x="0" y="0">홈페이지 전면 개편(반응형 웹, 장비 예약·회원 관리·통계·방문자 분석)</tspan></text>
+      <circle class="beis4-cls-6" cx="135.83" cy="753.29" r="4.76"/>
+      <circle class="beis4-cls-46" cx="135.83" cy="753.29" r="2.98"/>
+      <text class="beis4-cls-14" transform="translate(145.06 756.86) scale(.94 1)"><tspan x="0" y="0">2026.</tspan></text>
+      <text class="beis4-cls-2" transform="translate(220.35 756.86) scale(.95 1)"><tspan x="0" y="0">수수료 지원 온라인 접수 운영, 수수료지원·시험성적서 시스템 고도화</tspan></text>
+    </g>
+    <g>
+      <rect class="beis4-cls-34" x="0" y="786.44" width="595.28" height="55.96"/>
+      <text class="beis4-cls-5" transform="translate(38.69 818.59)"><tspan class="beis4-cls-41" x="0" y="0">필요한 장비</tspan><tspan class="beis4-cls-33" x="47.04" y="0">,</tspan><tspan class="beis4-cls-41" x="49.48" y="0" xml:space="preserve"> 부산에서 찾다</tspan></text>
+      <text class="beis4-cls-7" transform="translate(243.47 817.99)"><tspan x="0" y="0">ww</tspan><tspan class="beis4-cls-39" x="15.61" y="0">w</tspan><tspan x="22.73" y="0">.beis.o</tspan><tspan class="beis4-cls-44" x="52.59" y="0">r</tspan><tspan class="beis4-cls-35" x="55.73" y="0">.kr</tspan></text>
+      <text class="beis4-cls-3" transform="translate(384.38 817.99)"><tspan class="beis4-cls-48" x="0" y="0">문의 (재)부산테크노파크 기업지원단 051</tspan><tspan class="beis4-cls-38" x="131.35" y="0">-</tspan><tspan class="beis4-cls-48" x="134.81" y="0">320</tspan><tspan class="beis4-cls-38" x="149.76" y="0">-</tspan><tspan class="beis4-cls-36" x="153.23" y="0">35</tspan><tspan class="beis4-cls-31" x="163.25" y="0">7</tspan><tspan class="beis4-cls-36" x="167.67" y="0">6</tspan></text>
+    </g>
+    <text class="beis4-cls-29" transform="translate(41.77 654.71) scale(.95 1)"><tspan x="0" y="0">주요 연혁</tspan></text>
+  </g>
+  <g class="beis4-cls-49">
+    <g>
+      <circle id="beis4-circle1" class="beis4-cls-23" cx="109.03" cy="-119.41" r="151.24"/>
+      <circle id="beis4-circle2" class="beis4-cls-25" cx="109.03" cy="-119.41" r="194.45"/>
+      <circle id="beis4-circle3" class="beis4-cls-26" cx="109.03" cy="-119.41" r="253.31"/>
+    </g>
+  </g>
+</svg>
