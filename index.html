@@ -775,7 +775,7 @@ function contactRows(c) {
 const DESIGN = {};
 async function loadDesign() {
   await Promise.all(['cover-a', 'cover-b', 'toc', 'beis-1', 'beis-2', 'beis-3', 'beis-4'].map(async n => {
-    try { const r = await fetch(`assets/design/${n}.svg`); if (r.ok) DESIGN[n] = await r.text(); } catch {}
+    try { const r = await fetch(`assets/design/${n}.svg`, {cache: 'no-cache'}); if (r.ok) DESIGN[n] = await r.text(); } catch {}
   }));
 }
 const dsvg = n => DESIGN[n] || '';
