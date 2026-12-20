@@ -387,6 +387,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--ui-line);border-
 .dz .t.r{transform-origin:100% 0;text-align:right}
 .dz .t.c{left:0;width:100%;text-align:center;transform-origin:50% 0}
 .dz .p{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.ft .fl{display:block}.ft .fh{display:flex}.ft .fh>.fm{flex:none;padding-right:.3em}.ft .fh>.fx{flex:1 1 auto;min-width:0}.ft .fl.fs{padding-left:1.1em}
 .fP{font-family:Pretendard,"Malgun Gothic",sans-serif}
 .fL{font-family:Paperlogy,Pretendard,sans-serif}
 .fN{font-family:NanumSquareNeo,Pretendard,sans-serif}
@@ -793,7 +794,43 @@ function T(x, y, fs, o = {}) {
   return s;
 }
 // 넘칠 때 문장 단위로 줄여 보여 줄 글 (원문은 data-src에 두고 편집기 내용은 그대로)
-const ft = t => `<span class="ft" data-src="${esc(t)}">${esc(t)}</span>`;
+// 글 줄맞춤: 글머리(-, •, ㅇ, ▪ 등)를 •로 통일, 한 줄에 이어 쓴 " • 항목"은 줄을 나눔, 빈 줄 정리 → 둘째 줄부터 내어쓰기
+const MK_RE = /^\s*([-–](?=\s)|[•·∙ㅇ○●▪■□◦▶►➢✓]|\d{1,2}[.)](?=\s)|[①-⑳])\s*/;
+function ftTidy(t) {
+  let lines = String(t || '').replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '').replace(/(\S)[ \t]+,/g, '$1,'));
+  // 쉼표·마침표로 시작하는 줄은 앞 줄에 이어 붙임 (", 니켈계 …" 처럼 줄이 잘못 나뉜 경우)
+  lines = lines.reduce((a, l) => { if (a.length && /^\s*[,.)]/.test(l)) a[a.length - 1] += l.trim(); else a.push(l); return a; }, []);
+  // 글머리 없이 " · 항목 · 항목" 또는 "연구 : … - 산업 : …" 처럼 이어 쓴 줄은 항목으로 나눔
+  lines = lines.flatMap(l => {
+    if (!MK_RE.test(l) && (l.match(/\s·\s/g) || []).length >= 2) return l.split(/[,\s]*\s·\s/).map(x => '• ' + x.trim());
+    if (!MK_RE.test(l) && /\s-\s+\S{1,10}\s?:/.test(l)) return l.split(/\s+-\s+(?=\S{1,10}\s?:)/).map(x => '• ' + x.trim());
+    return [l];
+  });
+  const out = [];
+  for (let l of lines) {
+    const m = l.match(/^\s*([-–•·ㅇ])\s+/) || (/^\s*[*※]/.test(l) && / - /.test(l) ? [l.match(/^\s*/)[0], '-'] : null);
+    // 한 줄 안에 같은 글머리로 여러 항목을 이어 쓴 경우 나눔 ("• A • B", "- A, - B")
+    if (m && l.slice(m[0].length).includes(' ' + m[1] + ' ')) {
+      const esc_ = m[1].replace(/[-–]/, '\\$&');
+      l.split(new RegExp('\\s+' + esc_ + '\\s+')).forEach((x, i) => { x = x.replace(/^\s*/, '').replace(/[,，]\s*$/, ''); if (x) out.push(!i ? x : m[1] + ' ' + x); });
+    } else out.push(l);
+  }
+  // 빈 줄 없앰 (상자 높이가 정해져 있어 문단 사이 빈 줄은 자리만 차지)
+  return out.filter(l => l.trim()).join('\n');
+}
+function ftHtml(t) {
+  const lines = String(t).split('\n');
+  if (lines.length === 1) return esc(t.replace(MK_RE, ''));   // 한 항목만 남으면 글머리 없이
+  if (!lines.some(l => MK_RE.test(l))) return esc(t);
+  return lines.map((l, i) => {
+    if (/^\s*[*※]/.test(l) && i && MK_RE.test(lines[i - 1])) return `<span class="fl fs">${esc(l.trim())}</span>`;
+    const m = l.match(MK_RE);
+    if (!m) return `<span class="fl">${esc(l.trim())}</span>`;
+    const mk = /^\d|^[①-⑳]/.test(m[1]) ? m[1] : '•';
+    return `<span class="fl fh"><span class="fm">${esc(mk)}</span><span class="fx">${esc(l.slice(m[0].length))}</span></span>`;
+  }).join('');
+}
+const ft = t => { const n = ftTidy(t); return `<span class="ft" data-src="${esc(n)}">${ftHtml(n)}</span>`; };
 const chipList = s => String(s || '').split(/\s*[,\/;]\s*|\n+/).map(x => x.trim()).filter(Boolean);
 const tx = (cls, style, html) => `<div class="t ${cls}" style="${style}">${html}</div>`;
 const hline = (x1, x2, y, w = 1, c = '#1c9aff') => `<div class="ln" style="left:${x1}pt;width:${(x2 - x1).toFixed(2)}pt;top:${(y - w / 2).toFixed(2)}pt;border-top:${w}pt solid ${c}"></div>`;
@@ -922,7 +959,7 @@ function pEquip(c, e, i, pn) {
   if (!e) return `<div class="page dz">${dHead(pn, '#9c9c9c')}<div class="t fP c" style="top:400pt;color:#a2a8b2">대표 장비 ${i + 1}을(를) 추가하세요</div></div>`;
   const meta = [['제작사', e.maker], ['모델명', e.model], ['도입연도', e.year], ['설치장소', e.location], ['이용방법', e.method], ['표준분류', e.category]].filter(x => x[1]);
   const web = (c.website || '').replace(/^https?:\/\//, '');
-  const cat = [e.usage, lines(e.fields)[0]].filter(Boolean).join(' / ');
+  const cat = [e.usage, (ftTidy(e.fields).split('\n')[0] || '').replace(MK_RE, '').replace(/^[*※]\s*/, '')].filter(Boolean).join(' / ');
   const nfs = (e.name || '').length > 22 ? 20 : (e.name || '').length > 16 ? 23 : 27.17;
   const B = (d, html) => ({d, fs: 9.5, lh: 14, sc: .95, c: '#50565f', ls: '-.01em', html});
   const Hh = (d, t) => ({d, fs: 10.5, lh: 13, sc: .95, wt: 700, c: '#1f2530', ls: '-.01em', html: t});
@@ -990,7 +1027,7 @@ const unitsOf = t => {                // 줄 → 문장 단위로 나눔 (줄바
 };
 const joinUnits = (us) => us.map((u, i) => (i && u.nl ? '\n' : i ? ' ' : '') + u.t.trim()).join('');
 function ftInit(pg) {
-  pg.querySelectorAll('.ft').forEach(el => { el.textContent = el.dataset.src; el._u = unitsOf(el.dataset.src); el._n = el._u.length; el._cut = 0; el.classList.remove('cut'); });
+  pg.querySelectorAll('.ft').forEach(el => { el._t = el.dataset.src; el.innerHTML = ftHtml(el._t); el._u = unitsOf(el.dataset.src); el._n = el._u.length; el._cut = 0; el.classList.remove('cut'); });
   pg.querySelectorAll('.svc,.chip').forEach(el => { el.style.display = ''; });
 }
 // 한 번 줄이기: 넘치는 상자 안에서 가장 많이 차지하는 글을 한 문장(또는 한 항목) 줄임
@@ -1000,7 +1037,7 @@ function ftShrink(box, pt) {
   // 문장이 둘 이상 남은 글 중 가장 높은 것
   let best = null;
   for (const el of cand) if (el._n > 1 && (!best || hOf(el) > hOf(best))) best = el;
-  if (best) { best._n--; best.textContent = joinUnits(best._u.slice(0, best._n)); best.classList.add('cut'); return true; }
+  if (best) { best._n--; best._t = joinUnits(best._u.slice(0, best._n)); best.innerHTML = ftHtml(best._t); best.classList.add('cut'); return true; }
   // 서비스 목록·특화분야 칩: 마지막 항목을 뺌 (서비스는 2개, 칩은 2개까지 남김)
   for (const sel of ['.svc', '.chip']) {
     const vis = [...box.querySelectorAll(sel)].filter(x => x.style.display !== 'none');
@@ -1008,8 +1045,8 @@ function ftShrink(box, pt) {
   }
   // 한 문장만 남았는데도 길면: 쉼표·가운뎃점 같은 끊을 곳에서 줄이고 "…"
   for (const el of cand.sort((a, b) => hOf(b) - hOf(a))) {
-    const t = el.textContent, cut = Math.max(t.lastIndexOf(', ', t.length - 2), t.lastIndexOf(' ', t.length - 2));
-    if (t.length > 12 && cut > 6) { el.textContent = t.slice(0, cut).replace(/[,·\s]+$/, '') + '…'; el.classList.add('cut'); return true; }
+    const t = el._t, cut = Math.max(t.lastIndexOf(', ', t.length - 2), t.lastIndexOf(' ', t.length - 2));
+    if (t.length > 12 && cut > 6) { el._t = t.slice(0, cut).replace(/[,·\s]+$/, '') + '…'; el.innerHTML = ftHtml(el._t); el.classList.add('cut'); return true; }
   }
   return false;
 }
