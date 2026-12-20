@@ -1120,9 +1120,10 @@ $('#import').addEventListener('change', async e => {
     if (!Array.isArray(d.companies)) throw new Error('companies 목록이 없습니다');
     if (!confirm('현재 내용을 불러온 파일로 바꿀까요?')) return;
     d.companies.forEach(fixCompany);
-    state = {catalog: {...SAMPLE.catalog, ...d.catalog}, theme: {...SAMPLE.theme, ...d.theme}, companies: d.companies, ui: {...DEFAULT_UI}};
+    state = {catalog: {...SAMPLE.catalog, ...d.catalog}, theme: {...SAMPLE.theme, ...d.theme}, companies: d.companies, ui: {...DEFAULT_UI, view: d.companies.length > 1 ? 'all' : 'current'}};
     renderEditor(); syncBar(); saveSoon(); renderPreview();
-  } catch (err) { alert('불러오기 실패: ' + err.message); }
+    $('#status').textContent = `불러옴: 기관 ${d.companies.length}곳`;
+  } catch (err) { alert('불러오기 실패: ' + (err.name === 'NotReadableError' ? '파일을 읽지 못했습니다. 구글 드라이브 파일이면 내 PC에 내려받은(오프라인 사용) 뒤 다시 골라 주세요.' : err.message)); }
   e.target.value = '';
 });
 
