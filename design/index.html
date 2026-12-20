@@ -35,6 +35,9 @@ button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #16326e;bac
 button.w{background:#fff;color:#16326e}
 button.g{background:#fff;color:#666;border-color:#ccc}
 button:disabled{opacity:.4;cursor:default}
+.qk{display:grid;gap:6px;padding:10px;border:1px solid #cfe0f7;background:#f3f8ff;border-radius:10px}
+.qk .row>*{flex:1 1 auto;text-align:center}
+.qk a.lk{font-size:13px;padding:6px 10px;border:1px solid #16326e;background:#fff;color:#16326e;border-radius:6px;text-decoration:none}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .sets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sets button{text-align:left;font-size:12px;padding:7px 8px;line-height:1.3}
@@ -74,6 +77,18 @@ dialog textarea{min-height:260px;font:12px/1.5 Consolas,monospace}
 </header>
 <main>
 <section class="panel" id="left">
+  <h2><b>0</b>AI로 바로 만들기 <span class="hint">(브랜드 팩)</span></h2>
+  <div class="qk">
+    <select id="qKind"><option>카드뉴스 5장</option><option>카드뉴스 4장</option><option>카드뉴스 6장</option><option>이벤트 카드뉴스 3장</option><option>웹배너 1430×180</option><option>X배너</option><option>리플렛 기획</option><option>숏폼 30초 기획 + 장면 키프레임</option><option>테리 단독 그림</option></select>
+    <select id="qStyle"><option value="A">스타일 A · 베이지 손그림 정보형</option><option value="B">스타일 B · 블루 3D 테리 (이벤트)</option><option value="C">스타일 C · 단계형</option><option value="D">스타일 D · 라이트블루 배너</option><option value="">스타일은 알아서</option></select>
+    <select id="qTerry"><option value="">테리 없이</option><option value="알아서">테리 — 장면에 맞는 포즈로</option><option value="1">테리 1 전화·노트북 (상담)</option><option value="2">테리 2 편지·승인 (접수 완료)</option><option value="3">테리 3 현미경 (장비 사용)</option><option value="4">테리 4 카드·영수증 (정산)</option><option value="5">테리 5 서류 폴더 (신청서)</option><option value="6">테리 6 동전·환호 (환급)</option><option value="7">테리 7 보안경·비커 (실험)</option><option value="8">테리 8 손 흔들기·태블릿 (인사·가입)</option><option value="전신">테리 전신 고민 (표지)</option></select>
+    <textarea id="qTopic" rows="3" placeholder="주제와 추가 요청 (예: 장비사용료 지원 대상 안내, 마지막 장에 QR 자리)"></textarea>
+    <label class="hint"><input type="checkbox" id="qFull"> 브랜드 팩을 설정하지 않은 대화창에서 쓰기 (지침·사실 자료를 요청문에 함께 넣음)</label>
+    <div class="row"><button id="qGpt">ChatGPT에서 열기</button><button id="qClaude">Claude에서 열기</button><button class="w" id="qCopy">요청문 복사 (Gemini 등)</button></div>
+    <div class="row"><a class="lk" href="brandpack/BEIS_브랜드팩_글.zip" download>브랜드 팩 내려받기</a><button class="w" id="qInst">AI 지침 복사</button><a class="lk" href="brandpack/00_설정방법.md" target="_blank">설정 방법</a></div>
+    <p class="hint">처음 한 번: 「설정 방법」대로 ChatGPT(나만의 GPT)·Gemini(Gem)·Claude(프로젝트/스킬)에 브랜드 팩을 올려 두면, 그다음부터는 위에서 고르고 누르기만 하면 됩니다. 테리·스타일 참고 이미지가 든 전체 팩은 담당자가 드라이브로 팀에만 공유하는 <b>BEIS_브랜드팩.zip</b>에 있습니다(외부 공유 금지).</p>
+  </div>
+
   <h2><b>1</b>만들 것 고르기</h2>
   <div class="sets" id="sets"></div>
   <p class="hint">세트를 고르면 콘텐츠팀 시안(2026-12-18 컨펌요청)과 같은 구성으로 쪽이 만들어집니다. 지금 작업은 바뀝니다.</p>
@@ -1047,6 +1062,33 @@ $('#openJson').onchange = async e => { const f = e.target.files[0]; if (!f) retu
   renderFacts(); renderAll();
   document.fonts.ready.then(() => renderPages());
 })();
+
+// ---- 0. AI로 바로 만들기 (브랜드 팩) ----
+const BP_CACHE = {};
+async function bpText(f) { if (!BP_CACHE[f]) BP_CACHE[f] = await (await fetch('brandpack/' + f, {cache: 'no-cache'})).text(); return BP_CACHE[f]; }
+const TERRY_POSE = {'1': '전화·노트북', '2': '편지·승인', '3': '현미경', '4': '카드·영수증', '5': '서류 폴더', '6': '동전·환호', '7': '보안경·비커', '8': '손 흔들기·태블릿', '전신': '전신 고민(현미경·시험관·물음표)'};
+async function quickPrompt(full) {
+  const kind = $('#qKind').value, st = $('#qStyle').value, te = $('#qTerry').value, topic = $('#qTopic').value.trim();
+  let q = `BEIS 홍보물을 만들어 줘.\n- 종류: ${kind}\n- 주제: ${topic || '(종류에 맞는 기본 주제로 제안해 줘)'}\n`;
+  if (st) q += `- 스타일: ${$('#qStyle').selectedOptions[0].text}\n`;
+  if (te) q += te === '알아서' ? `- 테리: 등장 (장면에 맞는 포즈)\n` : `- 테리: ${te}번 포즈 「${TERRY_POSE[te]}」\n`;
+  q += `순서: 기획표 먼저 보여 주고 → 장마다 이미지 생성 → 검수 체크리스트로 점검.`;
+  if (!full) return q;
+  const [inst, facts, terry] = await Promise.all([bpText('지침_붙여넣기.txt'), bpText('지식/02_사실자료.md'), bpText('지식/03_테리캐릭터.md')]);
+  let f = `${inst}\n\n===== 02_사실자료 =====\n${facts}\n`;
+  if (te) f += `\n===== 03_테리캐릭터 =====\n${terry}\n(테리 설정표·포즈 이미지가 있으면 이 대화에 첨부합니다.)\n`;
+  return f + `\n===== 요청 =====\n${q}`;
+}
+async function quickOpen(base) {
+  const full = $('#qFull').checked, q = await quickPrompt(full);
+  await navigator.clipboard.writeText(q).catch(() => {});
+  if (full || q.length > 1500) { window.open(base.replace(/\?q=$/, ''), '_blank'); toast('요청문을 복사했습니다 → 열린 대화창에 Ctrl+V'); }
+  else { window.open(base + encodeURIComponent(q), '_blank'); toast('대화창에 요청문을 채워 열었습니다 (클립보드에도 복사됨)'); }
+}
+$('#qGpt').onclick = () => quickOpen('https://chatgpt.com/?q=');
+$('#qClaude').onclick = () => quickOpen('https://claude.ai/new?q=');
+$('#qCopy').onclick = async () => { await navigator.clipboard.writeText(await quickPrompt($('#qFull').checked)); toast('요청문을 복사했습니다 → Gemini(Gem) 등에 붙여 넣으세요'); };
+$('#qInst').onclick = async () => { await navigator.clipboard.writeText(await bpText('지침_붙여넣기.txt')); toast('AI 지침을 복사했습니다 → GPT·Gem·Claude 프로젝트의 지침 칸에 붙여 넣으세요'); };
 </script>
 </body>
 </html>

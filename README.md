@@ -143,3 +143,10 @@ https://bomgil777-bit.github.io/beis-catalog/design/ — 콘텐츠팀 시안(202
 - **내보내기**: PPTX(글상자 → 파워포인트에서 글 수정), SVG(글자는 `<text>`), PNG·JPG(2배), PDF(고화질 이미지) · PDF(인쇄창, 글자 살림). 글꼴 Pretendard·Paperlogy가 PC에 있어야 PPTX·SVG가 같게 보인다.
 - 넘친 글은 자르지 않고 쪽 위에 「넘침」으로 알린다. 작업은 브라우저 IndexedDB(`beis-design`)에 자동 보관, 작업 파일(.json)로 저장·열기.
 - 부산테크노파크 로고: `design/assets/btp-logo*.svg` (콘텐츠팀 CI .ai에서 변환).
+
+### 브랜드 팩 (`design/brandpack/`)
+
+ChatGPT(나만의 GPT)·Gemini(Gem)·Claude(프로젝트/스킬)에 한 번 올려 두고 「기획 → 이미지 → 검수 → 수정」을 콘텐츠팀 톤앤매너로 돌리는 지침 묶음. 설정 방법은 `design/brandpack/00_설정방법.md`.
+- 글 파일(지침·브랜드 가이드·사실 자료·테리·레시피·검수·요청 예시)은 저장소에 있고, 생성기 「0 AI로 바로 만들기」에서 내려받기·요청문 만들기.
+- 참고 이미지(스타일 시안·테리 설정표·포즈)는 **공개 저장소에 올리지 않는다**(.gitignore). `python scripts/make_brandpack.py` → `03_산출물/BEIS_브랜드팩.zip`(전체 팩 + Claude 스킬 zip)을 만들어 팀에만 드라이브로 공유.
+- 공고가 바뀌면 `지식/02_사실자료.md`만 고치고 다시 묶어 각 AI에 교체 업로드.

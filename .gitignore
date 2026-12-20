@@ -3,3 +3,6 @@ catalog-data.json
 catalog-data.json.tmp
 *.pdf
 desktop.ini
+
+# 브랜드 팩 참고 이미지(테리·컨펌 전 시안)는 공개 저장소에 올리지 않음
+design/brandpack/참고이미지/
