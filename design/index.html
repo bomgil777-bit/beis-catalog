@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEIS 홍보물 생성기</title>
+<link rel="icon" href="data:,">
+<!-- © ㈜써머트리. 부산테크노파크 내부 업무용 이용허락. 써머트리의 서면 동의 없이 제3자 제공·배포 금지. -->
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+@font-face{font-family:Paperlogy;font-weight:500;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:700;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:800;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2) format('woff2')}
+@font-face{font-family:Paperlogy;font-weight:900;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Pretendard,"Malgun Gothic",sans-serif;color:#1f2530;background:#eef1f5}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#16326e;color:#fff}
+header h1{font-size:17px;margin:0;font-weight:800}
+header small{opacity:.75}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav a{color:#fff;font-size:13px;opacity:.85}
+main{display:grid;grid-template-columns:330px 1fr 380px;gap:12px;padding:12px;min-height:calc(100vh - 48px)}
+.panel{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:auto;max-height:calc(100vh - 72px)}
+.panel h2{font-size:14px;margin:14px 0 6px;color:#16326e;display:flex;align-items:center;gap:6px}
+.panel h2:first-child{margin-top:0}
+.panel h2 b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#16326e;color:#fff;font-size:12px}
+label{display:block;font-size:12px;color:#50565f;margin:6px 0 2px}
+input[type=text],textarea,select{width:100%;padding:6px 8px;border:1px solid #cfd6df;border-radius:6px;font:inherit;font-size:13px}
+textarea{min-height:52px;resize:vertical}
+button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #16326e;background:#16326e;color:#fff;border-radius:6px;cursor:pointer}
+button.w{background:#fff;color:#16326e}
+button.g{background:#fff;color:#666;border-color:#ccc}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sets button{text-align:left;font-size:12px;padding:7px 8px;line-height:1.3}
+.sets button.on{background:#2c7be5;border-color:#2c7be5}
+.hint{font-size:12px;color:#6b7280;margin:4px 0}
+.warn{font-size:12px;color:#b42318;background:#fff1f0;border-radius:6px;padding:6px 8px;margin:6px 0}
+.ok{font-size:12px;color:#05603a;background:#ecfdf3;border-radius:6px;padding:6px 8px;margin:6px 0}
+#stage{overflow:auto;max-height:calc(100vh - 72px);padding:4px}
+#pages{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.pg{position:relative;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:pointer;outline:3px solid transparent}
+.pg.sel{outline-color:#2c7be5}
+.pg .no{position:absolute;left:6px;top:-2px;transform:translateY(-100%);font-size:11px;color:#6b7280}
+.pg .over{position:absolute;right:6px;top:-2px;transform:translateY(-100%);font-size:11px;color:#b42318;font-weight:700}
+.pg svg{display:block}
+.grp{border:1px solid #e3e7ec;border-radius:8px;padding:6px 8px;margin:6px 0;background:#fafbfc}
+.grp .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#16326e}
+.slot{display:flex;gap:8px;align-items:center;border:1px dashed #b8c2cf;border-radius:8px;padding:6px;margin:6px 0;background:#fbfcfe}
+.slot .th{width:54px;height:54px;border-radius:6px;background:#eef2f7 center/contain no-repeat;flex:none}
+.slot .bt{display:flex;gap:4px;flex-wrap:wrap}
+.slot .bt button{font-size:11px;padding:3px 6px}
+.ai{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.ai a{display:block;text-align:center;font-size:12px;padding:6px;border-radius:6px;background:#f2f6fb;color:#16326e;text-decoration:none;border:1px solid #d6e2f0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16326e;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+dialog{border:none;border-radius:12px;padding:16px;width:min(760px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog textarea{min-height:260px;font:12px/1.5 Consolas,monospace}
+.eqlist{max-height:200px;overflow:auto;border:1px solid #e3e7ec;border-radius:6px;margin-top:4px}
+.eqlist div{padding:4px 8px;font-size:12px;cursor:pointer;border-bottom:1px solid #f0f2f5}
+.eqlist div:hover{background:#eef5ff}
+.zoom{display:flex;gap:6px;align-items:center;font-size:12px;margin-bottom:8px;color:#50565f}
+</style>
+</head>
+<body>
+<header>
+  <h1>BEIS 홍보물 생성기</h1><small>데이터 → 콘텐츠팀 스타일 시안 → AI로 그림·문구 보강 → SVG · PPTX · PDF · PNG · JPG</small>
+  <nav><a href="../">카탈로그 편집기</a><a href="../webzine/">웹진 편집기</a></nav>
+</header>
+<main>
+<section class="panel" id="left">
+  <h2><b>1</b>만들 것 고르기</h2>
+  <div class="sets" id="sets"></div>
+  <p class="hint">세트를 고르면 콘텐츠팀 시안(2026-12-18 컨펌요청)과 같은 구성으로 쪽이 만들어집니다. 지금 작업은 바뀝니다.</p>
+
+  <h2><b>2</b>공통 사실 자료</h2>
+  <p class="hint">모든 쪽이 이 값을 씁니다. 시안에서 확인된 값이 기본으로 들어 있고, 바꾸면 모든 쪽에 반영됩니다. <b>여기 없는 사실은 AI가 지어내지 않게</b> 요청문에 함께 들어갑니다.</p>
+  <div id="facts"></div>
+
+  <h2><b>3</b>BEIS 데이터 불러오기</h2>
+  <div class="row"><button class="w" id="loadEq">BEIS 장비 목록 불러오기</button><span class="hint" id="eqInfo"></span></div>
+  <div id="eqBox" style="display:none">
+    <label>장비 찾기 (장비명·기관명) → 고른 장비로 「장비 소개」 쪽 추가</label>
+    <input type="text" id="eqQ" placeholder="예: 주사전자현미경, 부경대학교">
+    <div class="eqlist" id="eqList"></div>
+    <div class="row" style="margin-top:6px"><button class="w" id="addStats">「숫자로 보는 BEIS」 쪽 추가</button></div>
+  </div>
+  <label style="margin-top:10px">카탈로그 편집기 작업 파일(.json) → 기관 소개 카드뉴스</label>
+  <input type="file" id="catFile" accept=".json">
+  <select id="catOrg" style="display:none;margin-top:4px"></select>
+
+  <h2><b>4</b>내보내기</h2>
+  <div class="row">
+    <select id="exWhich" style="width:auto"><option value="all">모든 쪽</option><option value="sel">고른 쪽만</option></select>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="exPptx">PPTX (글자 편집)</button>
+    <button class="w" id="exSvg">SVG (일러스트·피그마)</button>
+    <button class="w" id="exPng">PNG</button>
+    <button class="w" id="exJpg">JPG</button>
+    <button class="w" id="exPdf">PDF (고화질)</button>
+    <button class="w" id="exPrint">PDF (글자 살림·인쇄창)</button>
+  </div>
+  <p class="hint">PPTX·SVG는 글자가 글자로 남아 파워포인트·일러스트레이터·피그마에서 고칠 수 있습니다. 글꼴(Pretendard, Paperlogy)이 PC에 깔려 있어야 똑같이 보입니다.</p>
+  <h2><b>5</b>작업 보관</h2>
+  <div class="row"><button class="w" id="saveJson">작업 파일 저장(.json)</button><label class="hint" style="margin:0"><input type="file" id="openJson" accept=".json" style="width:160px"></label></div>
+  <p class="hint">작업은 이 브라우저에 자동 보관됩니다(그림 포함).</p>
+</section>
+
+<section id="stage">
+  <div class="zoom">미리보기 크기 <input type="range" id="zoom" min="0.2" max="0.8" step="0.05" value="0.36"> <span id="overSum"></span></div>
+  <div id="pages"></div>
+</section>
+
+<section class="panel" id="right">
+  <h2>고른 쪽 편집 <span class="hint" id="selInfo" style="margin-left:auto"></span></h2>
+  <div class="row"><button class="g" id="pgUp">◀ 앞으로</button><button class="g" id="pgDown">뒤로 ▶</button><button class="g" id="pgDup">복제</button><button class="g" id="pgDel">삭제</button>
+    <select id="pgAdd" style="width:auto"><option value="">+ 쪽 추가</option></select></div>
+  <div id="form"></div>
+  <h2>AI로 보강하기</h2>
+  <p class="hint">아래 단추로 요청문을 복사해 ChatGPT · Gemini · Claude 대화창에 붙여 넣으세요. 받은 결과는 그림 칸(붙여넣기·올리기)이나 「AI 결과 넣기」에 넣으면 됩니다.</p>
+  <div class="ai"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a></div>
+  <div class="row" style="margin-top:8px">
+    <button class="w" id="aiCopy">문구 다듬기 요청문</button>
+    <button class="w" id="aiPage">이 쪽 전체 SVG 요청문</button>
+    <button id="aiPaste">AI 결과 넣기</button>
+  </div>
+  <p class="hint">· 문구 다듬기: 공통 사실 자료 안에서만 고쳐 JSON으로 돌려받습니다.<br>· 쪽 전체 SVG: 지금 시안을 기준으로 Claude 등이 더 다듬은 SVG를 받습니다(글자는 &lt;text&gt;로 유지). 받은 SVG 쪽은 PPTX에서 그림 한 장으로 들어갑니다.</p>
+</section>
+</main>
+<dialog id="dlg"><h3 id="dlgT" style="margin:0 0 8px"></h3><p class="hint" id="dlgH"></p><textarea id="dlgX"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="g" id="dlgC">닫기</button><button id="dlgOk">넣기</button></div></dialog>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   BEIS 홍보물 생성기
+   - 쪽 = {tpl, d(데이터), im(그림 칸 → dataURL), raw(AI가 만든 SVG)}
+   - 템플릿은 "요소 목록"(사각형·글자·그림·QR·원·선)을 만들고,
+     같은 목록을 SVG(미리보기·SVG 내보내기) · 캔버스(PNG/JPG/PDF) · PPTX 세 곳에 그린다.
+   ========================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ---------- 색·글꼴 (콘텐츠팀 시안에서 뽑음) ---------- */
+const C = {bg: '#F0E5DB', navy: '#16326E', ink: '#1F2A44', text: '#454C5C', blue: '#2C7BE5', bar: '#5692D1', sky: '#9CC8EE', skyBg: '#DDEEFF',
+  yellow: '#FFD84A', orange: '#FF7A3D', pink: '#FDE3EC', line: '#CDBFB2', band: '#1F4FC8', white: '#FFFFFF'};
+const FONT = {H: 'Paperlogy', B: 'Pretendard'};
+const FF = k => `${FONT[k]}, Pretendard, 'Malgun Gothic', sans-serif`;
+
+/* ---------- 크기 ---------- */
+const KINDS = {
+  card: {w: 1080, h: 1350, name: '카드뉴스'},
+  banner: {w: 1430, h: 180, name: '웹배너'},
+  xbanner: {w: 600, h: 1800, name: 'X배너'},
+};
+
+/* ---------- 공통 사실 자료 (시안 2026-12-18 컨펌요청에서 확인된 값) ---------- */
+const FACT_DEF = [
+  ['platform', '플랫폼 이름', '부산연구장비정보시스템(BEIS) 플랫폼'],
+  ['url', '누리집 주소', 'www.beis.or.kr'],
+  ['eqCount', '등록 장비 수', '4,825'],
+  ['rate', '지원율', '60%'], ['rateNote', '지원율 단서', '부가세 제외'],
+  ['cap', '기업당 연간 한도', '600만 원'], ['capNote', '한도 단서', '최대 지원금'],
+  ['split', '분할 신청', '최대 3회 분할 신청'], ['splitNote', '분할 신청 단서', '지원예산이 소진되면 지원이 종료될 수 있어요.'],
+  ['target', '지원 대상', '부산광역시 소재 중소·중견기업'],
+  ['contact', '문의처', '부산테크노파크 인프라지원팀'], ['tel', '문의 전화', '051-320-3576'],
+  ['event', '이벤트 문구(선택)', ''],
+];
+const defaultFacts = () => Object.fromEntries(FACT_DEF.map(([k, , v]) => [k, v]));
+
+/* ---------- 템플릿별 편집 칸 ---------- */
+// [키, 이름, 종류(text|area|list), 하위칸]
+const SCHEMA = {
+  cover: {kind: 'card', name: '카드 · 표지', f: [['kicker', '윗줄 손글씨 문구'], ['title', '큰 제목 (Enter=줄바꿈, [[파랑]] {{노랑밑줄}})', 'area'], ['label', '주황 띠 문구'], ['band', '아래 노란 큰 글자'], ['bandSub', '아래 흰 글자']], slots: [['hero', '표지 그림 (사람·일러스트)', 'hero']]},
+  info: {kind: 'card', name: '카드 · 정보 상자', f: [['tag', '꼬리표'], ['title', '제목 (Enter=줄바꿈, [[파랑]] {{노랑밑줄}})', 'area'], ['bar', '제목을 검색창 모양으로 (Y/N)'], ['sub', '설명'], ['cards', '상자', 'list', [['label', '머리글'], ['title', '제목', 'area'], ['body', '설명', 'area'], ['chips', '칩 (쉼표로 구분)']]]], slots: [['icon1', '상자 1 아이콘', 'icon'], ['icon2', '상자 2 아이콘', 'icon'], ['icon3', '상자 3 아이콘', 'icon']]},
+  stats: {kind: 'card', name: '카드 · 숫자', f: [['tag', '꼬리표'], ['title', '제목', 'area'], ['sub', '설명'], ['stats', '숫자 상자 (2~4개)', 'list', [['label', '머리글'], ['value', '숫자'], ['note', '단서']]], ['noteTitle', '아래 상자 제목'], ['noteBody', '아래 상자 설명', 'area']], slots: []},
+  steps: {kind: 'card', name: '카드 · 단계(2단계씩)', f: [['series', '윗줄 (시리즈 이름)'], ['pageNo', '쪽 번호 (예: 02 / 05)'], ['title', '제목'], ['sub', '설명'], ['panel', '판 색 (navy|blue|green)'], ['steps', '단계 (2개)', 'list', [['no', '번호'], ['title', '제목'], ['body', '설명', 'area']]], ['foot', '판 아래 주석']], slots: [['icon1', '단계 1 아이콘', 'icon'], ['icon2', '단계 2 아이콘', 'icon']]},
+  qr: {kind: 'card', name: '카드 · QR 마무리', f: [['title', '제목 (Enter=줄바꿈, [[파랑]])', 'area'], ['sub', '설명'], ['qr', 'QR 주소'], ['button', 'QR 아래 단추 글'], ['caption', '아래 작은 글']], slots: [['hero', '캐릭터·그림 (왼쪽 아래)', 'char']]},
+  equip: {kind: 'card', name: '카드 · 장비 소개', f: [['tag', '꼬리표 (기관명)'], ['title', '장비명'], ['nameEn', '영문명'], ['desc', '설명 (끝 문장부터 넘침 표시)', 'area'], ['chips', '칩 (쉼표로 구분)'], ['meta', '아래 정보 (한 줄씩: 항목: 값)', 'area']], slots: [['photo', '장비 사진', 'photo']]},
+  banner: {kind: 'banner', name: '웹배너 (1430×180)', f: [['tag', '윗줄 꼬리표'], ['title', '제목 ([[파랑]])'], ['mode', '가운데 (items|stats)'], ['items', '가운데 상자 (3개)', 'list', [['t', '굵은 글'], ['s', '작은 글']]], ['stats', '숫자 (stats일 때)', 'list', [['label', '머리글'], ['value', '숫자']]], ['qr', 'QR 주소 (비우면 없음)'], ['caption', 'QR 옆 글']], slots: [['hero', '그림 (제목 오른쪽)', 'icon']]},
+  xbanner: {kind: 'xbanner', name: 'X배너 (600×1800)', f: [['theme', '바탕 (light|dark)'], ['tag', '윗줄 꼬리표'], ['title', '제목 (Enter=줄바꿈)', 'area'], ['sub', '설명', 'area'], ['mode', '아래 (items|stats)'], ['items', '항목 (3개)', 'list', [['t', '굵은 글'], ['s', '설명']]], ['stats', '숫자 (stats일 때)', 'list', [['label', '머리글'], ['value', '숫자']]], ['note', '맨 아래 한 줄']], slots: [['hero', '가운데 그림', 'hero']]},
+};
+
+/* ---------- 세트 (시안 구성 그대로) ---------- */
+const F_ = k => `{${k}}`;   // 공통 사실 자료 자리 — 그릴 때 값으로 바뀜
+const SETS = {
+  intro: {name: '카드뉴스 ① BEIS 소개', head: 'bar', pages: [
+    {tpl: 'cover', d: {kicker: '필요한 장비, 부산에서 찾다', title: '', label: '부산연구장비정보시스템', band: 'BEIS', bandSub: '를 아시나요?'}},
+    {tpl: 'info', d: {tag: 'BEIS 소개', title: '[[BEIS]]는\n이런 곳입니다', sub: '부산 지역 연구장비 정보를 한곳에서 확인할 수 있는 시스템입니다.', cards: [{label: 'BEIS 홈페이지', title: `등록 장비 ${F_('eqCount')}건`, body: '연구장비를 쉽고 빠르게 찾아보세요.', chips: ''}]}},
+    {tpl: 'info', d: {tag: '주요 기능', title: '[[무엇]]을 할 수 있나요?', sub: '', cards: [
+      {label: '01', title: '장비 검색', body: '장비명이나 기관명으로 필요한 장비를 찾아요.', chips: ''},
+      {label: '02', title: '장비 예약', body: '부산테크노파크 장비 이용 신청을 할 수 있어요.', chips: ''},
+      {label: '03', title: '장비사용료 지원 신청', body: `사용료 ${F_('rate')} 지원 · 기업당 연간 ${F_('cap')}`, chips: ''}]}},
+    {tpl: 'qr', d: {title: '지금 [[BEIS]]에서\n시작하세요', sub: 'QR을 스캔해 필요한 연구장비를 찾아보세요.', qr: 'https://www.beis.or.kr', button: 'beis.or.kr', caption: ''}},
+  ]},
+  find: {name: '카드뉴스 ② 장비 찾기', head: 'logo', pages: [
+    {tpl: 'cover', d: {kicker: '', title: '', label: '부산연구장비정보시스템', band: '장비 찾기', bandSub: '필요한 장비, 3단계로 찾기'}},
+    {tpl: 'info', d: {tag: 'STEP 01', bar: 'Y', title: '장비 검색하기', sub: '장비명이나 보유 기관명을 입력해 검색해 보세요.', cards: [
+      {label: '이렇게 검색할 수 있어요', title: '', body: '', chips: '장비명(한글) 예) 주사전자현미경, 장비명(영문) 예) microscope, 기관명 예) 부산테크노파크'}]}},
+    {tpl: 'info', d: {tag: 'STEP 02', bar: 'Y', title: '조건으로 거르기', sub: '필터를 선택해 원하는 장비로 범위를 좁혀요.', cards: [
+      {label: '활용용도', title: '', body: '시험·분석·교육·계측·생산·기타', chips: ''},
+      {label: '표준분류', title: '', body: '광학·전자영상장비, 기계가공·시험장비 등', chips: ''},
+      {label: '지역선택', title: '', body: '원하는 구·군을 선택해 주변 장비 확인', chips: ''}]}},
+    {tpl: 'info', d: {tag: 'STEP 03', bar: 'Y', title: '상세 확인·상담', sub: '검색 결과에서 장비를 선택해 상세 정보를 확인하세요.', cards: [
+      {label: '장비 정보 확인', title: '', body: '보유 기관과 이용방법을 확인해요.', chips: ''},
+      {label: '담당자에게 문의', title: '', body: '이용 가능 여부와 일정을 문의해요.', chips: ''}]}},
+    {tpl: 'qr', d: {title: 'BEIS에서 [[장비 찾기]]', sub: 'QR을 스캔하면 지역연구 장비 목록으로 이동해요.', qr: 'https://www.beis.or.kr/equipments', button: F_('url'), caption: '연구장비 › 지역연구 장비 목록'}},
+  ]},
+  support: {name: '카드뉴스 ③ 지원 대상', head: 'bar', tag: 'orange', pages: [
+    {tpl: 'cover', d: {kicker: '', title: '', label: '부산연구장비정보시스템(BEIS) 플랫폼', band: '지원 대상', bandSub: '장비사용료 지원 대상일까?'}},
+    {tpl: 'info', d: {tag: '지원 대상', title: '{{누가}} 받을 수 있나요?', sub: '기업 규모와 사업장 소재지를 먼저 확인하세요.', cards: [
+      {label: '지원 대상 기업', title: F_('target'), body: '', chips: ''},
+      {label: '사업자등록증 소재지 확인', title: '', body: '공고일 기준, 부산에 아래 사업장 중 한 곳의 소재지가 사업자등록증에 확인되어야 해요.', chips: '본사, 지사, 연구소'}]}},
+    {tpl: 'info', d: {tag: '지원 항목', title: '{{무엇}}을 지원하나요?', sub: '부산지역 중소기업의 연구개발장비 활용 부담을 덜어드립니다!', cards: [
+      {label: '지원하는 비용', title: '부산테크노파크 연구장비\n사용에 따른 장비사용 수수료', body: '', chips: ''},
+      {label: '사용할 장비가 지원 목록에 있나요?', title: '', body: '최신 공고의 첨부 장비 목록에서 장비명과 담당자 연락처를 확인하세요.', chips: ''}]}},
+    {tpl: 'stats', d: {tag: '지원 금액', title: '{{얼마나}} 지원하나요?', sub: '지원율과 기업당 한도를 함께 확인하세요.', stats: [
+      {label: '장비 사용료의', value: F_('rate'), note: F_('rateNote')}, {label: '기업당 연간 한도', value: F_('cap'), note: F_('capNote')}], noteTitle: F_('split'), noteBody: F_('splitNote')}},
+    {tpl: 'qr', d: {title: '{{최신 공고}}를 확인하세요', sub: '신청 조건과 지원 장비는 공고문에서 확인하세요.', qr: 'https://www.beis.or.kr', button: 'BEIS › 수수료지원 › 지원신청', caption: `사업 문의 ${F_('contact')} ${F_('tel')}`}},
+  ]},
+  apply: {name: '카드뉴스 ④ 신청 6단계', head: 'logo', pages: [
+    {tpl: 'cover', d: {kicker: '장비 이용부터 지원 신청까지', title: '', label: '부산연구장비정보시스템', band: '지원 신청 안내', bandSub: '장비 이용·지원 신청 6단계'}},
+    {tpl: 'steps', d: {series: '장비 이용·지원 신청 안내', pageNo: '02 / 05', title: '장비 사용 전', sub: '담당자와 먼저 협의하고, 선정 결과를 확인하세요.', panel: 'navy', steps: [
+      {no: '01', title: '장비 사용 신청', body: '장비 담당자와 사전 협의를 마친 뒤\nBEIS에서 장비활용을 신청하세요.'}, {no: '02', title: '지원 대상 접수·선정', body: '부산테크노파크가 선착순으로 접수하고\n선정 결과를 개별 안내해요.'}], foot: '※ 우대가점 대상 기업은 우선 지원합니다.'}},
+    {tpl: 'steps', d: {series: '장비 이용·지원 신청 안내', pageNo: '03 / 05', title: '장비 사용 정산', sub: '선정 통보를 받은 뒤 장비를 이용하고 정산하세요.', panel: 'blue', steps: [
+      {no: '03', title: '연구장비 사용', body: '선정 통보일 이후\n협의한 일정에 장비를 이용하세요.'}, {no: '04', title: '장비 수수료 정산', body: '세금계산서 발급 후 장비 담당\n부서에 사용료를 납부하세요.'}], foot: ''}},
+    {tpl: 'steps', d: {series: '장비 이용·지원 신청 안내', pageNo: '04 / 05', title: '지원 신청·환급', sub: '장비 사용을 마쳤다면 지원금 신청서류를 제출하세요.', panel: 'green', steps: [
+      {no: '05', title: '수수료 지원 신청', body: '기업이 BEIS에서 지원금 신청서와\n필요한 증빙서류를 제출해요.'}, {no: '06', title: '수수료 환급', body: '부산테크노파크가 사용 실적과\n증빙서류를 검토한 뒤 사용료를 환급해요.'}], foot: ''}},
+    {tpl: 'qr', d: {title: '[[BEIS]]에서 신청하기', sub: '기업 대표 아이디로 로그인하세요.', qr: 'https://www.beis.or.kr', button: '수수료지원 › 지원신청', caption: '기업 계정이 없다면 기업회원으로 먼저 가입하세요.'}},
+  ]},
+  banners: {name: '웹배너 2종', pages: [
+    {tpl: 'banner', d: {tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '필요한 장비, [[부산에서]] 찾다', mode: 'items', items: [{t: '찾고', s: '필요한 장비를 검색해요'}, {t: '묻고', s: '장비 담당자에게 문의해요'}, {t: '쓴다', s: '예약하고 활용해요'}], stats: [], qr: 'https://www.beis.or.kr', caption: '바로가기'}},
+    {tpl: 'banner', d: {tag: '부산 소재 중소·중견기업 대상', title: '연구장비 [[사용료 지원]]', mode: 'stats', items: [], stats: [{label: '장비사용료', value: F_('rate')}, {label: '기업당 최대', value: F_('cap')}], qr: 'https://www.beis.or.kr', caption: '지원 신청'}},
+  ]},
+  xbanners: {name: 'X배너 2종', pages: [
+    {tpl: 'xbanner', d: {theme: 'light', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '필요한 장비,\n부산에서 찾다', sub: '', mode: 'items', items: [{t: '찾고', s: '필요한 장비를 검색해요'}, {t: '묻고', s: '장비 담당자에게 문의해요'}, {t: '쓴다', s: '예약하고 활용해요'}], stats: [], note: F_('url')}},
+    {tpl: 'xbanner', d: {theme: 'dark', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '연구장비\n사용료 지원', sub: `BEIS를 통해 연구장비를 이용하고,\n사용료의 최대 ${F_('rate')}를 지원받으세요!`, mode: 'stats', items: [], stats: [{label: '장비사용료', value: F_('rate')}, {label: '기업당 최대', value: F_('cap')}], note: `지원 대상: ${F_('target')}`}},
+  ]},
+  blank: {name: '빈 카드뉴스 (직접)', head: 'bar', pages: [{tpl: 'info', d: {tag: '꼬리표', title: '제목을 넣으세요', sub: '', cards: [{label: '머리글', title: '제목', body: '설명', chips: ''}]}}]},
+};
+
+/* ---------- 상태 ---------- */
+let S = {set: 'support', head: 'bar', tagColor: 'orange', facts: defaultFacts(), pages: [], sel: 0};
+function applySet(key) {
+  const st = SETS[key];
+  S.set = key; S.head = st.head || 'bar'; S.tagColor = st.tag || 'yellow';
+  S.pages = st.pages.map(p => ({tpl: p.tpl, d: clone(p.d), im: {}}));
+  S.sel = 0;
+}
+
+/* ---------- 글자 재기·줄나눔 ---------- */
+const cv = document.createElement('canvas').getContext('2d');
+function fontStr(st) { return `${st.wt || 400} ${st.s}px ${FF(st.f || 'B')}`; }
+function measure(t, st) { cv.font = fontStr(st); return cv.measureText(t).width + (st.ls || 0) * t.length; }
+const fill = s => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in S.facts ? S.facts[k] : m));
+// [[파랑]] {{노랑밑줄}} 표시를 조각으로
+function runsOf(txt) {
+  const out = [];
+  String(txt).split(/(\[\[[\s\S]*?\]\]|\{\{[\s\S]*?\}\})/).forEach(p => {
+    if (!p) return;
+    if (p.startsWith('[[')) out.push({t: p.slice(2, -2), ac: 1});
+    else if (p.startsWith('{{')) out.push({t: p.slice(2, -2), mk: 1});
+    else out.push({t: p});
+  });
+  return out;
+}
+// 줄나눔: 낱말(띄어쓰기) 단위, 낱말이 칸보다 길면 글자 단위
+function layoutText(el) {
+  const st = el, lh = el.s * (el.lh || 1.3), lines = [[]];
+  let w = 0;
+  const push = (t, r) => {
+    const last = lines[lines.length - 1], prev = last[last.length - 1];
+    if (prev && prev.ac === r.ac && prev.mk === r.mk) prev.t += t; else last.push({t, ac: r.ac, mk: r.mk});
+  };
+  for (const r of runsOf(el.txt)) {
+    r.t.split(/(\n)/).forEach(seg => {
+      if (seg === '\n') { lines.push([]); w = 0; return; }
+      seg.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        let tw = measure(tok, st);
+        if (/^\s+$/.test(tok)) { if (w === 0) return; if (w + tw > el.w) { lines.push([]); w = 0; return; } push(tok, r); w += tw; return; }
+        if (w + tw > el.w + 0.5 && w > 0) { lines.push([]); w = 0; }
+        if (tw > el.w) { // 긴 낱말: 글자 단위
+          for (const ch of tok) { const cw = measure(ch, st); if (w + cw > el.w && w > 0) { lines.push([]); w = 0; } push(ch, r); w += cw; }
+          return;
+        }
+        push(tok, r); w += tw;
+      });
+    });
+  }
+  // 줄 끝 공백 제거·위치 계산
+  const out = lines.map(ln => {
+    if (ln.length) ln[ln.length - 1].t = ln[ln.length - 1].t.replace(/\s+$/, '');
+    let x = 0; const runs = ln.filter(r => r.t).map(r => { const rw = measure(r.t, st); const o = {...r, x, w: rw}; x += rw; return o; });
+    return {runs, w: x};
+  });
+  while (out.length > 1 && !out[out.length - 1].runs.length) out.pop();
+  let lines2 = out, over = false;
+  if (el.max && out.length > el.max) { lines2 = out.slice(0, el.max); over = true; }
+  if (el.h && lines2.length * lh > el.h + 1) over = true;
+  return {lines: lines2, lh, h: lines2.length * lh, over};
+}
+
+/* ---------- 요소 만들기 도우미 ---------- */
+let R; // 지금 그리는 쪽: {els, over:[]}
+const rect = (x, y, w, h, o = {}) => R.els.push({t: 'rect', x, y, w, h, ...o});
+const circ = (cx, cy, r, o = {}) => R.els.push({t: 'circ', cx, cy, r, ...o});
+const line = (x1, y1, x2, y2, o = {}) => R.els.push({t: 'line', x1, y1, x2, y2, ...o});
+const img = (slot, x, y, w, h, o = {}) => R.els.push({t: 'img', slot, x, y, w, h, fit: 'contain', ...o});
+const qr = (data, x, y, s, o = {}) => R.els.push({t: 'qr', data, x, y, s, ...o});
+const logo = (name, x, y, h) => R.els.push({t: 'logo', name, x, y, h, w: h * LOGO_AR[name]});
+// 글자: 놓고 나서 높이를 돌려줌 (다음 요소 위치 계산용)
+function text(txt, x, y, w, o = {}) {
+  const el = {t: 'text', txt: fill(txt), x, y, w, s: 32, wt: 400, f: 'B', c: C.ink, al: 'l', ...o};
+  if (!String(el.txt).trim()) return 0;
+  if (o.shrink) { const full = String(el.txt).replace(/\[\[|\]\]|\{\{|\}\}/g, ''); while (el.s > 12 && measure(full, el) > el.w) el.s = Math.floor(el.s * .94); }
+  el.L = layoutText(el);
+  if (el.L.over) R.over.push((o.name || '글자') + ' 넘침');
+  R.els.push(el);
+  return el.L.h;
+}
+const LOGO_AR = {btp: 4.874, btpW: 4.874, beis: 6.25};
+
+/* ---------- 공통 머리·꼬리 (카드) ---------- */
+function cardHead(head) {
+  const W = 1080;
+  if (head === 'bar') {
+    rect(0, 0, W, 64, {fill: C.bar});
+    text(S.facts.platform, 40, 14, 760, {s: 24, wt: 700, c: C.white, max: 1});
+    text(S.facts.url, 640, 16, 400, {s: 22, wt: 700, c: C.white, al: 'r', max: 1});
+    return 64;
+  }
+  logo('btp', 40, 26, 46);
+  text(S.facts.url, 640, 32, 400, {s: 22, wt: 600, c: C.navy, al: 'r', max: 1});
+  line(40, 92, 1040, 92, {c: C.navy, sw: 2});
+  return 92;
+}
+function cardFoot(head) {
+  line(40, 1262, 1040, 1262, {c: C.line, sw: 2});
+  if (head === 'bar') { logo('btp', 40, 1280, 46); text(S.facts.url, 640, 1288, 400, {s: 26, wt: 700, c: C.navy, al: 'r', max: 1}); }
+  else text(S.facts.platform, 40, 1284, 1000, {s: 22, wt: 700, c: C.navy, al: 'r', max: 1});
+}
+function tagPill(t, x, y) {
+  t = fill(t); if (!t) return 0;
+  const orange = S.tagColor === 'orange', s = 26, w = measure(t, {s, wt: 700}) + 44;
+  rect(x, y, w, 50, {r: 25, fill: orange ? C.orange : C.yellow, stroke: orange ? '#FFFFFF' : null, sw: 2, dash: orange ? '6 5' : null});
+  text(t, x + 22, y + 9, w, {s, wt: 700, c: orange ? C.white : C.navy, max: 1});
+  return 50;
+}
+function boxShadow(x, y, w, h, o = {}) {
+  rect(x, y + 9, w, h, {r: o.r ?? 28, fill: C.navy});
+  rect(x, y, w, h, {r: o.r ?? 28, fill: o.fill || C.white, stroke: C.navy, sw: 3});
+}
+function chips(list, x, y, w, o = {}) {
+  const cols = [C.skyBg, '#FFF1BF', C.pink], items = list.filter(Boolean);
+  if (!items.length) return 0;
+  const gap = 16, n = items.length, cw = (w - gap * (n - 1)) / n, h = o.h || 64;
+  items.forEach((t, i) => {
+    rect(x + i * (cw + gap), y, cw, h, {r: 14, fill: o.white ? C.white : cols[i % 3], stroke: o.white ? C.navy : null, sw: 2});
+    const [a, b] = String(t).split(/\s+(?=예\))/);
+    if (b) { text(a, x + i * (cw + gap) + 18, y + 14, cw - 36, {s: 26, wt: 800, c: C.blue, max: 1}); text(b, x + i * (cw + gap) + 18, y + 54, cw - 36, {s: 22, wt: 500, c: C.text, max: 1}); }
+    else text(t, x + i * (cw + gap) + 10, y + (h - 30) / 2, cw - 20, {s: 26, wt: 800, c: C.ink, al: 'c', max: 1});
+  });
+  return h;
+}
+const titleH = (txt, x, y, w, o = {}) => text(txt, x, y, w, {s: 92, wt: 900, f: 'H', c: C.navy, ac: C.blue, mk: C.yellow, lh: 1.18, name: '제목', ...o});
+
+/* ---------- 템플릿 ---------- */
+const TPL = {};
+TPL.cover = (p, k) => {
+  const d = p.d, W = 1080;
+  rect(0, 0, W, 1350, {fill: C.bg});
+  logo('btp', 40, 30, 46); text(S.facts.url, 640, 36, 400, {s: 22, wt: 600, c: C.navy, al: 'r', max: 1});
+  let y = 110;
+  if (fill(d.kicker)) { y += text(d.kicker, 60, y, 960, {s: 42, wt: 700, f: 'H', c: C.navy, al: 'c', max: 1, name: '윗줄'}) + 10; }
+  if (fill(d.title)) y += titleH(d.title, 60, y, 960, {al: 'c', s: 104}) + 10;
+  img('hero', 90, y, 900, 1010 - y - 20, {fit: 'contain', role: 'hero'});
+  rect(0, 1040, W, 310, {fill: C.band});
+  const lab = fill(d.label);
+  if (lab) { const lw = Math.min(980, measure(lab, {s: 46, wt: 800, f: 'H'}) + 70); rect(W - 40 - lw, 960, lw, 92, {r: 12, fill: C.orange}); text(lab, W - 40 - lw, 976, lw, {s: 46, wt: 800, f: 'H', c: C.white, al: 'c', max: 1, name: '주황 띠'}); }
+  text(d.band, 50, 1080, 980, {s: 150, wt: 900, f: 'H', c: C.yellow, al: 'c', max: 1, lh: 1.05, shrink: 1, name: '아래 큰 글자'});
+  text(d.bandSub, 50, 1255, 980, {s: 46, wt: 700, f: 'H', c: C.white, al: 'c', max: 1, name: '아래 흰 글자'});
+};
+TPL.info = (p, k) => {
+  const d = p.d, W = 1080;
+  rect(0, 0, W, 1350, {fill: C.bg});
+  let y = cardHead(S.head) + 44;
+  y += tagPill(d.tag, 40, y) + 26;
+  if (String(d.bar).toUpperCase() === 'Y') {
+    rect(40, y + 8, 1000, 124, {r: 62, fill: C.navy});
+    rect(40, y, 1000, 124, {r: 62, fill: '#2F6FD6', stroke: C.navy, sw: 4});
+    text(d.title, 90, y + 30, 780, {s: 60, wt: 800, f: 'H', c: C.white, max: 1, name: '검색창 제목'});
+    line(900, y + 30, 900, y + 94, {c: '#FFFFFF', sw: 3, op: .5});
+    circ(962, y + 56, 22, {stroke: C.white, sw: 7}); line(978, y + 72, 996, y + 90, {c: C.white, sw: 8});
+    y += 124 + 34;
+  } else y += titleH(d.title, 40, y, 1000) + 20;
+  if (fill(d.sub)) y += text(d.sub, 40, y, 1000, {s: 34, wt: 500, c: C.text, name: '설명'}) + 36;
+  const cards = (d.cards || []).filter(c => fill(c.label) || fill(c.title) || fill(c.body) || fill(c.chips));
+  const top = y, bottom = 1225, gap = 34, n = Math.max(cards.length, 1);
+  const ch = Math.min(420, (bottom - top - gap * (n - 1)) / n);
+  cards.forEach((c, i) => {
+    const cy = top + i * (ch + gap), hasIcon = !!p.im['icon' + (i + 1)] || !R.exporting;
+    const tw = hasIcon && !fill(c.chips) ? 740 : 920;
+    boxShadow(40, cy, 1000, ch, {fill: i === 0 && cards.length > 1 && /비용/.test(c.label) ? C.skyBg : C.white});
+    let yy = cy + 34;
+    if (fill(c.label)) yy += text(c.label, 80, yy, tw, {s: 32, wt: 700, c: C.blue, max: 1, name: `상자${i + 1} 머리글`}) + 12;
+    if (fill(c.title)) yy += text(c.title, 80, yy, tw, {s: 48, wt: 800, c: C.ink, lh: 1.3, h: cy + ch - yy - 20, name: `상자${i + 1} 제목`}) + 12;
+    if (fill(c.body)) yy += text(c.body, 80, yy, tw, {s: 32, wt: 500, c: C.text, lh: 1.45, h: cy + ch - yy - (fill(c.chips) ? 100 : 20), name: `상자${i + 1} 설명`}) + 14;
+    if (fill(c.chips)) { const list = fill(c.chips).split(/\s*,\s*/); const big = list.some(t => /예\)/.test(t)); chips(list, 70, Math.min(cy + ch - (big ? 120 : 92), Math.max(yy, cy + 60)), 940, {h: big ? 96 : 64, white: big}); }
+    else if (hasIcon) img('icon' + (i + 1), 850, cy + (ch - Math.min(170, ch - 50)) / 2, 160, Math.min(170, ch - 50), {role: 'icon'});
+  });
+  cardFoot(S.head);
+};
+TPL.stats = (p, k) => {
+  const d = p.d, W = 1080;
+  rect(0, 0, W, 1350, {fill: C.bg});
+  let y = cardHead(S.head) + 44;
+  y += tagPill(d.tag, 40, y) + 26;
+  y += titleH(d.title, 40, y, 1000) + 20;
+  if (fill(d.sub)) y += text(d.sub, 40, y, 1000, {s: 34, wt: 500, c: C.text}) + 40;
+  const st = (d.stats || []).filter(s => fill(s.value)).slice(0, 4), n = Math.max(st.length, 1);
+  const hasNote = fill(d.noteTitle) || fill(d.noteBody);
+  const bh = n > 2 ? 520 : 330;
+  boxShadow(40, y, 1000, bh);
+  const cols = n > 2 ? 2 : n, rows = Math.ceil(n / cols), bw = (1000 - 60 - 24 * (cols - 1)) / cols, bhh = (bh - 60 - 24 * (rows - 1)) / rows;
+  st.forEach((s, i) => {
+    const bx = 70 + (i % cols) * (bw + 24), by = y + 30 + Math.floor(i / cols) * (bhh + 24);
+    rect(bx, by, bw, bhh, {r: 22, fill: i % 2 ? C.pink : C.skyBg});
+    text(s.label, bx, by + bhh * .12, bw, {s: 34, wt: 700, c: C.blue, al: 'c', max: 1, name: `숫자${i + 1} 머리글`});
+    text(s.value, bx + 10, by + bhh * .3, bw - 20, {s: Math.min(110, bhh * .4), wt: 900, f: 'H', c: C.navy, al: 'c', max: 1, lh: 1.1, shrink: 1, name: `숫자${i + 1}`});
+    text(s.note, bx, by + bhh * .78, bw, {s: 28, wt: 500, c: C.text, al: 'c', max: 1});
+  });
+  y += bh + 50;
+  if (hasNote) {
+    const nh = 190; boxShadow(40, y, 1000, nh);
+    circ(104, y + 62, 22, {fill: C.yellow, stroke: C.navy, sw: 3});
+    line(94, y + 62, 102, y + 71, {c: C.navy, sw: 4}); line(102, y + 71, 116, y + 54, {c: C.navy, sw: 4});
+    text(d.noteTitle, 142, y + 40, 860, {s: 40, wt: 800, c: C.blue, max: 1, name: '아래 상자 제목'});
+    text(d.noteBody, 142, y + 100, 860, {s: 32, wt: 500, c: C.text, h: nh - 110, name: '아래 상자 설명'});
+  }
+  cardFoot(S.head);
+};
+TPL.steps = (p, k) => {
+  const d = p.d, W = 1080, panel = {navy: '#3A3F8F', blue: '#1747A6', green: '#155E63'}[d.panel] || '#3A3F8F';
+  rect(0, 0, W, 1350, {fill: '#F6ECE3'});
+  logo('btp', 40, 26, 46); text(S.facts.url, 640, 32, 400, {s: 22, wt: 600, c: C.navy, al: 'r', max: 1});
+  line(40, 96, 1040, 96, {c: C.navy, sw: 2});
+  text(d.series, 40, 124, 700, {s: 26, wt: 600, c: C.ink, max: 1}); text(d.pageNo, 740, 124, 300, {s: 28, wt: 800, c: C.navy, al: 'r', max: 1});
+  text(d.title, 46, 196, 1000, {s: 104, wt: 900, f: 'H', c: C.navy, max: 1, lh: 1.1});
+  text(d.title, 40, 188, 1000, {s: 104, wt: 900, f: 'H', c: C.yellow, max: 1, lh: 1.1, name: '제목'});
+  text(d.sub, 40, 340, 1000, {s: 32, wt: 500, c: C.text, max: 1, name: '설명'});
+  const py = 410, ph = 800;
+  rect(40, py, 1000, ph, {fill: panel});
+  const [a, b] = d.steps || [];
+  const dash = {c: 'rgba(255,255,255,.55)', sw: 4, dash: '14 10'};
+  // 단계 1
+  if (a) {
+    circ(130, py + 100, 56, {fill: '#FFD43B'}); text(a.no, 74, py + 76, 112, {s: 50, wt: 900, f: 'H', c: C.navy, al: 'c', max: 1});
+    line(186, py + 100, 900, py + 100, dash); line(940, py + 140, 940, py + 360, dash);
+    text(a.title, 160, py + 170, 640, {s: 54, wt: 800, f: 'H', c: C.white, max: 1, name: '단계1 제목'});
+    text(a.body, 160, py + 250, 640, {s: 32, wt: 500, c: '#E6EAFF', lh: 1.5, h: 150, name: '단계1 설명'});
+    img('icon1', 820, py + 190, 170, 170, {role: 'icon'});
+  }
+  if (b) {
+    circ(950, py + 440, 56, {fill: '#FFD43B'}); text(b.no, 894, py + 416, 112, {s: 50, wt: 900, f: 'H', c: C.navy, al: 'c', max: 1});
+    line(894, py + 440, 200, py + 440, dash); line(200, py + 440, 222, py + 425, dash); line(200, py + 440, 222, py + 455, dash);
+    text(b.title, 290, py + 510, 700, {s: 54, wt: 800, f: 'H', c: C.white, max: 1, name: '단계2 제목'});
+    text(b.body, 290, py + 590, 700, {s: 32, wt: 500, c: '#E6EAFF', lh: 1.5, h: 150, name: '단계2 설명'});
+    img('icon2', 90, py + 520, 170, 170, {role: 'icon'});
+  }
+  text(d.foot, 80, py + ph - 60, 900, {s: 26, wt: 500, c: '#E6EAFF', max: 1});
+  text(S.facts.platform, 40, 1260, 1000, {s: 24, wt: 800, c: C.navy, al: 'r', max: 1});
+};
+TPL.qr = (p, k) => {
+  const d = p.d, W = 1080;
+  rect(0, 0, W, 1350, {fill: C.bg});
+  let y = cardHead(S.head) + 60;
+  y += titleH(d.title, 40, y, 1000, {al: 'c', s: 88}) + 16;
+  if (fill(d.sub)) y += text(d.sub, 40, y, 1000, {s: 32, wt: 500, c: C.text, al: 'c', max: 2}) + 30;
+  const qs = Math.min(460, 1080 - y - 300), qTop = y;
+  rect(540 - qs / 2 - 40, y + 10, qs + 80, qs + 80, {r: 44, fill: C.navy});
+  rect(540 - qs / 2 - 40, y, qs + 80, qs + 80, {r: 44, fill: C.white, stroke: C.sky, sw: 10});
+  qr(fill(d.qr) || 'https://' + S.facts.url, 540 - qs / 2, y + 40, qs);
+  y += qs + 80 + 36;
+  const bt = fill(d.button);
+  if (bt) { const bw = Math.min(900, measure(bt, {s: 36, wt: 800}) + 90); rect(540 - bw / 2, y, bw, 76, {r: 38, fill: '#2F6FD6'}); text(bt, 540 - bw / 2, y + 17, bw, {s: 36, wt: 800, c: C.white, al: 'c', max: 1, name: '단추 글'}); y += 96; }
+  text(d.caption, 120, y, 840, {s: 28, wt: 600, c: C.navy, al: 'c', max: 2, name: '아래 작은 글'});
+  img('hero', 24, Math.max(560, qTop + qs - 260), 250, 340, {role: 'char'});
+  cardFoot(S.head);
+};
+TPL.equip = (p, k) => {
+  const d = p.d, W = 1080;
+  rect(0, 0, W, 1350, {fill: C.bg});
+  let y = cardHead(S.head) + 40;
+  y += tagPill(d.tag, 40, y) + 22;
+  y += text(d.title, 40, y, 1000, {s: 72, wt: 900, f: 'H', c: C.navy, max: 2, lh: 1.15, name: '장비명'}) + 4;
+  if (fill(d.nameEn)) y += text(d.nameEn, 40, y, 1000, {s: 28, wt: 500, c: '#7A8090', max: 1}) + 18;
+  const ph = 460;
+  rect(40, y + 8, 1000, ph, {r: 30, fill: C.navy});
+  rect(40, y, 1000, ph, {r: 30, fill: C.white, stroke: C.navy, sw: 3});
+  img('photo', 52, y + 12, 976, ph - 24, {fit: 'contain', r: 22, role: 'photo'});
+  y += ph + 40;
+  const cl = fill(d.chips) ? fill(d.chips).split(/\s*,\s*/).slice(0, 3) : [];
+  const metaLines = fill(d.meta).split('\n').filter(Boolean).slice(0, 3);
+  const descH = 1235 - y - (cl.length ? 90 : 0) - metaLines.length * 44;
+  y += text(d.desc, 40, y, 1000, {s: 32, wt: 500, c: C.ink, lh: 1.5, h: descH, max: Math.floor(descH / 48), name: '설명'}) + 22;
+  if (cl.length) { chips(cl, 40, y, 1000, {h: 60}); y += 80; }
+  metaLines.forEach(m => { const [a, ...b] = m.split(':'); text(b.length ? `[[${a.trim()}]]  ${b.join(':').trim()}` : m, 40, y, 1000, {s: 28, wt: 500, c: C.text, ac: C.blue, max: 1}); y += 44; });
+  cardFoot(S.head);
+};
+TPL.banner = (p, k) => {
+  const d = p.d, W = 1430, H = 180;
+  rect(0, 0, W, H, {fill: '#EAF2FF'});
+  circ(1180, -40, 170, {fill: '#DCEAFF'}); circ(60, 210, 90, {fill: '#DCEAFF'});
+  const tg = fill(d.tag);
+  if (tg) { const tw = measure(tg, {s: 17, wt: 700}) + 30; rect(40, 30, tw, 32, {r: 16, fill: C.navy}); text(tg, 40, 36, tw, {s: 17, wt: 700, c: C.white, al: 'c', max: 1}); }
+  text(d.title, 40, 76, 490, {s: 46, wt: 900, f: 'H', c: C.navy, ac: C.blue, max: 1, shrink: 1, name: '제목'});
+  const hasQr = !!fill(d.qr);
+  img('hero', 545, 10, 150, 160, {role: 'icon'});
+  const x0 = 710, x1 = hasQr ? 1100 : 1390;
+  if (d.mode === 'stats') {
+    const st = (d.stats || []).filter(s => fill(s.value)).slice(0, 3), n = Math.max(st.length, 1), bw = (x1 - x0 - 16 * (n - 1)) / n;
+    st.forEach((s, i) => { const bx = x0 + i * (bw + 16); rect(bx, 30, bw, 120, {r: 18, fill: C.white, stroke: C.sky, sw: 3});
+      text(s.label, bx, 44, bw, {s: 20, wt: 700, c: C.blue, al: 'c', max: 1}); text(s.value, bx + 8, 74, bw - 16, {s: 50, wt: 900, f: 'H', c: C.navy, al: 'c', max: 1, shrink: 1, name: `숫자${i + 1}`}); });
+  } else {
+    const it = (d.items || []).filter(s => fill(s.t)).slice(0, 3), n = Math.max(it.length, 1), bw = (x1 - x0 - 14 * (n - 1)) / n;
+    it.forEach((s, i) => { const bx = x0 + i * (bw + 14); rect(bx, 34, bw, 112, {r: 18, fill: C.white, stroke: C.sky, sw: 3});
+      text(s.t, bx, 46, bw, {s: 32, wt: 900, f: 'H', c: C.blue, al: 'c', max: 1}); text(s.s, bx + 10, 92, bw - 20, {s: 16, wt: 600, c: C.text, al: 'c', lh: 1.25, max: 2, name: `상자${i + 1} 작은 글`}); });
+  }
+  if (hasQr) { rect(1250, 22, 136, 136, {r: 14, fill: C.white, stroke: C.navy, sw: 2}); qr(fill(d.qr), 1260, 32, 116); }
+  if (hasQr && fill(d.caption)) { const cw = measure(fill(d.caption), {s: 18, wt: 800}) + 26; rect(1236 - cw, 73, cw, 34, {r: 17, fill: '#2F6FD6'}); text(d.caption, 1236 - cw, 79, cw, {s: 18, wt: 800, c: C.white, al: 'c', max: 1}); }
+};
+TPL.xbanner = (p, k) => {
+  const d = p.d, W = 600, H = 1800, dark = d.theme === 'dark';
+  const fg = dark ? C.white : C.navy, bg = dark ? C.band : '#E3F0FF';
+  rect(0, 0, W, H, {fill: bg});
+  circ(560, 120, 160, {fill: dark ? '#2A5DD6' : '#D3E6FF'}); circ(40, 1350, 120, {fill: dark ? '#2A5DD6' : '#D3E6FF'});
+  const tg = fill(d.tag);
+  if (tg) { const tw = Math.min(540, measure(tg, {s: 22, wt: 700}) + 40); rect(300 - tw / 2, 80, tw, 44, {r: 22, fill: dark ? C.white : C.navy}); text(tg, 300 - tw / 2, 88, tw, {s: 22, wt: 700, c: dark ? C.band : C.white, al: 'c', max: 1}); }
+  let y = 160;
+  y += text(d.title, 30, y, 540, {s: 76, wt: 900, f: 'H', c: fg, al: 'c', lh: 1.18, max: 3, name: '제목'}) + 24;
+  if (fill(d.sub)) y += text(d.sub, 40, y, 520, {s: 26, wt: 500, c: dark ? '#DCE6FF' : C.text, al: 'c', lh: 1.5, max: 3, name: '설명'}) + 20;
+  img('hero', 50, y, 500, 1040 - y, {role: 'hero'});
+  y = 1060;
+  if (d.mode === 'stats') {
+    (d.stats || []).filter(s => fill(s.value)).slice(0, 2).forEach((s, i) => {
+      const by = y + i * 250; rect(70, by, 460, 220, {r: 30, fill: C.white});
+      const lw = measure(fill(s.label), {s: 24, wt: 700}) + 40; rect(300 - lw / 2, by + 26, lw, 44, {r: 22, fill: C.band}); text(s.label, 300 - lw / 2, by + 34, lw, {s: 24, wt: 700, c: C.white, al: 'c', max: 1});
+      text(s.value, 80, by + 92, 440, {s: 96, wt: 900, f: 'H', c: C.band, al: 'c', max: 1, lh: 1.1, shrink: 1, name: `숫자${i + 1}`});
+    });
+  } else {
+    (d.items || []).filter(s => fill(s.t)).slice(0, 3).forEach((s, i) => {
+      const by = y + i * 160; rect(40, by, 520, 136, {r: 26, fill: C.white, stroke: dark ? null : C.sky, sw: 3});
+      circ(110, by + 68, 46, {fill: C.skyBg}); text(s.t, 64, by + 50, 92, {s: 30, wt: 900, f: 'H', c: C.blue, al: 'c', max: 1});
+      text(s.s, 180, by + 50, 360, {s: 28, wt: 600, c: C.ink, max: 1, name: `항목${i + 1}`});
+    });
+  }
+  text(d.note, 30, 1600, 540, {s: 26, wt: 700, c: fg, al: 'c', max: 2, name: '맨 아래 한 줄'});
+  rect(0, 1680, W, 120, {fill: dark ? '#173FA8' : C.white});
+  logo(dark ? 'btpW' : 'btp', 300 - 23 * LOGO_AR.btp, 1717, 46);
+};
+
+/* ---------- 쪽 그리기 → 요소 목록 ---------- */
+function build(p, exporting) {
+  const k = SCHEMA[p.tpl].kind, sz = KINDS[k];
+  R = {els: [], over: [], w: sz.w, h: sz.h, exporting};
+  if (p.raw) return R;
+  TPL[p.tpl](p, k);
+  return R;
+}
+
+/* ---------- 로고·그림 미리 불러오기 ---------- */
+const LOGO = {};
+async function toDataURL(url) { const b = await (await fetch(url)).blob(); return await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); }
+async function loadLogos() {
+  LOGO.btp = await toDataURL('assets/btp-logo.svg');
+  LOGO.btpW = await toDataURL('assets/btp-logo-white.svg');
+  LOGO.beis = await toDataURL('../assets/beis-logo.png');
+}
+const imgCache = new Map();
+function loadImg(src) {
+  if (imgCache.has(src)) return imgCache.get(src);
+  const pr = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  imgCache.set(src, pr); return pr;
+}
+
+/* ---------- QR ---------- */
+function qrMatrix(data) {
+  const q = qrcode(0, 'M'); q.addData(data); q.make();
+  const n = q.getModuleCount(), m = [];
+  for (let r = 0; r < n; r++) { m.push([]); for (let c = 0; c < n; c++) m[r].push(q.isDark(r, c)); }
+  return m;
+}
+function qrPath(m, x, y, s) {
+  const n = m.length, u = s / n; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) d += `M${(x + c * u).toFixed(2)} ${(y + r * u).toFixed(2)}h${u.toFixed(2)}v${u.toFixed(2)}h${(-u).toFixed(2)}z`;
+  return d;
+}
+
+/* ---------- SVG 그리기 ---------- */
+// mode: 'view'(미리보기, 빈 그림 칸 표시) | 'file'(내보내기) | 'ai'(AI에게 보낼 것: 그림은 slot:이름)
+function toSVG(p, mode = 'view') {
+  if (p.raw) return mode === 'ai' ? p.raw.replace(/data:image\/[^"']+/g, 'slot:image') : restoreSlots(p.raw, p);
+  const r = build(p, mode !== 'view'), defs = [], body = [];
+  let cid = 0;
+  for (const e of r.els) {
+    if (e.t === 'rect') body.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"${e.r ? ` rx="${e.r}"` : ''} fill="${e.fill || 'none'}"${e.stroke ? ` stroke="${e.stroke}" stroke-width="${e.sw || 1}"` : ''}${e.dash ? ` stroke-dasharray="${e.dash}"` : ''}/>`);
+    else if (e.t === 'circ') body.push(`<circle cx="${e.cx}" cy="${e.cy}" r="${e.r}" fill="${e.fill || 'none'}"${e.stroke ? ` stroke="${e.stroke}" stroke-width="${e.sw || 1}"` : ''}/>`);
+    else if (e.t === 'line') body.push(`<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${e.c}" stroke-width="${e.sw || 1}" stroke-linecap="round"${e.dash ? ` stroke-dasharray="${e.dash}"` : ''}${e.op ? ` opacity="${e.op}"` : ''}/>`);
+    else if (e.t === 'logo') body.push(`<image href="${LOGO[e.name]}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`);
+    else if (e.t === 'qr') { body.push(`<rect x="${e.x}" y="${e.y}" width="${e.s}" height="${e.s}" fill="#fff"/><path d="${qrPath(qrMatrix(e.data), e.x, e.y, e.s)}" fill="${C.ink}"/>`); }
+    else if (e.t === 'img') {
+      const src = p.im[e.slot];
+      if (!src) { if (mode === 'view') body.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="16" fill="rgba(44,123,229,.06)" stroke="#2C7BE5" stroke-width="3" stroke-dasharray="12 9"/><text x="${e.x + e.w / 2}" y="${e.y + e.h / 2 + 10}" text-anchor="middle" font-family="${FF('B')}" font-size="${Math.min(30, e.w / 10)}" font-weight="700" fill="#2C7BE5">${e.w > 300 ? '그림 칸: ' + esc(slotName(p, e.slot)) : '그림 칸'}</text>`); continue; }
+      const href = mode === 'ai' ? `slot:${e.slot}` : src;
+      let clip = '';
+      if (e.r) { cid++; defs.push(`<clipPath id="c${cid}"><rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${e.r}"/></clipPath>`); clip = ` clip-path="url(#c${cid})"`; }
+      body.push(`<image href="${href}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" preserveAspectRatio="xMidYMid ${e.fit === 'cover' ? 'slice' : 'meet'}"${clip} data-slot="${e.slot}"/>`);
+    } else if (e.t === 'text') body.push(svgText(e));
+  }
+  const W = r.w, H = r.h;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">` +
+    (mode === 'file' ? `<style>@import url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css);</style>` : '') +
+    (defs.length ? `<defs>${defs.join('')}</defs>` : '') + body.join('') + `</svg>`;
+}
+function svgText(e) {
+  const L = e.L, out = [];
+  L.lines.forEach((ln, i) => {
+    const base = e.y + i * L.lh + (L.lh - e.s) / 2 + e.s * 0.86;
+    const off = e.al === 'c' ? (e.w - ln.w) / 2 : e.al === 'r' ? e.w - ln.w : 0;
+    ln.runs.forEach(r => { if (r.mk) out.push(`<rect x="${(e.x + off + r.x).toFixed(1)}" y="${(base - e.s * 0.34).toFixed(1)}" width="${r.w.toFixed(1)}" height="${(e.s * 0.4).toFixed(1)}" fill="${e.mk || C.yellow}"/>`); });
+    const spans = ln.runs.map(r => `<tspan x="${(e.x + off + r.x).toFixed(1)}"${r.ac ? ` fill="${e.ac || C.blue}"` : ''}>${esc(r.t)}</tspan>`).join('');
+    out.push(`<text y="${base.toFixed(1)}" font-family="${FF(e.f)}" font-size="${e.s}" font-weight="${e.wt}" fill="${e.c}" xml:space="preserve">${spans}</text>`);
+  });
+  return out.join('');
+}
+function restoreSlots(svg, p) { return svg.replace(/slot:(\w+)/g, (m, k) => p.im[k] || m); }
+function slotName(p, k) { const s = (SCHEMA[p.tpl].slots || []).find(x => x[0] === k); return s ? s[1] : k; }
+
+/* ---------- 캔버스 그리기 (PNG·JPG·PDF) ---------- */
+async function toCanvas(p, scale = 2) {
+  const r = build(p, true);
+  const cvs = document.createElement('canvas'); cvs.width = r.w * scale; cvs.height = r.h * scale;
+  const g = cvs.getContext('2d'); g.scale(scale, scale);
+  if (p.raw) { // AI가 만든 SVG 쪽은 그대로 그림으로
+    const svg = restoreSlots(p.raw, p), im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+    g.fillStyle = '#fff'; g.fillRect(0, 0, r.w, r.h); g.drawImage(im, 0, 0, r.w, r.h); return cvs;
+  }
+  const rr = (x, y, w, h, rad) => { g.beginPath(); if (rad) g.roundRect(x, y, w, h, rad); else g.rect(x, y, w, h); };
+  for (const e of r.els) {
+    if (e.t === 'rect') { rr(e.x, e.y, e.w, e.h, e.r); if (e.fill) { g.fillStyle = e.fill; g.fill(); } if (e.stroke) { g.setLineDash(e.dash ? e.dash.split(' ').map(Number) : []); g.strokeStyle = e.stroke; g.lineWidth = e.sw || 1; g.stroke(); g.setLineDash([]); } }
+    else if (e.t === 'circ') { g.beginPath(); g.arc(e.cx, e.cy, e.r, 0, Math.PI * 2); if (e.fill) { g.fillStyle = e.fill; g.fill(); } if (e.stroke) { g.strokeStyle = e.stroke; g.lineWidth = e.sw || 1; g.stroke(); } }
+    else if (e.t === 'line') { g.save(); g.globalAlpha = e.op || 1; g.setLineDash(e.dash ? e.dash.split(' ').map(Number) : []); g.lineCap = 'round'; g.strokeStyle = e.c; g.lineWidth = e.sw || 1; g.beginPath(); g.moveTo(e.x1, e.y1); g.lineTo(e.x2, e.y2); g.stroke(); g.restore(); }
+    else if (e.t === 'logo') { const im = await loadImg(LOGO[e.name]); g.drawImage(im, e.x, e.y, e.w, e.h); }
+    else if (e.t === 'qr') { g.fillStyle = '#fff'; g.fillRect(e.x, e.y, e.s, e.s); const m = qrMatrix(e.data), u = e.s / m.length; g.fillStyle = C.ink; m.forEach((row, ri) => row.forEach((on, ci) => { if (on) g.fillRect(e.x + ci * u, e.y + ri * u, u + .3, u + .3); })); }
+    else if (e.t === 'img') {
+      const src = p.im[e.slot]; if (!src) continue;
+      const im = await loadImg(src), [dx, dy, dw, dh] = fitBox(im.naturalWidth || im.width, im.naturalHeight || im.height, e);
+      g.save(); rr(e.x, e.y, e.w, e.h, e.r); g.clip(); g.drawImage(im, dx, dy, dw, dh); g.restore();
+    } else if (e.t === 'text') {
+      const L = e.L; g.font = fontStr(e); g.textBaseline = 'alphabetic';
+      L.lines.forEach((ln, i) => {
+        const base = e.y + i * L.lh + (L.lh - e.s) / 2 + e.s * 0.86, off = e.al === 'c' ? (e.w - ln.w) / 2 : e.al === 'r' ? e.w - ln.w : 0;
+        ln.runs.forEach(r => { if (r.mk) { g.fillStyle = e.mk || C.yellow; g.fillRect(e.x + off + r.x, base - e.s * .34, r.w, e.s * .4); } });
+        ln.runs.forEach(r => { g.fillStyle = r.ac ? (e.ac || C.blue) : e.c; g.fillText(r.t, e.x + off + r.x, base); });
+      });
+    }
+  }
+  return cvs;
+}
+function fitBox(iw, ih, e) {
+  const s = e.fit === 'cover' ? Math.max(e.w / iw, e.h / ih) : Math.min(e.w / iw, e.h / ih);
+  const w = iw * s, h = ih * s; return [e.x + (e.w - w) / 2, e.y + (e.h - h) / 2, w, h];
+}
+
+/* ---------- PPTX (글자는 글상자로 → 파워포인트에서 고칠 수 있음) ---------- */
+async function toPPTX(list, name) {
+  const pptx = new PptxGenJS(), px = v => v / 96;
+  const k0 = SCHEMA[list[0].tpl].kind, sz = KINDS[k0];
+  pptx.defineLayout({name: 'BEIS', width: px(sz.w), height: px(sz.h)}); pptx.layout = 'BEIS';
+  pptx.author = 'BEIS 홍보물 생성기'; pptx.title = name;
+  const hex = c => { if (!c) return undefined; if (c.startsWith('rgba')) return 'FFFFFF'; return c.replace('#', '').toUpperCase(); };
+  for (const p of list) {
+    const sl = pptx.addSlide();
+    const k = SCHEMA[p.tpl].kind;
+    if (KINDS[k] !== sz) { sl.addText(`이 쪽은 크기가 달라(${KINDS[k].name}) 따로 내보내 주세요.`, {x: .3, y: .3, w: 6, h: .6, fontSize: 14}); continue; }
+    if (p.raw) { const c = await toCanvas(p, 2); sl.addImage({data: c.toDataURL('image/png'), x: 0, y: 0, w: px(sz.w), h: px(sz.h)}); continue; }
+    const r = build(p, true);
+    for (const e of r.els) {
+      if (e.t === 'rect') sl.addShape(e.r ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {x: px(e.x), y: px(e.y), w: px(e.w), h: px(e.h), rectRadius: e.r ? Math.min(.5, e.r / Math.min(e.w, e.h)) : undefined, fill: e.fill ? {color: hex(e.fill)} : {type: 'none'}, line: e.stroke ? {color: hex(e.stroke), width: (e.sw || 1) * .75, dashType: e.dash ? 'dash' : 'solid'} : {type: 'none'}});
+      else if (e.t === 'circ') sl.addShape(pptx.ShapeType.ellipse, {x: px(e.cx - e.r), y: px(e.cy - e.r), w: px(e.r * 2), h: px(e.r * 2), fill: e.fill ? {color: hex(e.fill)} : {type: 'none'}, line: e.stroke ? {color: hex(e.stroke), width: (e.sw || 1) * .75} : {type: 'none'}});
+      else if (e.t === 'line') sl.addShape(pptx.ShapeType.line, {x: px(Math.min(e.x1, e.x2)), y: px(Math.min(e.y1, e.y2)), w: px(Math.abs(e.x2 - e.x1)) || 0.001, h: px(Math.abs(e.y2 - e.y1)) || 0.001, flipH: (e.x2 < e.x1) !== (e.y2 < e.y1) && e.x1 !== e.x2 && e.y1 !== e.y2, line: {color: hex(e.c), width: (e.sw || 1) * .75, dashType: e.dash ? 'dash' : 'solid', transparency: e.op || e.c.startsWith('rgba') ? 45 : 0}});
+      else if (e.t === 'logo') { const c = await rasterize(LOGO[e.name], e.w * 3, e.h * 3); sl.addImage({data: c, x: px(e.x), y: px(e.y), w: px(e.w), h: px(e.h)}); }
+      else if (e.t === 'qr') { const c = document.createElement('canvas'), m = qrMatrix(e.data), u = 10; c.width = c.height = m.length * u; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = C.ink; m.forEach((row, ri) => row.forEach((on, ci) => on && g.fillRect(ci * u, ri * u, u, u))); sl.addImage({data: c.toDataURL('image/png'), x: px(e.x), y: px(e.y), w: px(e.s), h: px(e.s)}); }
+      else if (e.t === 'img') { const src = p.im[e.slot]; if (!src) continue; const c = await boxImage(src, e); sl.addImage({data: c, x: px(e.x), y: px(e.y), w: px(e.w), h: px(e.h)}); }
+      else if (e.t === 'text') {
+        const L = e.L;
+        // 노랑 밑줄은 글상자 뒤 사각형으로
+        L.lines.forEach((ln, i) => { const base = e.y + i * L.lh + (L.lh - e.s) / 2 + e.s * .86, off = e.al === 'c' ? (e.w - ln.w) / 2 : e.al === 'r' ? e.w - ln.w : 0;
+          ln.runs.forEach(r => { if (r.mk) sl.addShape(pptx.ShapeType.rect, {x: px(e.x + off + r.x), y: px(base - e.s * .34), w: px(r.w), h: px(e.s * .4), fill: {color: hex(e.mk || C.yellow)}, line: {type: 'none'}}); }); });
+        const runs = [];
+        L.lines.forEach((ln, i) => ln.runs.forEach((r, j) => runs.push({text: r.t, options: {color: hex(r.ac ? (e.ac || C.blue) : e.c), breakLine: j === ln.runs.length - 1 && i < L.lines.length - 1}})));
+        if (!runs.length) continue;
+        sl.addText(runs, {x: px(e.x - 4), y: px(e.y), w: px(e.w + 8 + e.s * .3), h: px(L.h), margin: 0, fontFace: FONT[e.f], fontSize: e.s * .75, bold: e.wt >= 700, align: {l: 'left', c: 'center', r: 'right'}[e.al], valign: 'top', lineSpacing: L.lh * .75, fit: 'none', wrap: false});
+      }
+    }
+  }
+  await pptx.writeFile({fileName: name + '.pptx'});
+}
+async function rasterize(src, w, h) { const im = await loadImg(src), c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/png'); }
+async function boxImage(src, e) {
+  const im = await loadImg(src), k = 2, c = document.createElement('canvas'); c.width = Math.ceil(e.w * k); c.height = Math.ceil(e.h * k);
+  const g = c.getContext('2d'), [dx, dy, dw, dh] = fitBox(im.naturalWidth, im.naturalHeight, {...e, x: 0, y: 0});
+  if (e.r) { g.beginPath(); g.roundRect(0, 0, c.width, c.height, e.r * k); g.clip(); }
+  g.drawImage(im, dx * k, dy * k, dw * k, dh * k); return c.toDataURL('image/png');
+}
+
+/* ---------- 화면 ---------- */
+function renderSets() {
+  $('#sets').innerHTML = Object.entries(SETS).map(([k, s]) => `<button data-set="${k}" class="${S.set === k ? 'on' : ''}">${esc(s.name)}<br><small style="opacity:.75">${s.pages.length}쪽 · ${KINDS[SCHEMA[s.pages[0].tpl].kind].name}</small></button>`).join('');
+}
+function renderFacts() {
+  $('#facts').innerHTML = FACT_DEF.map(([k, n]) => `<label>${esc(n)} <code style="font-size:10px;color:#9aa">{${k}}</code></label><input type="text" data-fact="${k}" value="${esc(S.facts[k])}">`).join('');
+}
+function renderPages() {
+  const z = +$('#zoom').value;
+  let over = 0;
+  $('#pages').innerHTML = S.pages.map((p, i) => {
+    const k = SCHEMA[p.tpl].kind, sz = KINDS[k], svg = toSVG(p, 'view'); const ov = R && !p.raw ? R.over : [];
+    over += ov.length;
+    const zz = k === 'banner' ? Math.min(z * 2.2, 1) : z;
+    return `<div class="pg ${i === S.sel ? 'sel' : ''}" data-i="${i}" style="width:${sz.w * zz}px;height:${sz.h * zz}px"><span class="no">${i + 1}. ${esc(SCHEMA[p.tpl].name)}${p.raw ? ' (AI SVG)' : ''}</span>${ov.length ? `<span class="over" title="${esc(ov.join(', '))}">넘침 ${ov.length}</span>` : ''}${svg.replace('<svg ', `<svg style="width:100%;height:100%" `)}</div>`;
+  }).join('');
+  $('#overSum').innerHTML = over ? `<span style="color:#b42318;font-weight:700">넘침 ${over}곳 — 빨간 표시가 있는 쪽의 글을 줄여 주세요 (몰래 자르지 않습니다)</span>` : '<span style="color:#05603a">넘침 없음</span>';
+}
+function renderForm() {
+  const p = S.pages[S.sel]; if (!p) { $('#form').innerHTML = '<p class="hint">쪽이 없습니다.</p>'; return; }
+  const sc = SCHEMA[p.tpl];
+  $('#selInfo').textContent = `${S.sel + 1} / ${S.pages.length}쪽 · ${sc.name}`;
+  let h = '';
+  if (p.raw) h += `<div class="ok">이 쪽은 AI가 만든 SVG입니다. <button class="g" id="unraw">원래 시안으로 되돌리기</button></div>`;
+  for (const [key, name, type, sub] of sc.f) {
+    if (type === 'list') {
+      const arr = p.d[key] || [];
+      h += `<div class="grp"><div class="hd">${esc(name)} <span><button class="g" data-add="${key}" style="font-size:11px;padding:2px 6px">+ 추가</button></span></div>`;
+      arr.forEach((it, i) => {
+        h += `<div class="grp" style="background:#fff"><div class="hd">${i + 1}번 <button class="g" data-rm="${key}.${i}" style="font-size:11px;padding:2px 6px">빼기</button></div>`;
+        for (const [k2, n2, t2] of sub) h += field(`${key}.${i}.${k2}`, n2, it[k2], t2);
+        h += `</div>`;
+      });
+      h += `</div>`;
+    } else h += field(key, name, p.d[key], type);
+  }
+  if ((sc.slots || []).length) {
+    h += `<h2 style="margin-top:12px">그림 칸 <span class="hint">(올리기·Ctrl+V 붙여넣기·AI 요청문)</span></h2>`;
+    for (const [slot, name, role] of sc.slots) {
+      const src = p.im[slot];
+      h += `<div class="slot" data-slot="${slot}"><div class="th" style="background-image:${src ? `url('${src}')` : 'none'}"></div><div style="flex:1"><b style="font-size:12px">${esc(name)}</b>
+        <div class="bt"><button class="w" data-up="${slot}">올리기</button><button class="w" data-pastebtn="${slot}">붙여넣기</button><button class="w" data-aiimg="${slot}">그림 요청문</button><button class="w" data-aisvg="${slot}">SVG 요청문</button>${src ? `<button class="g" data-clr="${slot}">지우기</button>` : ''}</div></div></div>`;
+    }
+  }
+  $('#form').innerHTML = h;
+  $('#unraw') && ($('#unraw').onclick = () => { delete p.raw; save(); renderAll(); });
+}
+function field(path, name, val, type) {
+  return `<label>${esc(name)}</label>` + (type === 'area' ? `<textarea data-path="${path}">${esc(val)}</textarea>` : `<input type="text" data-path="${path}" value="${esc(val)}">`);
+}
+function renderAll() { renderSets(); renderPages(); renderForm(); }
+let rt; function renderSoon() { clearTimeout(rt); rt = setTimeout(renderPages, 120); }
+
+/* ---------- 입력 처리 ---------- */
+$('#sets').onclick = e => { const b = e.target.closest('[data-set]'); if (!b) return; if (S.pages.length && !confirm(`「${SETS[b.dataset.set].name}」로 새로 시작할까요? (지금 쪽들은 바뀝니다. 필요하면 먼저 작업 파일로 저장하세요)`)) return; applySet(b.dataset.set); save(); renderAll(); };
+$('#facts').oninput = e => { const k = e.target.dataset.fact; if (!k) return; S.facts[k] = e.target.value; save(); renderSoon(); };
+$('#pages').onclick = e => { const g = e.target.closest('.pg'); if (!g) return; S.sel = +g.dataset.i; $$('.pg').forEach(x => x.classList.toggle('sel', x === g)); renderForm(); };
+$('#zoom').oninput = renderPages;
+$('#form').oninput = e => {
+  const path = e.target.dataset.path; if (!path) return;
+  const p = S.pages[S.sel], ks = path.split('.');
+  let o = p.d; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+  o[ks[ks.length - 1]] = e.target.value; save(); renderSoon();
+};
+$('#form').onclick = async e => {
+  const t = e.target, p = S.pages[S.sel], sc = SCHEMA[p.tpl];
+  if (t.dataset.add) { const sub = sc.f.find(f => f[0] === t.dataset.add)[3]; (p.d[t.dataset.add] = p.d[t.dataset.add] || []).push(Object.fromEntries(sub.map(s => [s[0], '']))); save(); renderAll(); }
+  if (t.dataset.rm) { const [k, i] = t.dataset.rm.split('.'); p.d[k].splice(+i, 1); save(); renderAll(); }
+  if (t.dataset.up) pickFile(t.dataset.up);
+  if (t.dataset.clr) { delete p.im[t.dataset.clr]; save(); renderAll(); }
+  if (t.dataset.pastebtn) { try { const items = await navigator.clipboard.read(); for (const it of items) { const ty = it.types.find(x => x.startsWith('image/')); if (ty) { setSlot(t.dataset.pastebtn, await blobURL(await it.getType(ty))); return; } if (it.types.includes('text/plain')) { const tx = await (await it.getType('text/plain')).text(); if (/<svg[\s\S]*<\/svg>/i.test(tx)) { setSlot(t.dataset.pastebtn, svgURL(tx)); return; } } } toast('클립보드에 그림이나 SVG 코드가 없습니다'); } catch (er) { toast('그림 칸을 누른 뒤 Ctrl+V로 붙여 넣어 주세요'); } }
+  if (t.dataset.aiimg) { await navigator.clipboard.writeText(imgPrompt(p, t.dataset.aiimg)); toast('그림 요청문을 복사했습니다 → ChatGPT·Gemini에 붙여 넣으세요'); }
+  if (t.dataset.aisvg) { await navigator.clipboard.writeText(svgPrompt(p, t.dataset.aisvg)); toast('SVG 요청문을 복사했습니다 → Claude·ChatGPT에 붙여 넣고, 받은 코드를 「붙여넣기」하세요'); }
+};
+let pasteSlot = null;
+$('#form').addEventListener('focusin', e => { const s = e.target.closest('.slot'); pasteSlot = s ? s.dataset.slot : null; });
+$('#form').addEventListener('mousedown', e => { const s = e.target.closest('.slot'); pasteSlot = s ? s.dataset.slot : pasteSlot; });
+document.addEventListener('paste', async e => {
+  const slot = pasteSlot || (SCHEMA[S.pages[S.sel]?.tpl]?.slots || [])[0]?.[0]; if (!slot || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const f = [...e.clipboardData.files].find(x => x.type.startsWith('image/'));
+  if (f) { e.preventDefault(); setSlot(slot, await blobURL(f)); return; }
+  const tx = e.clipboardData.getData('text'); if (/<svg[\s\S]*<\/svg>/i.test(tx)) { e.preventDefault(); setSlot(slot, svgURL(tx)); }
+});
+const blobURL = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+const svgURL = tx => 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(tx.match(/<svg[\s\S]*<\/svg>/i)[0])));
+function pickFile(slot) { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*,.svg'; i.onchange = async () => { const f = i.files[0]; if (!f) return; setSlot(slot, await shrink(await blobURL(f))); }; i.click(); }
+async function shrink(src, max = 1800) { // 큰 사진은 줄여서 보관
+  if (src.startsWith('data:image/svg')) return src;
+  const im = await loadImg(src), s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)); if (s >= 1) return src;
+  const c = document.createElement('canvas'); c.width = im.naturalWidth * s; c.height = im.naturalHeight * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL(src.startsWith('data:image/png') ? 'image/png' : 'image/jpeg', .9);
+}
+function setSlot(slot, src) { S.pages[S.sel].im[slot] = src; save(); renderAll(); toast('그림을 넣었습니다'); }
+
+$('#pgUp').onclick = () => { const i = S.sel; if (i < 1) return; [S.pages[i - 1], S.pages[i]] = [S.pages[i], S.pages[i - 1]]; S.sel--; save(); renderAll(); };
+$('#pgDown').onclick = () => { const i = S.sel; if (i >= S.pages.length - 1) return; [S.pages[i + 1], S.pages[i]] = [S.pages[i], S.pages[i + 1]]; S.sel++; save(); renderAll(); };
+$('#pgDup').onclick = () => { S.pages.splice(S.sel + 1, 0, clone(S.pages[S.sel])); S.sel++; save(); renderAll(); };
+$('#pgDel').onclick = () => { if (S.pages.length < 2 || !confirm('이 쪽을 지울까요?')) return; S.pages.splice(S.sel, 1); S.sel = Math.max(0, S.sel - 1); save(); renderAll(); };
+$('#pgAdd').innerHTML = '<option value="">+ 쪽 추가</option>' + Object.entries(SCHEMA).map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('');
+$('#pgAdd').onchange = e => {
+  const k = e.target.value; e.target.value = ''; if (!k) return;
+  const d = {}; for (const [key, , type, sub] of SCHEMA[k].f) d[key] = type === 'list' ? [Object.fromEntries(sub.map(s => [s[0], '']))] : '';
+  S.pages.splice(S.sel + 1, 0, {tpl: k, d, im: {}}); S.sel++; save(); renderAll();
+};
+
+/* ---------- AI 요청문 ---------- */
+const STYLE = `[BEIS 홍보물 스타일 — 부산테크노파크 콘텐츠팀 시안 기준]
+- 바탕: 따뜻한 베이지(#F0E5DB). 글자: 남색(#16326E), 강조 파랑(#2C7BE5), 하늘색(#9CC8EE), 노랑 포인트(#FFD84A), 주황 포인트(#FF7A3D)
+- 제목: 아주 굵고 둥근 한글 고딕(Paperlogy Black 느낌), 본문: Pretendard
+- 흰 둥근 상자 + 남색 테두리 3px + 아래쪽 남색 그림자(입체 카드 느낌)
+- 장식: 손그림 느낌의 별·물결선·작은 원·반짝임 선(남색·노랑·주황·하늘색)
+- 아이콘: 실험 장비(현미경·비커·돋보기), 달력, 문서, 건물 등 — 남색 굵은 선(둥근 끝) + 하늘색·노랑·흰색 면의 플랫 일러스트
+- 인물: 흰 가운을 입은 밝은 표정의 한국인 연구원, 반실사 화보 느낌, 손그림 아이콘이 주변을 둘러쌈`;
+const ROLE = {
+  hero: '표지 주인공 그림: 흰 가운을 입은 한국인 연구원(또는 실험 장비)이 주제를 표현하는 장면, 주변에 현미경·비커·돋보기·달력 같은 손그림 아이콘',
+  char: '작은 캐릭터 그림: 파란 옷을 입은 귀여운 3D 마스코트(머리가 큰 SD 비율)가 손을 흔들며 안내하는 모습',
+  icon: '단순한 플랫 아이콘 하나',
+  photo: '장비 사진 (실제 장비 사진을 쓰는 칸입니다. AI 그림 대신 BEIS 장비 사진을 쓰는 것을 권장)',
+};
+function pageSummary(p) { const lines = []; for (const [k, n, t, sub] of SCHEMA[p.tpl].f) { const v = p.d[k]; if (t === 'list') (v || []).forEach((it, i) => lines.push(`${n} ${i + 1}: ` + sub.map(s => fill(it[s[0]])).filter(Boolean).join(' / '))); else if (fill(v)) lines.push(`${n}: ${fill(v).replace(/\[\[|\]\]|\{\{|\}\}/g, '')}`); } return lines.join('\n'); }
+function slotBox(p, slot) { const r = build(p, false); const e = r.els.find(x => x.t === 'img' && x.slot === slot); return e ? [Math.round(e.w), Math.round(e.h), e.role] : [800, 800, 'icon']; }
+function imgPrompt(p, slot) {
+  const [w, h, role] = slotBox(p, slot), sc = SCHEMA[p.tpl];
+  let what = ROLE[role] || ROLE.icon;
+  const m = /^icon(\d)$/.exec(slot);
+  if (m) { const it = (p.d.cards || p.d.steps || [])[+m[1] - 1]; if (it) what = `플랫 아이콘 하나: 「${[fill(it.label || ''), fill(it.title || '')].filter(Boolean).join(' ')}」의 뜻을 한눈에 보여 주는 사물`; }
+  return `부산연구장비정보시스템(BEIS) ${KINDS[sc.kind].name}에 넣을 그림을 만들어 주세요.
+
+[그림 용도] ${what}
+[이 쪽의 내용]
+${pageSummary(p)}
+
+[규칙]
+- 가로:세로 비율 ${w}:${h} (약 ${w}×${h}px 칸에 들어감), 고해상도
+- 배경은 투명(PNG). 투명이 안 되면 단색 #F0E5DB 배경
+- 그림 안에 글자·숫자·로고·워터마크를 넣지 마세요 (글자는 디자인 프로그램에서 따로 넣습니다)
+- 실존 기관의 로고나 실존 인물을 그리지 마세요
+
+${STYLE}`;
+}
+function svgPrompt(p, slot) {
+  const [w, h] = slotBox(p, slot);
+  const m = /^icon(\d)$/.exec(slot), it = m ? (p.d.cards || p.d.steps || [])[+m[1] - 1] : null;
+  const what = it ? `「${[fill(it.label || ''), fill(it.title || '')].filter(Boolean).join(' ')}」을(를) 뜻하는 아이콘` : (ROLE[slotBox(p, slot)[2]] || '아이콘');
+  return `아래 조건으로 SVG 코드만 답해 주세요 (설명 없이 <svg>…</svg> 하나만).
+
+- 그릴 것: ${what}
+- viewBox="0 0 ${w} ${h}", 배경 없음(투명)
+- 선: 남색 #16326E, 굵기 ${Math.round(Math.min(w, h) / 22)}px, stroke-linecap/linejoin="round"
+- 면: #9CC8EE, #FFD84A, #FFFFFF, #DDEEFF 중에서 (그라데이션·필터·외부 그림 없이)
+- 글자(<text>) 넣지 않기, 단순한 플랫 일러스트 · 손그림 느낌 장식(별·반짝임 선) 1~2개
+${STYLE}`;
+}
+function factsText() { return FACT_DEF.filter(([k]) => S.facts[k]).map(([k, n]) => `- ${n}: ${S.facts[k]}`).join('\n'); }
+function copyPrompt(p) {
+  const data = {}; for (const [k, , t, sub] of SCHEMA[p.tpl].f) data[k] = t === 'list' ? (p.d[k] || []).map(it => Object.fromEntries(sub.map(s => [s[0], fill(it[s[0]])]))) : fill(p.d[k]);
+  const r = build(p, false);
+  return `부산연구장비정보시스템(BEIS) ${KINDS[SCHEMA[p.tpl].kind].name} 한 쪽의 문구를 다듬어 주세요.
+
+[반드시 지킬 것]
+1. 아래 「사실 자료」와 「지금 문구」에 있는 내용만 씁니다. 숫자·기간·대상·연락처·혜택을 새로 만들거나 바꾸지 않습니다.
+2. 짧고 친근한 존댓말(~해요, ~하세요). 각 칸 글자 수는 지금과 비슷하게(최대 1.2배).
+3. 강조 표시는 그대로 둘 수 있습니다: [[파랑 글자]], {{노랑 밑줄}}.
+4. 답은 아래와 같은 모양의 JSON 하나만 (키 이름 바꾸지 않기, 설명 없이).
+${r.over.length ? `5. 지금 넘치는 칸: ${r.over.join(', ')} → 이 칸들은 더 짧게.` : ''}
+
+[사실 자료]
+${factsText()}
+
+[지금 문구 JSON]
+${JSON.stringify({tpl: p.tpl, d: data}, null, 1)}`;
+}
+function pagePrompt(p) {
+  const sz = KINDS[SCHEMA[p.tpl].kind];
+  return `아래는 부산연구장비정보시스템(BEIS) ${sz.name} 한 쪽(${sz.w}×${sz.h})의 시안 SVG입니다. 같은 내용·같은 크기로 디자인 완성도를 높인 SVG를 만들어 주세요.
+
+[반드시 지킬 것]
+1. 답은 <svg …>…</svg> 코드 하나만 (설명 없이). viewBox="0 0 ${sz.w} ${sz.h}".
+2. 모든 글자는 <text>/<tspan>으로 (그림으로 바꾸지 않기 → 나중에 고칠 수 있게). font-family="Paperlogy, Pretendard, sans-serif"(제목) / "Pretendard, sans-serif"(본문).
+3. 글자 내용은 시안에 있는 문구를 그대로 씁니다. 새로운 사실·숫자·문구를 더하지 않습니다.
+4. <image href="slot:이름"> 은 그림 자리입니다. href 값을 그대로 두고 위치·크기만 조정할 수 있습니다.
+5. 외부 글꼴·외부 그림·스크립트·필터 효과 없이, 글자가 칸 밖으로 넘치지 않게.
+6. 위아래 로고·누리집 주소·QR 자리는 지우지 않습니다.
+
+${STYLE}
+
+[사실 자료]
+${factsText()}
+
+[지금 시안 SVG]
+${toSVG(p, 'ai')}`;
+}
+$('#aiCopy').onclick = async () => { const p = S.pages[S.sel]; if (!p) return; if (p.raw) return toast('AI SVG 쪽은 「원래 시안으로 되돌리기」 후 쓰세요'); await navigator.clipboard.writeText(copyPrompt(p)); toast('문구 다듬기 요청문을 복사했습니다 → 받은 JSON을 「AI 결과 넣기」'); };
+$('#aiPage').onclick = async () => { const p = S.pages[S.sel]; if (!p) return; await navigator.clipboard.writeText(pagePrompt(p)); toast('쪽 전체 SVG 요청문을 복사했습니다 → 받은 SVG를 「AI 결과 넣기」 (Claude 권장)'); };
+$('#aiPaste').onclick = () => openDlg('AI 결과 넣기', 'AI가 준 JSON(문구 다듬기) 또는 <svg>…</svg> 코드(쪽 전체)를 그대로 붙여 넣으세요. 고른 쪽에 들어갑니다.', '', applyAI);
+function applyAI(tx) {
+  const p = S.pages[S.sel];
+  const svg = tx.match(/<svg[\s\S]*<\/svg>/i);
+  if (svg) {
+    const doc = new DOMParser().parseFromString(svg[0], 'image/svg+xml');
+    if (doc.querySelector('parsererror')) return alert('SVG 코드를 읽지 못했습니다. 코드 전체를 다시 복사해 주세요.');
+    doc.querySelectorAll('script,foreignObject').forEach(n => n.remove());
+    doc.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => { if (/^on/i.test(a.name)) n.removeAttribute(a.name); }));
+    p.raw = new XMLSerializer().serializeToString(doc.documentElement); save(); renderAll(); return toast('AI SVG를 넣었습니다');
+  }
+  const js = tx.match(/\{[\s\S]*\}/);
+  if (!js) return alert('JSON이나 SVG를 찾지 못했습니다.');
+  let o; try { o = JSON.parse(js[0]); } catch (e) { return alert('JSON 모양이 아닙니다: ' + e.message); }
+  const d = o.d || o, sc = SCHEMA[p.tpl]; let n = 0;
+  for (const [k, , t, sub] of sc.f) {
+    if (!(k in d)) continue;
+    if (t === 'list' && Array.isArray(d[k])) { p.d[k] = d[k].map((it, i) => Object.fromEntries(sub.map(s => [s[0], String(it[s[0]] ?? (p.d[k][i] || {})[s[0]] ?? '')]))); n++; }
+    else if (t !== 'list' && typeof d[k] === 'string') { p.d[k] = d[k]; n++; }
+  }
+  save(); renderAll(); toast(`문구 ${n}칸을 바꿨습니다 — 사실과 다른 곳이 없는지 꼭 확인하세요`);
+}
+function openDlg(t, h, v, ok) { $('#dlgT').textContent = t; $('#dlgH').textContent = h; $('#dlgX').value = v; $('#dlg').showModal(); $('#dlgOk').onclick = () => { $('#dlg').close(); ok($('#dlgX').value); }; }
+$('#dlgC').onclick = () => $('#dlg').close();
+
+/* ---------- BEIS 장비 데이터 ---------- */
+let EQ = null;
+$('#loadEq').onclick = async () => {
+  $('#eqInfo').textContent = '불러오는 중…';
+  try {
+    EQ = await (await fetch('../data/equipment.json')).json();
+    const orgs = new Set(EQ.items.map(x => x.org));
+    $('#eqInfo').textContent = `장비 ${EQ.items.length.toLocaleString()}건 · 기관 ${orgs.size}곳 (${String(EQ.updatedAt).slice(0, 10)} 기준)`;
+    $('#eqBox').style.display = ''; showEq('');
+  } catch (e) { $('#eqInfo').textContent = '불러오지 못했습니다: ' + e.message; }
+};
+$('#eqQ').oninput = e => showEq(e.target.value.trim());
+function showEq(q) {
+  const ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = EQ.items.filter(x => ws.every(w => `${x.name} ${x.nameEn} ${x.org}`.toLowerCase().includes(w))).slice(0, 60);
+  $('#eqList').innerHTML = list.map(x => `<div data-id="${x.id}"><b>${esc(x.name)}</b> · ${esc(x.org)}</div>`).join('') || '<div>없음</div>';
+}
+$('#eqList').onclick = async e => {
+  const id = e.target.closest('[data-id]')?.dataset.id; if (!id) return;
+  const x = EQ.items.find(i => i.id === id);
+  const first = String(x.desc || '').split(/(?<=[.다음임함])\s+/).slice(0, 3).join(' ');
+  const p = {tpl: 'equip', d: {tag: x.org, title: x.name, nameEn: x.nameEn, desc: first, chips: [x.usage, x.method].filter(Boolean).join(', '),
+    meta: [x.maker && `제작사: ${x.maker}${x.model ? ' / ' + x.model : ''}`, x.location && `설치장소: ${x.location}`, x.category && `표준분류: ${x.category}`].filter(Boolean).join('\n')}, im: {}};
+  if (x.image) { try { const b = await (await fetch(x.image, {mode: 'cors'})).blob(); p.im.photo = await shrink(await blobURL(b)); } catch (er) { toast('장비 사진은 BEIS 서버 사정으로 바로 못 가져옵니다 → 사진을 내려받아 「올리기」 하세요'); p.photoUrl = x.image; } }
+  S.pages.splice(S.sel + 1, 0, p); S.sel++; save(); renderAll();
+};
+$('#addStats').onclick = () => {
+  const it = EQ.items, cnt = k => it.filter(x => x.usage === k).length;
+  const orgs = new Set(it.map(x => x.org)).size;
+  const top = Object.entries(it.reduce((a, x) => (a[x.usage || '기타'] = (a[x.usage || '기타'] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 2);
+  S.pages.splice(S.sel + 1, 0, {tpl: 'stats', d: {tag: '숫자로 보는 BEIS', title: '{{한눈에}} 보는 BEIS', sub: `${String(EQ.updatedAt).slice(0, 10)} BEIS 등록 기준`, stats: [
+    {label: '등록 장비', value: it.length.toLocaleString() + '건', note: '공동활용 연구장비'}, {label: '보유 기관', value: orgs + '곳', note: '부산 지역 기관'},
+    ...top.map(([k, v]) => ({label: `활용용도 · ${k}`, value: v.toLocaleString() + '건', note: ''}))], noteTitle: '', noteBody: ''}, im: {}});
+  S.sel++; save(); renderAll();
+};
+/* 카탈로그 편집기 작업 파일 → 기관 카드뉴스 */
+let CAT = null;
+$('#catFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { CAT = JSON.parse(await f.text()); } catch (er) { return alert('작업 파일을 읽지 못했습니다.'); }
+  const cs = CAT.companies || []; if (!cs.length) return alert('기관이 없습니다.');
+  $('#catOrg').style.display = ''; $('#catOrg').innerHTML = '<option value="">기관을 고르면 쪽이 추가됩니다</option>' + cs.map((c, i) => `<option value="${i}">${esc(c.name)} (장비 ${(c.equipment || []).length})</option>`).join('');
+};
+$('#catOrg').onchange = e => {
+  const c = CAT.companies[+e.target.value]; if (!c) return; e.target.value = '';
+  const eqs = (c.equipment || []).filter(x => x.featured !== false).slice(0, 3);
+  const pages = [{tpl: 'info', d: {tag: c.name, title: c.tagline || c.name, sub: '', cards: [{label: '기관 소개', title: '', body: String(c.intro || '').split('\n')[0], chips: String(c.tags || '').split(/[,\/]/).map(s => s.trim()).filter(Boolean).slice(0, 3).join(', ')}]}, im: {}}];
+  eqs.forEach(x => pages.push({tpl: 'equip', d: {tag: c.name, title: x.name, nameEn: x.nameEn || '', desc: x.desc || '', chips: [x.usage, x.method].filter(Boolean).join(', '), meta: [x.maker && `제작사: ${x.maker}${x.model ? ' / ' + x.model : ''}`, x.location && `설치장소: ${x.location}`].filter(Boolean).join('\n')}, im: x.image && x.image.startsWith('data:') ? {photo: x.image} : {}}));
+  pages.push({tpl: 'qr', d: {title: `${c.name}\n장비를 [[BEIS]]에서`, sub: 'QR을 스캔해 장비 정보를 확인하세요.', qr: 'https://www.beis.or.kr/equipments', button: '{url}', caption: ''}, im: {}});
+  S.pages.splice(S.sel + 1, 0, ...pages); S.sel++; save(); renderAll(); toast(`${c.name} ${pages.length}쪽을 넣었습니다`);
+};
+
+/* ---------- 내보내기 ---------- */
+const targets = () => $('#exWhich').value === 'sel' ? [S.pages[S.sel]] : S.pages;
+const baseName = () => 'BEIS_' + (SETS[S.set]?.name || '홍보물').replace(/[^\w가-힣]+/g, '_').replace(/_+$/, '');
+const nn = i => String(i + 1).padStart(2, '0');
+function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+async function busy(btn, fn) { const t = btn.textContent; btn.disabled = true; btn.textContent = '만드는 중…'; try { await document.fonts.ready; await fn(); } catch (e) { console.error(e); alert('만들지 못했습니다: ' + e.message + (/taint|insecure/i.test(e.message) ? '\n(다른 사이트 사진이 들어 있으면 그 사진을 내려받아 「올리기」로 다시 넣어 주세요)' : '')); } btn.disabled = false; btn.textContent = t; }
+async function many(list, ext, make) {
+  if (list.length === 1) return dl(await make(list[0], 0), `${baseName()}_${nn(S.pages.indexOf(list[0]))}.${ext}`);
+  const z = new JSZip(); for (let i = 0; i < list.length; i++) z.file(`${baseName()}_${nn(i)}.${ext}`, await make(list[i], i));
+  dl(await z.generateAsync({type: 'blob'}), `${baseName()}_${ext}.zip`);
+}
+$('#exSvg').onclick = e => busy(e.target, () => many(targets(), 'svg', async p => new Blob([toSVG(p, 'file')], {type: 'image/svg+xml'})));
+$('#exPng').onclick = e => busy(e.target, () => many(targets(), 'png', async p => await new Promise(r => toCanvasP(p).then(c => c.toBlob(r, 'image/png')))));
+$('#exJpg').onclick = e => busy(e.target, () => many(targets(), 'jpg', async p => await new Promise(r => toCanvasP(p).then(c => c.toBlob(r, 'image/jpeg', .92)))));
+const toCanvasP = p => toCanvas(p, KINDS[SCHEMA[p.tpl].kind] === KINDS.banner ? 2 : 2);
+$('#exPdf').onclick = e => busy(e.target, async () => {
+  const list = targets(); let pdf;
+  for (const p of list) {
+    const sz = KINDS[SCHEMA[p.tpl].kind], c = await toCanvas(p, 2), o = sz.w > sz.h ? 'l' : 'p';
+    if (!pdf) pdf = new jspdf.jsPDF({orientation: o, unit: 'px', format: [sz.w, sz.h], hotfixes: ['px_scaling']}); else pdf.addPage([sz.w, sz.h], o);
+    pdf.addImage(c.toDataURL('image/jpeg', .93), 'JPEG', 0, 0, sz.w, sz.h);
+  }
+  dl(pdf.output('blob'), baseName() + '.pdf');
+});
+$('#exPptx').onclick = e => busy(e.target, async () => {
+  const list = targets(), kinds = [...new Set(list.map(p => SCHEMA[p.tpl].kind))];
+  for (const k of kinds) await toPPTX(list.filter(p => SCHEMA[p.tpl].kind === k), baseName() + (kinds.length > 1 ? '_' + KINDS[k].name : ''));
+});
+$('#exPrint').onclick = () => {
+  const list = targets(), sz = KINDS[SCHEMA[list[0].tpl].kind];
+  const w = window.open('', '_blank'); if (!w) return alert('팝업이 막혔습니다. 이 사이트의 팝업을 허용해 주세요.');
+  const fontCss = [...document.querySelectorAll('style')][0].textContent.split('*{')[0];
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${baseName()}</title><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"><style>${fontCss}@page{size:${sz.w}px ${sz.h}px;margin:0}body{margin:0}svg{display:block;width:${sz.w}px;height:${sz.h}px;page-break-after:always}</style></head><body>${list.filter(p => KINDS[SCHEMA[p.tpl].kind] === sz).map(p => toSVG(p, 'file')).join('')}<script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>`);
+  w.document.close();
+};
+
+/* ---------- 보관 (IndexedDB) ---------- */
+const DB = () => new Promise((res, rej) => { const r = indexedDB.open('beis-design', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function idb(k, v) { const db = await DB(); return new Promise((res, rej) => { const tx = db.transaction('kv', v === undefined ? 'readonly' : 'readwrite'), st = tx.objectStore('kv'); const rq = v === undefined ? st.get(k) : st.put(v, k); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); }
+let st_; function save() { clearTimeout(st_); st_ = setTimeout(() => idb('cur', JSON.stringify(S)).catch(() => {}), 300); }
+$('#saveJson').onclick = () => dl(new Blob([JSON.stringify({app: 'beis-design', v: 1, ...S})], {type: 'application/json'}), baseName() + '_작업.json');
+$('#openJson').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const o = JSON.parse(await f.text()); if (!o.pages) throw Error('작업 파일이 아닙니다'); S = {...S, ...o, facts: {...defaultFacts(), ...o.facts}}; save(); renderFacts(); renderAll(); toast('작업 파일을 열었습니다'); } catch (er) { alert(er.message); } };
+
+/* ---------- 시작 ---------- */
+(async () => {
+  await loadLogos();
+  await Promise.all(['500', '700', '800', '900'].map(w => document.fonts.load(`${w} 40px Paperlogy`, '가A')).concat(['400', '500', '600', '700', '800'].map(w => document.fonts.load(`${w} 40px Pretendard`, '가A')))).catch(() => {});
+  let saved = null; try { saved = JSON.parse(await idb('cur') || 'null'); } catch (e) {}
+  if (saved && saved.pages && saved.pages.length) S = {...S, ...saved, facts: {...defaultFacts(), ...saved.facts}}; else applySet('support');
+  renderFacts(); renderAll();
+  document.fonts.ready.then(() => renderPages());
+})();
+</script>
+</body>
+</html>
