@@ -1033,11 +1033,13 @@ function dzLayout(pg, pt) {
   const eb = pg.querySelector('.dz-eb'), es = pg.querySelector('.dz-es');
   if (eb) {
     // 대표 장비: 설명·표는 위에서부터, 주요 사양은 기본 736pt — 길면 위 빈 곳으로 올림
-    const hb = contentH(eb), hs = es ? contentH(es) : 0;
-    const top = es ? Math.max(476.1 + hb + 6, Math.min(736, 792 - hs - 2)) : 792;
+    // 두 상자를 합쳐 792pt(꼬리말 선 위)를 넘으면 넘친 것으로 보고 줄임 → 겹치지 않음
+    const hb = contentH(eb), hs = es ? contentH(es) + 2 : 0;
+    const top = es ? Math.min(Math.max(476.1 + hb + 6, Math.min(736, 792 - hs)), 792 - Math.min(hs, 40)) : 792;
     if (es) { es.style.top = top.toFixed(2) + 'pt'; es.style.height = (792 - top).toFixed(2) + 'pt'; }
     eb.style.height = ((es ? top - 6 : 792) - 476.1).toFixed(2) + 'pt';
-    return [eb, es].filter(Boolean);
+    const over = 476.1 + hb + (es ? 6 + hs : 0) > 792 + 0.5;
+    return [eb, es, over && {scrollHeight: 2, clientHeight: 0, closest: () => null}].filter(Boolean);
   }
   return [];
 }
@@ -1046,13 +1048,15 @@ function dzFit() {
     if (!pg.querySelector('.dz-ir,.dz-eb')) return;
     const pt = 595.28 / pg.offsetWidth;
     ftInit(pg);
+    let bad = null;
     for (let k = 0; k < 300; k++) {
-      const boxes = dzLayout(pg, pt), bad = boxes.find(overBox);
+      const boxes = dzLayout(pg, pt); bad = boxes.find(overBox);
       if (!bad) break;
       // 사례 상자가 넘치면 사례 글을, 장비 쪽은 넘치는 상자와 상관없이 두 상자 전체에서 줄임
       const scope = pg.querySelector('.dz-eb') ? pg : (bad.closest('.dz-case') ? bad : (overBox(pg.querySelector('.dz-ir')) ? pg.querySelector('.dz-ir') : bad));
       if (!ftShrink(scope, pt)) break;
     }
+    pg.classList.toggle('dz-over', !!bad);
   });
 }
 
@@ -1061,6 +1065,7 @@ function checkOverflow() {
   document.querySelectorAll('.pw').forEach(w => {
     let bad = false;
     w.querySelectorAll('.fit').forEach(el => { const o = el.scrollHeight > el.clientHeight + 2; el.classList.toggle('over', o); bad ||= o; });
+    if (w.querySelector('.dz-over')) bad = true;
     w.classList.toggle('overflow', bad); if (bad) n++;
   });
   const cut = [...document.querySelectorAll('.pw')].filter(w => w.querySelector('.ft.cut,.svc[style*="none"],.chip[style*="none"]')).length;
@@ -1497,6 +1502,8 @@ let state;
   renderEditor(); syncBar(); renderPreview();
   $('#status').textContent = saved ? '저장된 내용을 불러왔습니다' : '샘플 데이터로 시작합니다';
   if (document.fonts) document.fonts.ready.then(() => { dzFit(); checkOverflow(); });
+  // 글꼴이 늦게 받아져 글 폭이 바뀌면 다시 맞춤
+  if (document.fonts) { let ft0; document.fonts.addEventListener('loadingdone', () => { clearTimeout(ft0); ft0 = setTimeout(() => { dzFit(); checkOverflow(); }, 150); }); }
 })();
 </script>
 </body>
