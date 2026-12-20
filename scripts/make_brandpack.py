@@ -1,13 +1,18 @@
 """BEIS 브랜드 팩 묶기.
-- 전체 팩(참고 이미지 포함): 03_산출물/BEIS_브랜드팩.zip  (팀 내부 공유용, 깃허브에 올리지 않음)
+- 전체 팩(참고 이미지 포함): BEIS_브랜드팩.zip + beis-promo.zip  (비공개 저장소 beis-outputs의 릴리스로 배포)
+  환경변수 BRANDPACK_IMAGES = 참고이미지 폴더 (기본: design/brandpack/참고이미지, 공개 저장소에는 없음)
+           BRANDPACK_OUT    = 결과 폴더 (기본: ../03_산출물)
 - 글 팩(이미지 제외): design/brandpack/BEIS_브랜드팩_글.zip (생성기 페이지에서 내려받기)
 """
-import zipfile, pathlib, sys
+import zipfile, pathlib, sys, os
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BP = ROOT / 'design' / 'brandpack'
-OUT_FULL = ROOT.parent / '03_산출물' / 'BEIS_브랜드팩.zip'
+OUTDIR = pathlib.Path(os.environ.get('BRANDPACK_OUT') or ROOT.parent / '03_산출물'); OUTDIR.mkdir(parents=True, exist_ok=True)
+IMGDIR = pathlib.Path(os.environ.get('BRANDPACK_IMAGES') or BP / '참고이미지')
+OUT_FULL = OUTDIR / 'BEIS_브랜드팩.zip'
 TEXT = ['00_설정방법.md', '지침_붙여넣기.txt'] + [f'지식/{p.name}' for p in sorted((BP / '지식').glob('*.md'))]
-IMGS = sorted((BP / '참고이미지').rglob('*.*'))
+IMGS = sorted(IMGDIR.rglob('*.*'))
+if not IMGS: sys.exit(f'참고 이미지가 없습니다: {IMGDIR}')
 
 # Claude 스킬은 파일 이름을 영문으로 (업로드 호환)
 REF_EN = {'01_브랜드가이드.md': '01_brand_guide.md', '02_사실자료.md': '02_facts.md', '03_테리캐릭터.md': '03_terry_character.md',
@@ -16,7 +21,7 @@ IMG_EN = {'스타일A_베이지손그림': 'styleA_beige_handdrawn', '스타일A
           '스타일C_단계형': 'styleC_steps', '스타일D_웹배너': 'styleD_web_banner', '스타일D_X배너': 'styleD_x_banner', '테리_설정표': 'terry_sheet'}
 POSE_EN = ['phone_laptop', 'letter_approved', 'microscope', 'card_receipt', 'folder_docs', 'coin_cheer', 'goggles_beaker', 'wave_tablet']
 def en_img(im):
-    rel = im.relative_to(BP / '참고이미지')
+    rel = im.relative_to(IMGDIR)
     if rel.parts[0] == '테리_포즈':
         k = int(im.stem.split('_')[1]); return f'terry_poses/terry_{k}_{POSE_EN[k-1]}{im.suffix}'
     return IMG_EN[im.stem] + im.suffix
@@ -42,13 +47,13 @@ def skill_zip():
 
 with zipfile.ZipFile(OUT_FULL, 'w', zipfile.ZIP_DEFLATED) as z:
     for t in TEXT: z.write(BP / t, 'BEIS_브랜드팩/' + t)
-    for im in IMGS: z.write(im, 'BEIS_브랜드팩/참고이미지/' + im.relative_to(BP / '참고이미지').as_posix())
+    for im in IMGS: z.write(im, 'BEIS_브랜드팩/참고이미지/' + im.relative_to(IMGDIR).as_posix())
     for lg in ['btp-logo.svg', 'btp-logo-white.svg']: z.write(ROOT / 'design' / 'assets' / lg, 'BEIS_브랜드팩/로고/' + lg)
     z.writestr('BEIS_브랜드팩/claude-skill/beis-promo.zip', skill_zip())
 with zipfile.ZipFile(BP / 'BEIS_브랜드팩_글.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for t in TEXT: z.write(BP / t, 'BEIS_브랜드팩/' + t)
     z.write(BP / 'claude-skill' / 'SKILL.md', 'BEIS_브랜드팩/claude-skill/SKILL.md')
-    z.writestr('BEIS_브랜드팩/참고이미지_안내.txt', '참고 이미지(스타일 시안·테리 설정표·포즈)는 내부 공유용이라 이 압축에 없습니다.\n담당자에게 드라이브로 공유받은 BEIS_브랜드팩.zip(전체 팩)을 쓰세요.\n')
-(ROOT.parent / '03_산출물' / 'beis-promo.zip').write_bytes(skill_zip())
+    z.writestr('BEIS_브랜드팩/참고이미지_안내.txt', '참고 이미지(스타일 시안·테리 설정표·포즈)는 내부 공유용이라 이 압축에 없습니다.\n비공개 저장소 beis-outputs의 릴리스에서 BEIS_브랜드팩.zip(전체 팩)을 받아 쓰세요(팀 권한 필요).\n')
+(OUTDIR / 'beis-promo.zip').write_bytes(skill_zip())
 print(OUT_FULL, OUT_FULL.stat().st_size)
 print(BP / 'BEIS_브랜드팩_글.zip', (BP / 'BEIS_브랜드팩_글.zip').stat().st_size)
