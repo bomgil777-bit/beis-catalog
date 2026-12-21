@@ -196,13 +196,13 @@ const defaultFacts = () => Object.fromEntries(FACT_DEF.map(([k, , v]) => [k, v])
 // [키, 이름, 종류(text|area|list), 하위칸]
 const SCHEMA = {
   cover: {kind: 'card', name: '카드 · 표지', f: [['kicker', '윗줄 손글씨 문구'], ['title', '큰 제목 (Enter=줄바꿈, [[파랑]] {{노랑밑줄}})', 'area'], ['label', '주황 띠 문구'], ['band', '아래 노란 큰 글자'], ['bandSub', '아래 흰 글자']], slots: [['hero', '표지 그림 (사람·일러스트)', 'hero']]},
-  info: {kind: 'card', name: '카드 · 정보 상자', f: [['tag', '꼬리표'], ['title', '제목 (Enter=줄바꿈, [[파랑]] {{노랑밑줄}})', 'area'], ['bar', '제목을 검색창 모양으로 (Y/N)'], ['sub', '설명'], ['cards', '상자', 'list', [['label', '머리글'], ['title', '제목', 'area'], ['body', '설명', 'area'], ['chips', '칩 (쉼표로 구분)']]]], slots: [['icon1', '상자 1 아이콘', 'icon'], ['icon2', '상자 2 아이콘', 'icon'], ['icon3', '상자 3 아이콘', 'icon']]},
-  stats: {kind: 'card', name: '카드 · 숫자', f: [['tag', '꼬리표'], ['title', '제목', 'area'], ['sub', '설명'], ['stats', '숫자 상자 (2~4개)', 'list', [['label', '머리글'], ['value', '숫자'], ['note', '단서']]], ['noteTitle', '아래 상자 제목'], ['noteBody', '아래 상자 설명', 'area']], slots: []},
+  info: {kind: 'card', name: '카드 · 정보 상자', f: [['tag', '꼬리표'], ['title', '제목 (Enter=줄바꿈, [[파랑]] {{노랑밑줄}})', 'area'], ['bar', '제목을 검색창 모양으로 (Y/N)'], ['sub', '설명'], ['cards', '상자', 'list', [['label', '머리글'], ['title', '제목', 'area'], ['body', '설명', 'area'], ['chips', '칩 (쉼표로 구분)']]]], slots: [['icon1', '상자 1 아이콘', 'icon'], ['icon2', '상자 2 아이콘', 'icon'], ['icon3', '상자 3 아이콘', 'icon'], ['hero', '아래 빈 곳 그림 (캐릭터, 자리가 남을 때만)', 'char']]},
+  stats: {kind: 'card', name: '카드 · 숫자', f: [['tag', '꼬리표'], ['title', '제목', 'area'], ['sub', '설명'], ['stats', '숫자 상자 (2~4개)', 'list', [['label', '머리글'], ['value', '숫자'], ['note', '단서']]], ['noteTitle', '아래 상자 제목'], ['noteBody', '아래 상자 설명', 'area']], slots: [['hero', '아래 빈 곳 그림 (캐릭터, 자리가 남을 때만)', 'char']]},
   steps: {kind: 'card', name: '카드 · 단계(2단계씩)', f: [['series', '윗줄 (시리즈 이름)'], ['pageNo', '쪽 번호 (예: 02 / 05)'], ['title', '제목'], ['sub', '설명'], ['panel', '판 색 (navy|blue|green)'], ['steps', '단계 (2개)', 'list', [['no', '번호'], ['title', '제목'], ['body', '설명', 'area']]], ['foot', '판 아래 주석']], slots: [['icon1', '단계 1 아이콘', 'icon'], ['icon2', '단계 2 아이콘', 'icon']]},
   qr: {kind: 'card', name: '카드 · QR 마무리', f: [['title', '제목 (Enter=줄바꿈, [[파랑]])', 'area'], ['sub', '설명'], ['qr', 'QR 주소'], ['button', 'QR 아래 단추 글'], ['caption', '아래 작은 글']], slots: [['hero', '캐릭터·그림 (왼쪽 아래)', 'char']]},
   equip: {kind: 'card', name: '카드 · 장비 소개', f: [['tag', '꼬리표 (기관명)'], ['title', '장비명'], ['nameEn', '영문명'], ['desc', '설명 (끝 문장부터 넘침 표시)', 'area'], ['chips', '칩 (쉼표로 구분)'], ['meta', '아래 정보 (한 줄씩: 항목: 값)', 'area']], slots: [['photo', '장비 사진', 'photo']]},
   banner: {kind: 'banner', name: '웹배너 (1430×180)', f: [['tag', '윗줄 꼬리표'], ['title', '제목 ([[파랑]])'], ['mode', '가운데 (items|stats)'], ['items', '가운데 상자 (3개)', 'list', [['t', '굵은 글'], ['s', '작은 글']]], ['stats', '숫자 (stats일 때)', 'list', [['label', '머리글'], ['value', '숫자']]], ['qr', 'QR 주소 (비우면 없음)'], ['caption', 'QR 옆 글']], slots: [['hero', '그림 (제목 오른쪽)', 'icon']]},
-  xbanner: {kind: 'xbanner', name: 'X배너 (600×1800)', f: [['theme', '바탕 (light|dark)'], ['tag', '윗줄 꼬리표'], ['title', '제목 (Enter=줄바꿈)', 'area'], ['sub', '설명', 'area'], ['mode', '아래 (items|stats)'], ['items', '항목 (3개)', 'list', [['t', '굵은 글'], ['s', '설명']]], ['stats', '숫자 (stats일 때)', 'list', [['label', '머리글'], ['value', '숫자']]], ['note', '맨 아래 한 줄']], slots: [['hero', '가운데 그림', 'hero']]},
+  xbanner: {kind: 'xbanner', name: 'X배너 (600×1800)', f: [['theme', '바탕 (light|dark)'], ['tag', '윗줄 꼬리표'], ['title', '제목 (Enter=줄바꿈)', 'area'], ['sub', '설명', 'area'], ['mode', '아래 (items|stats)'], ['items', '항목 (3개)', 'list', [['t', '굵은 글'], ['s', '설명']]], ['stats', '숫자 (stats일 때)', 'list', [['label', '머리글'], ['value', '숫자']]], ['note', '맨 아래 한 줄 (QR 옆)'], ['qr', 'QR 주소']], slots: [['hero', '가운데 그림', 'hero']]},
 };
 
 /* ---------- 세트 (시안 구성 그대로) ---------- */
@@ -257,8 +257,8 @@ const SETS = {
     {tpl: 'banner', d: {tag: '부산 소재 중소·중견기업 대상', title: '연구장비 [[사용료 지원]]', mode: 'stats', items: [], stats: [{label: '장비사용료', value: F_('rate')}, {label: '기업당 최대', value: F_('cap')}], qr: 'https://www.beis.or.kr', caption: '지원 신청'}},
   ]},
   xbanners: {name: 'X배너 2종', pages: [
-    {tpl: 'xbanner', d: {theme: 'light', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '필요한 장비,\n부산에서 찾다', sub: '', mode: 'items', items: [{t: '찾고', s: '필요한 장비를 검색해요'}, {t: '묻고', s: '장비 담당자에게 문의해요'}, {t: '쓴다', s: '예약하고 활용해요'}], stats: [], note: F_('url')}},
-    {tpl: 'xbanner', d: {theme: 'dark', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '연구장비\n사용료 지원', sub: `BEIS를 통해 연구장비를 이용하고,\n사용료의 최대 ${F_('rate')}를 지원받으세요!`, mode: 'stats', items: [], stats: [{label: '장비사용료', value: F_('rate')}, {label: '기업당 최대', value: F_('cap')}], note: `지원 대상: ${F_('target')}`}},
+    {tpl: 'xbanner', d: {theme: 'light', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '필요한 장비,\n부산에서 찾다', sub: '', mode: 'items', items: [{t: '찾고', s: '필요한 장비를 검색해요'}, {t: '묻고', s: '장비 담당자에게 문의해요'}, {t: '쓴다', s: '예약하고 활용해요'}], stats: [], note: F_('url'), qr: 'https://www.beis.or.kr/equipments'}},
+    {tpl: 'xbanner', d: {theme: 'dark', tag: '부산연구장비정보시스템(BEIS) 플랫폼', title: '연구장비\n사용료 지원', sub: `BEIS를 통해 연구장비를 이용하고,\n사용료의 최대 ${F_('rate')}를 지원받으세요!`, mode: 'stats', items: [], stats: [{label: '장비사용료', value: F_('rate')}, {label: '기업당 최대', value: F_('cap')}], note: `지원 대상\n${F_('target')}`, qr: 'https://www.beis.or.kr'}},
   ]},
   blank: {name: '빈 카드뉴스 (직접)', head: 'bar', pages: [{tpl: 'info', d: {tag: '꼬리표', title: '제목을 넣으세요', sub: '', cards: [{label: '머리글', title: '제목', body: '설명', chips: ''}]}}]},
 };
@@ -405,6 +405,8 @@ TPL.cover = (p, k) => {
   text(d.band, 50, 1080, 980, {s: 150, wt: 900, f: 'H', c: C.yellow, al: 'c', max: 1, lh: 1.05, shrink: 1, name: '아래 큰 글자'});
   text(d.bandSub, 50, 1255, 980, {s: 46, wt: 700, f: 'H', c: C.white, al: 'c', max: 1, name: '아래 흰 글자'});
 };
+// 글 높이만 재기 (그리지 않음)
+function textH(txt, w, o = {}) { const t = fill(txt); if (!String(t).trim()) return 0; return layoutText({txt: t, w, s: 32, wt: 400, f: 'B', ...o}).h; }
 TPL.info = (p, k) => {
   const d = p.d, W = 1080;
   rect(0, 0, W, 1350, {fill: C.bg});
@@ -421,18 +423,42 @@ TPL.info = (p, k) => {
   if (fill(d.sub)) y += text(d.sub, 40, y, 1000, {s: 34, wt: 500, c: C.text, name: '설명'}) + 36;
   const cards = (d.cards || []).filter(c => fill(c.label) || fill(c.title) || fill(c.body) || fill(c.chips));
   const top = y, bottom = 1225, gap = 34, n = Math.max(cards.length, 1);
-  const ch = Math.min(420, (bottom - top - gap * (n - 1)) / n);
-  cards.forEach((c, i) => {
-    const cy = top + i * (ch + gap), hasIcon = !!p.im['icon' + (i + 1)] || !R.exporting;
-    const tw = hasIcon && !fill(c.chips) ? 740 : 920;
+  // 상자마다 내용에 맞는 높이를 재고, 남는 자리는 아래 그림(캐릭터)이나 상자 키우기로 채움
+  const info = cards.map((c, i) => {
+    const hasIcon = !!p.im['icon' + (i + 1)] || !R.exporting, list = fill(c.chips) ? fill(c.chips).split(/\s*,\s*/) : [];
+    const big = list.some(t => /예\)/.test(t)), tw = hasIcon && !list.length ? 740 : 920;
+    let h = 34 + 34;
+    if (fill(c.label)) h += textH(c.label, tw, {s: 32, wt: 700, max: 1}) + 12;
+    if (fill(c.title)) h += textH(c.title, tw, {s: 48, wt: 800, lh: 1.3}) + 12;
+    if (fill(c.body)) h += textH(c.body, tw, {s: 32, wt: 500, lh: 1.45}) + 14;
+    if (list.length) h += (big ? 96 : 64) + 12;
+    return {c, hasIcon, list, big, tw, nat: Math.max(h, hasIcon && !list.length ? 230 : 160)};
+  });
+  const sum = info.reduce((a, x) => a + x.nat, 0) + gap * (n - 1), avail = bottom - top;
+  const heroOK = !!p.im.hero || !R.exporting;
+  let heroH = 0;
+  if (sum > avail) { const ch = (avail - gap * (n - 1)) / n; info.forEach(x => x.h = ch); }
+  else {
+    let extra = avail - sum;
+    if (heroOK && extra >= 250) { heroH = Math.min(extra - 20, 560); extra -= heroH + 20; }
+    info.forEach(x => x.h = x.nat + Math.min(extra / n, 120));
+  }
+  let cy = top;
+  info.forEach(({c, hasIcon, list, big, tw, nat, h: ch}, i) => {
     boxShadow(40, cy, 1000, ch, {fill: i === 0 && cards.length > 1 && /비용/.test(c.label) ? C.skyBg : C.white});
-    let yy = cy + 34;
+    let yy = cy + 34 + Math.max(0, (ch - nat) / 2);
     if (fill(c.label)) yy += text(c.label, 80, yy, tw, {s: 32, wt: 700, c: C.blue, max: 1, name: `상자${i + 1} 머리글`}) + 12;
     if (fill(c.title)) yy += text(c.title, 80, yy, tw, {s: 48, wt: 800, c: C.ink, lh: 1.3, h: cy + ch - yy - 20, name: `상자${i + 1} 제목`}) + 12;
-    if (fill(c.body)) yy += text(c.body, 80, yy, tw, {s: 32, wt: 500, c: C.text, lh: 1.45, h: cy + ch - yy - (fill(c.chips) ? 100 : 20), name: `상자${i + 1} 설명`}) + 14;
-    if (fill(c.chips)) { const list = fill(c.chips).split(/\s*,\s*/); const big = list.some(t => /예\)/.test(t)); chips(list, 70, Math.min(cy + ch - (big ? 120 : 92), Math.max(yy, cy + 60)), 940, {h: big ? 96 : 64, white: big}); }
-    else if (hasIcon) img('icon' + (i + 1), 850, cy + (ch - Math.min(170, ch - 50)) / 2, 160, Math.min(170, ch - 50), {role: 'icon'});
+    if (fill(c.body)) yy += text(c.body, 80, yy, tw, {s: 32, wt: 500, c: C.text, lh: 1.45, h: cy + ch - yy - (list.length ? 100 : 20), name: `상자${i + 1} 설명`}) + 14;
+    if (list.length) chips(list, 70, Math.min(yy, cy + ch - (big ? 120 : 92)), 940, {h: big ? 96 : 64, white: big});
+    else if (hasIcon) { const ih = Math.min(170, ch - 50); img('icon' + (i + 1), 850, cy + (ch - ih) / 2, 160, ih, {role: 'icon'}); }
+    cy += ch + gap;
   });
+  if (heroH) {
+    const hy = bottom - heroH;
+    circ(540, hy + heroH * .62, Math.min(heroH * .48, 300), {fill: '#FFFFFF', op: .55});
+    img('hero', 140, hy, 800, heroH, {role: 'char'});
+  }
   cardFoot(S.head);
 };
 TPL.stats = (p, k) => {
@@ -461,7 +487,10 @@ TPL.stats = (p, k) => {
     line(94, y + 62, 102, y + 71, {c: C.navy, sw: 4}); line(102, y + 71, 116, y + 54, {c: C.navy, sw: 4});
     text(d.noteTitle, 142, y + 40, 860, {s: 40, wt: 800, c: C.blue, max: 1, name: '아래 상자 제목'});
     text(d.noteBody, 142, y + 100, 860, {s: 32, wt: 500, c: C.text, h: nh - 110, name: '아래 상자 설명'});
+    y += nh + 30;
   }
+  const heroH = Math.min(560, 1225 - y);
+  if (heroH >= 200 && (p.im.hero || !R.exporting)) { circ(540, 1225 - heroH * .38, Math.min(heroH * .48, 300), {fill: '#FFFFFF', op: .55}); img('hero', 140, 1225 - heroH, 800, heroH, {role: 'char'}); }
   cardFoot(S.head);
 };
 TPL.steps = (p, k) => {
@@ -501,7 +530,7 @@ TPL.qr = (p, k) => {
   let y = cardHead(S.head) + 60;
   y += titleH(d.title, 40, y, 1000, {al: 'c', s: 88}) + 16;
   if (fill(d.sub)) y += text(d.sub, 40, y, 1000, {s: 32, wt: 500, c: C.text, al: 'c', max: 2}) + 30;
-  const qs = Math.min(460, 1080 - y - 300), qTop = y;
+  const qs = Math.max(380, Math.min(560, 1225 - y - 80 - 36 - (fill(d.button) ? 96 : 0) - (fill(d.caption) ? 50 : 0))), qTop = y;
   rect(540 - qs / 2 - 40, y + 10, qs + 80, qs + 80, {r: 44, fill: C.navy});
   rect(540 - qs / 2 - 40, y, qs + 80, qs + 80, {r: 44, fill: C.white, stroke: C.sky, sw: 10});
   qr(fill(d.qr) || 'https://' + S.facts.url, 540 - qs / 2, y + 40, qs);
@@ -509,7 +538,7 @@ TPL.qr = (p, k) => {
   const bt = fill(d.button);
   if (bt) { const bw = Math.min(900, measure(bt, {s: 36, wt: 800}) + 90); rect(540 - bw / 2, y, bw, 76, {r: 38, fill: '#2F6FD6'}); text(bt, 540 - bw / 2, y + 17, bw, {s: 36, wt: 800, c: C.white, al: 'c', max: 1, name: '단추 글'}); y += 96; }
   text(d.caption, 120, y, 840, {s: 28, wt: 600, c: C.navy, al: 'c', max: 2, name: '아래 작은 글'});
-  img('hero', 24, Math.max(560, qTop + qs - 260), 250, 340, {role: 'char'});
+  img('hero', 0, Math.max(560, qTop + qs - 220), 270, 360, {role: 'char'});
   cardFoot(S.head);
 };
 TPL.equip = (p, k) => {
@@ -556,32 +585,41 @@ TPL.banner = (p, k) => {
 };
 TPL.xbanner = (p, k) => {
   const d = p.d, W = 600, H = 1800, dark = d.theme === 'dark';
-  const fg = dark ? C.white : C.navy, bg = dark ? C.band : '#E3F0FF';
+  const fg = dark ? C.white : C.navy, bg = dark ? C.band : '#E3F0FF', soft = dark ? '#2A5DD6' : '#CFE3FF';
   rect(0, 0, W, H, {fill: bg});
-  circ(560, 120, 160, {fill: dark ? '#2A5DD6' : '#D3E6FF'}); circ(40, 1350, 120, {fill: dark ? '#2A5DD6' : '#D3E6FF'});
+  circ(560, 110, 170, {fill: soft}); circ(20, 1500, 140, {fill: soft});
   const tg = fill(d.tag);
-  if (tg) { const tw = Math.min(540, measure(tg, {s: 22, wt: 700}) + 40); rect(300 - tw / 2, 80, tw, 44, {r: 22, fill: dark ? C.white : C.navy}); text(tg, 300 - tw / 2, 88, tw, {s: 22, wt: 700, c: dark ? C.band : C.white, al: 'c', max: 1}); }
-  let y = 160;
-  y += text(d.title, 30, y, 540, {s: 76, wt: 900, f: 'H', c: fg, al: 'c', lh: 1.18, max: 3, name: '제목'}) + 24;
-  if (fill(d.sub)) y += text(d.sub, 40, y, 520, {s: 26, wt: 500, c: dark ? '#DCE6FF' : C.text, al: 'c', lh: 1.5, max: 3, name: '설명'}) + 20;
-  img('hero', 50, y, 500, 1040 - y, {role: 'hero'});
-  y = 1060;
+  if (tg) { const tw = Math.min(560, measure(tg, {s: 22, wt: 700}) + 40); rect(300 - tw / 2, 70, tw, 44, {r: 22, fill: dark ? C.white : C.navy}); text(tg, 300 - tw / 2, 78, tw, {s: 22, wt: 700, c: dark ? C.band : C.white, al: 'c', max: 1}); }
+  let y = 140;
+  y += text(d.title, 20, y, 560, {s: 88, wt: 900, f: 'H', c: fg, ac: dark ? C.yellow : C.blue, al: 'c', lh: 1.14, max: 3, name: '제목'}) + 18;
+  if (fill(d.sub)) y += text(d.sub, 30, y, 540, {s: 28, wt: 600, c: dark ? '#DCE6FF' : C.text, al: 'c', lh: 1.45, max: 3, name: '설명'}) + 10;
+  // 그림: 남은 높이를 꽉 채우고 뒤에 둥근 빛
+  const hb = 1075, hh = hb - y;
+  circ(300, y + hh * .56, Math.min(270, hh * .5), {fill: dark ? '#3D74E8' : '#FFFFFF', op: dark ? .55 : .8});
+  img('hero', -10, y, 620, hh, {role: 'hero'});
+  y = 1085;
   if (d.mode === 'stats') {
     (d.stats || []).filter(s => fill(s.value)).slice(0, 2).forEach((s, i) => {
-      const by = y + i * 250; rect(70, by, 460, 220, {r: 30, fill: C.white});
-      const lw = measure(fill(s.label), {s: 24, wt: 700}) + 40; rect(300 - lw / 2, by + 26, lw, 44, {r: 22, fill: C.band}); text(s.label, 300 - lw / 2, by + 34, lw, {s: 24, wt: 700, c: C.white, al: 'c', max: 1});
-      text(s.value, 80, by + 92, 440, {s: 96, wt: 900, f: 'H', c: C.band, al: 'c', max: 1, lh: 1.1, shrink: 1, name: `숫자${i + 1}`});
+      const by = y + i * 232; rect(36, by + 8, 528, 212, {r: 34, fill: dark ? '#173FA8' : C.navy}); rect(36, by, 528, 212, {r: 34, fill: C.white});
+      const lw = measure(fill(s.label), {s: 26, wt: 800}) + 44; rect(300 - lw / 2, by + 22, lw, 48, {r: 24, fill: i ? C.orange : C.band}); text(s.label, 300 - lw / 2, by + 30, lw, {s: 26, wt: 800, c: C.white, al: 'c', max: 1});
+      text(s.value, 50, by + 82, 500, {s: 112, wt: 900, f: 'H', c: C.band, al: 'c', max: 1, lh: 1.1, shrink: 1, name: `숫자${i + 1}`});
     });
+    y += 2 * 232;
   } else {
     (d.items || []).filter(s => fill(s.t)).slice(0, 3).forEach((s, i) => {
-      const by = y + i * 160; rect(40, by, 520, 136, {r: 26, fill: C.white, stroke: dark ? null : C.sky, sw: 3});
-      circ(110, by + 68, 46, {fill: C.skyBg}); text(s.t, 64, by + 50, 92, {s: 30, wt: 900, f: 'H', c: C.blue, al: 'c', max: 1});
-      text(s.s, 180, by + 50, 360, {s: 28, wt: 600, c: C.ink, max: 1, name: `항목${i + 1}`});
+      const by = y + i * 156; rect(30, by + 7, 540, 140, {r: 30, fill: dark ? '#173FA8' : C.navy}); rect(30, by, 540, 140, {r: 30, fill: C.white, stroke: C.navy, sw: 3});
+      circ(110, by + 70, 54, {fill: [C.blue, C.navy, C.orange][i % 3]}); text(s.t, 56, by + 50, 108, {s: 34, wt: 900, f: 'H', c: C.white, al: 'c', max: 1});
+      text(s.s, 186, by + 48, 370, {s: 31, wt: 700, c: C.ink, lh: 1.3, max: 2, name: `항목${i + 1}`});
     });
+    y += 3 * 156;
   }
-  text(d.note, 30, 1600, 540, {s: 26, wt: 700, c: fg, al: 'c', max: 2, name: '맨 아래 한 줄'});
-  rect(0, 1680, W, 120, {fill: dark ? '#173FA8' : C.white});
-  logo(dark ? 'btpW' : 'btp', 300 - 23 * LOGO_AR.btp, 1717, 46);
+  // 아래: QR + 한 줄
+  const qy = Math.max(y + 18, 1560), qh = 1688 - qy - 14;
+  rect(30, qy, 540, qh, {r: 26, fill: dark ? '#FFFFFF' : C.navy});
+  const qs = qh - 24; qr(fill(d.qr) || 'https://' + S.facts.url, 46, qy + 12, qs);
+  text(d.note, 46 + qs + 20, qy + qh / 2 - (measure(fill(d.note), {s: 26, wt: 800}) > 560 - qs - 80 ? 36 : 18), 560 - qs - 70, {s: 26, wt: 800, c: dark ? C.band : C.white, lh: 1.35, max: 2, name: '맨 아래 한 줄'});
+  rect(0, 1700, W, 100, {fill: dark ? '#173FA8' : C.white});
+  logo(dark ? 'btpW' : 'btp', 300 - 22 * LOGO_AR.btp, 1728, 44);
 };
 
 /* ---------- 쪽 그리기 → 요소 목록 ---------- */
@@ -629,7 +667,7 @@ function toSVG(p, mode = 'view') {
   let cid = 0;
   for (const e of r.els) {
     if (e.t === 'rect') body.push(`<rect x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"${e.r ? ` rx="${e.r}"` : ''} fill="${e.fill || 'none'}"${e.stroke ? ` stroke="${e.stroke}" stroke-width="${e.sw || 1}"` : ''}${e.dash ? ` stroke-dasharray="${e.dash}"` : ''}/>`);
-    else if (e.t === 'circ') body.push(`<circle cx="${e.cx}" cy="${e.cy}" r="${e.r}" fill="${e.fill || 'none'}"${e.stroke ? ` stroke="${e.stroke}" stroke-width="${e.sw || 1}"` : ''}/>`);
+    else if (e.t === 'circ') body.push(`<circle cx="${e.cx}" cy="${e.cy}" r="${e.r}" fill="${e.fill || 'none'}"${e.stroke ? ` stroke="${e.stroke}" stroke-width="${e.sw || 1}"` : ''}${e.op ? ` opacity="${e.op}"` : ''}/>`);
     else if (e.t === 'line') body.push(`<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${e.c}" stroke-width="${e.sw || 1}" stroke-linecap="round"${e.dash ? ` stroke-dasharray="${e.dash}"` : ''}${e.op ? ` opacity="${e.op}"` : ''}/>`);
     else if (e.t === 'logo') body.push(`<image href="${LOGO[e.name]}" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}"/>`);
     else if (e.t === 'qr') { body.push(`<rect x="${e.x}" y="${e.y}" width="${e.s}" height="${e.s}" fill="#fff"/><path d="${qrPath(qrMatrix(e.data), e.x, e.y, e.s)}" fill="${C.ink}"/>`); }
@@ -673,7 +711,7 @@ async function toCanvas(p, scale = 2) {
   const rr = (x, y, w, h, rad) => { g.beginPath(); if (rad) g.roundRect(x, y, w, h, rad); else g.rect(x, y, w, h); };
   for (const e of r.els) {
     if (e.t === 'rect') { rr(e.x, e.y, e.w, e.h, e.r); if (e.fill) { g.fillStyle = e.fill; g.fill(); } if (e.stroke) { g.setLineDash(e.dash ? e.dash.split(' ').map(Number) : []); g.strokeStyle = e.stroke; g.lineWidth = e.sw || 1; g.stroke(); g.setLineDash([]); } }
-    else if (e.t === 'circ') { g.beginPath(); g.arc(e.cx, e.cy, e.r, 0, Math.PI * 2); if (e.fill) { g.fillStyle = e.fill; g.fill(); } if (e.stroke) { g.strokeStyle = e.stroke; g.lineWidth = e.sw || 1; g.stroke(); } }
+    else if (e.t === 'circ') { g.save(); g.globalAlpha = e.op || 1; g.beginPath(); g.arc(e.cx, e.cy, e.r, 0, Math.PI * 2); if (e.fill) { g.fillStyle = e.fill; g.fill(); } if (e.stroke) { g.strokeStyle = e.stroke; g.lineWidth = e.sw || 1; g.stroke(); } g.restore(); }
     else if (e.t === 'line') { g.save(); g.globalAlpha = e.op || 1; g.setLineDash(e.dash ? e.dash.split(' ').map(Number) : []); g.lineCap = 'round'; g.strokeStyle = e.c; g.lineWidth = e.sw || 1; g.beginPath(); g.moveTo(e.x1, e.y1); g.lineTo(e.x2, e.y2); g.stroke(); g.restore(); }
     else if (e.t === 'logo') { const im = await loadImg(LOGO[e.name]); g.drawImage(im, e.x, e.y, e.w, e.h); }
     else if (e.t === 'qr') { g.fillStyle = '#fff'; g.fillRect(e.x, e.y, e.s, e.s); const m = qrMatrix(e.data), u = e.s / m.length; g.fillStyle = C.ink; m.forEach((row, ri) => row.forEach((on, ci) => { if (on) g.fillRect(e.x + ci * u, e.y + ri * u, u + .3, u + .3); })); }
@@ -712,7 +750,7 @@ async function toPPTX(list, name) {
     const r = build(p, true);
     for (const e of r.els) {
       if (e.t === 'rect') sl.addShape(e.r ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, {x: px(e.x), y: px(e.y), w: px(e.w), h: px(e.h), rectRadius: e.r ? Math.min(.5, e.r / Math.min(e.w, e.h)) : undefined, fill: e.fill ? {color: hex(e.fill)} : {type: 'none'}, line: e.stroke ? {color: hex(e.stroke), width: (e.sw || 1) * .75, dashType: e.dash ? 'dash' : 'solid'} : {type: 'none'}});
-      else if (e.t === 'circ') sl.addShape(pptx.ShapeType.ellipse, {x: px(e.cx - e.r), y: px(e.cy - e.r), w: px(e.r * 2), h: px(e.r * 2), fill: e.fill ? {color: hex(e.fill)} : {type: 'none'}, line: e.stroke ? {color: hex(e.stroke), width: (e.sw || 1) * .75} : {type: 'none'}});
+      else if (e.t === 'circ') sl.addShape(pptx.ShapeType.ellipse, {x: px(e.cx - e.r), y: px(e.cy - e.r), w: px(e.r * 2), h: px(e.r * 2), fill: e.fill ? {color: hex(e.fill), transparency: e.op ? Math.round((1 - e.op) * 100) : 0} : {type: 'none'}, line: e.stroke ? {color: hex(e.stroke), width: (e.sw || 1) * .75} : {type: 'none'}});
       else if (e.t === 'line') sl.addShape(pptx.ShapeType.line, {x: px(Math.min(e.x1, e.x2)), y: px(Math.min(e.y1, e.y2)), w: px(Math.abs(e.x2 - e.x1)) || 0.001, h: px(Math.abs(e.y2 - e.y1)) || 0.001, flipH: (e.x2 < e.x1) !== (e.y2 < e.y1) && e.x1 !== e.x2 && e.y1 !== e.y2, line: {color: hex(e.c), width: (e.sw || 1) * .75, dashType: e.dash ? 'dash' : 'solid', transparency: e.op || e.c.startsWith('rgba') ? 45 : 0}});
       else if (e.t === 'logo') { const c = await rasterize(LOGO[e.name], e.w * 3, e.h * 3); sl.addImage({data: c, x: px(e.x), y: px(e.y), w: px(e.w), h: px(e.h)}); }
       else if (e.t === 'qr') { const c = document.createElement('canvas'), m = qrMatrix(e.data), u = 10; c.width = c.height = m.length * u; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = C.ink; m.forEach((row, ri) => row.forEach((on, ci) => on && g.fillRect(ci * u, ri * u, u, u))); sl.addImage({data: c.toDataURL('image/png'), x: px(e.x), y: px(e.y), w: px(e.s), h: px(e.s)}); }
